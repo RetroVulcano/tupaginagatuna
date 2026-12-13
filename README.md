@@ -21,3 +21,11 @@ No se añaden cookies, analítica ni rastreadores.
 
 
 Actualización visual: paleta pastel más clara y portada simplificada con un gatito naranja jugando con un ovillo de lana; se han retirado los rótulos y adornos flotantes alrededor del personaje.
+
+
+## Nueva sección: plantas peligrosas
+Se ha añadido una sección ilustrada sobre plantas tóxicas para gatos, con una advertencia especial sobre los lirios, pautas de actuación y enlaces a fuentes veterinarias y de bienestar animal.
+
+
+## Optimización (13-12-2026)
+CSS sin reglas muertas y minificado, lista de bienvenida tolerante a errores de almacenamiento, etiqueta canónica, robots.txt y sitemap.xml.
