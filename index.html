@@ -556,6 +556,33 @@
       gap: 0.6rem;
     }
 
+    .contact-actions {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 0.8rem;
+    }
+
+    .btn-bsky {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      background-color: var(--sky-soft);
+      color: var(--sky);
+      border: 1px solid color-mix(in srgb, var(--sky) 30%, transparent);
+      text-decoration: none;
+      padding: 0.78rem 1.5rem;
+      border-radius: 999px;
+      font-weight: 700;
+      font-size: 0.95rem;
+      transition: transform 0.15s ease, background-color 0.2s ease;
+    }
+
+    .btn-bsky:hover {
+      transform: translateY(-2px);
+      background-color: color-mix(in srgb, var(--sky) 18%, var(--sky-soft));
+    }
+
     .checklist-contact h3 {
       font-size: 1.25rem;
     }
@@ -1173,7 +1200,10 @@
         <div class="checklist-contact">
           <h3>¿Dudas?</h3>
           <p>Puedes escribirnos un correo electrónico.</p>
-          <a class="btn-contact" href="mailto:tupaginagatuna@outlook.com?subject=Contacto%20desde%20Tu%20p%C3%A1gina%20gatuna">✉️ Contacto</a>
+          <div class="contact-actions">
+            <a class="btn-contact" href="mailto:tupaginagatuna@outlook.com?subject=Contacto%20desde%20Tu%20p%C3%A1gina%20gatuna">✉️ Contacto</a>
+            <a class="btn-bsky" href="https://bsky.app/profile/tupaginagatuna.es" target="_blank" rel="noopener">🦋 Síguenos en Bluesky</a>
+          </div>
           <small>Si nos escribes, usaremos tu correo únicamente para responderte.</small>
         </div>
       </div>
