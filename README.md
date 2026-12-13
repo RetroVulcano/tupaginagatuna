@@ -18,4 +18,5 @@ Web estática lista para GitHub Pages. Sin cookies, analítica ni rastreadores.
 ## Técnico
 - Todo el CSS está unificado en un único bloque `<style>` en la cabecera.
 - Contraste revisado en modo claro y oscuro, en escritorio y móvil.
+- Gato de la introducción ampliado (viewBox recortado al dibujo) y centrado sobre su círculo; en modo oscuro lleva un borde claro para que destaque.
 - Fuentes alojadas en el propio sitio; respeta `prefers-reduced-motion`.
