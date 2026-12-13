@@ -1,21 +1,26 @@
 <!DOCTYPE html>
+
 <html lang="es">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Guía alegre y práctica sobre la llegada a casa, alimentación, cuidados y convivencia con tu gatito">
-  <meta name="theme-color" content="#fffdf7">
-  <meta name="color-scheme" content="light dark">
-  <meta property="og:type" content="website">
-  <meta property="og:locale" content="es_ES">
-  <meta property="og:title" content="Tu página gatuna — Guía alegre para cuidar a tu gatito">
-  <meta property="og:description" content="Llegada a casa, alimentación, cuidados y convivencia con tu gatito, explicado con cariño.">
-  <title>Tu página gatuna — Guía alegre para cuidar a tu gatito</title>
-  <link rel="icon" type="image/svg+xml" href="favicon.svg">
-  <!-- Fuentes alojadas en el propio sitio: sin peticiones a Google -->
-  <link rel="preload" href="plus-jakarta-sans-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="preload" href="fraunces-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-  <script>
+<meta charset="utf-8"/>
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'self'; form-action 'none'"/>
+<meta name="referrer" content="no-referrer"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<meta content="Una guía cercana y práctica sobre la llegada a casa, alimentación, cuidados y convivencia con tu gato" name="description"/>
+<meta content="#ffca45" name="theme-color"/>
+<meta content="light dark" name="color-scheme"/>
+<meta content="website" property="og:type"/>
+<meta content="es_ES" property="og:locale"/>
+<meta content="Tu página gatuna — Un rincón para vivir mejor con gatos" property="og:title"/>
+<meta content="Consejos prácticos para cuidar, comprender y disfrutar de la compañía felina." property="og:description"/>
+<link rel="canonical" href="https://tupaginagatuna.es/"/>
+<meta content="https://tupaginagatuna.es/" property="og:url"/>
+<title>Tu página gatuna — Un rincón para vivir mejor con gatos</title>
+<link href="favicon.svg" rel="icon" type="image/svg+xml"/>
+<!-- Fuentes alojadas en el propio sitio: sin peticiones a Google -->
+<link as="font" crossorigin="" href="plus-jakarta-sans-latin-wght-normal.woff2" rel="preload" type="font/woff2"/>
+<link as="font" crossorigin="" href="fraunces-latin-wght-normal.woff2" rel="preload" type="font/woff2"/>
+<script>
     /* Aplica el tema antes de pintar para evitar el parpadeo */
     (function () {
       try {
@@ -25,7 +30,7 @@
       } catch (e) {}
     })();
   </script>
-  <style>
+<style>
     @font-face {
       font-family: 'Plus Jakarta Sans';
       src: url('plus-jakarta-sans-latin-wght-normal.woff2') format('woff2');
@@ -701,535 +706,1279 @@
       }
       .nav-links::-webkit-scrollbar { display: none; }
     }
+
+    /* =========================================================
+       REDISEÑO POP GATUNO — ilustración, color y movimiento suave
+       ========================================================= */
+    :root {
+      --bg-primary: #fff9ee;
+      --bg-secondary: #fff0c7;
+      --bg-card: #ffffff;
+      --text-primary: #282044;
+      --text-secondary: #51496b;
+      --coral: #ff6b5f;
+      --coral-hover: #ed5148;
+      --coral-soft: #ffe1dc;
+      --sun: #ffc928;
+      --sun-soft: #fff0ad;
+      --mint: #16bfae;
+      --mint-soft: #d7fbf4;
+      --sky: #20aeca;
+      --sky-soft: #d9f6fc;
+      --border: #282044;
+      --shadow: 0 15px 0 rgba(40,32,68,.10), 0 22px 40px rgba(40,32,68,.10);
+      --radius: 28px;
+    }
+    [data-theme="dark"] {
+      --bg-primary:#17142b; --bg-secondary:#252044; --bg-card:#292542;
+      --text-primary:#fff9ed; --text-secondary:#ded7f5;
+      --coral:#ff8177; --coral-hover:#ff9a90; --coral-soft:#492b3a;
+      --sun:#ffd45b; --sun-soft:#463a21; --mint:#42dfc8; --mint-soft:#1d4544;
+      --sky:#61d2e7; --sky-soft:#1c3e50; --border:#554a78;
+      --shadow:0 15px 0 rgba(0,0,0,.18),0 22px 40px rgba(0,0,0,.22);
+    }
+    body {
+      background-color:var(--bg-primary);
+      background-image:radial-gradient(rgba(32,174,202,.13) 1.5px,transparent 1.5px);
+      background-size:24px 24px;
+      overflow-x:hidden;
+    }
+    header {
+      background:color-mix(in srgb,var(--bg-primary) 93%,transparent);
+      border-bottom:3px solid var(--text-primary);
+      box-shadow:0 5px 0 rgba(40,32,68,.05);
+    }
+    .nav-bar { height:82px; }
+    .brand { font-size:1.35rem; letter-spacing:-.04em; }
+    .brand svg { filter:drop-shadow(2px 3px 0 var(--sun)); transition:transform .25s ease; }
+    .brand:hover svg { transform:rotate(-12deg) scale(1.12); }
+    .nav-links a { color:var(--text-primary); font-size:.84rem; font-weight:800; }
+    .nav-links a:hover { background:var(--sun-soft); color:var(--text-primary); transform:rotate(-2deg); }
+    .nav-links a.active,.nav-links a[aria-current="true"] {
+      color:#fff; background:var(--coral); border:2px solid var(--text-primary);
+      box-shadow:3px 4px 0 var(--text-primary);
+    }
+    [data-theme="dark"] .nav-links a.active,[data-theme="dark"] .nav-links a[aria-current="true"] {color:#211a36;}
+    .theme-btn { border:2px solid var(--text-primary); box-shadow:3px 4px 0 var(--text-primary); }
+    .theme-btn:active,.btn-primary:active,.btn-secondary:active { transform:translate(2px,3px); box-shadow:none; }
+    .hero {
+      position:relative; isolation:isolate; min-height:560px; margin-top:2rem;
+      padding:clamp(2rem,5vw,4.6rem); grid-template-columns:1fr 1fr; gap:1.5rem;
+      border:3px solid var(--text-primary); border-radius:42px;
+      background:linear-gradient(125deg,#ffd34f 0%,#ff986e 48%,#ff6d78 100%);
+      box-shadow:10px 12px 0 var(--text-primary);
+      overflow:hidden;
+    }
+    .hero::before {
+      content:"🐟  ✦  🧶"; position:absolute; z-index:-1; right:3%; top:5%;
+      color:#fff; font-size:clamp(2rem,5vw,4rem); letter-spacing:.35em;
+      transform:rotate(12deg); opacity:.7;
+    }
+    .hero::after {
+      content:"🐾"; position:absolute; z-index:-1; left:45%; bottom:2%;
+      font-size:7rem; opacity:.12; transform:rotate(-20deg);
+    }
+    .hero .badge {
+      background:#fff8df; color:#282044; border:2px solid #282044;
+      border-radius:999px; padding:.55rem 1rem; font-weight:900;
+      box-shadow:4px 4px 0 #282044; transform:rotate(-2deg);
+    }
+    .hero h1 {
+      color:#282044; font-size:clamp(3rem,6vw,5.25rem); line-height:.98;
+      letter-spacing:-.055em; max-width:11ch; margin:1.3rem 0;
+      text-wrap:balance;
+    }
+    .hero p { color:#332747; font-weight:650; font-size:1.08rem; max-width:43ch; }
+    .hero-actions { margin-top:1.7rem; }
+    .btn-primary,.btn-secondary {
+      border:2px solid #282044; border-radius:16px; font-weight:900;
+      box-shadow:4px 5px 0 #282044; transition:transform .2s ease,box-shadow .2s ease;
+    }
+    .btn-primary { background:#20c5b3; color:#17213a; }
+    .btn-primary:hover { background:#44e0cb; transform:translateY(-3px) rotate(-1deg); }
+    .btn-secondary { background:#fff8df; color:#282044; }
+    .btn-secondary:hover { background:#fff; transform:translateY(-3px) rotate(1deg); }
+    .hero-illustration {
+      display:grid; place-items:center; min-height:370px; padding:1.2rem;
+      background:#20c5b3; border:3px solid #282044;
+      border-radius:48% 42% 38% 44% / 43% 42% 50% 48%;
+      box-shadow:8px 9px 0 #282044; transform:rotate(2deg);
+    }
+    .hero-illustration svg { width:min(100%,440px); height:auto; filter:drop-shadow(0 12px 0 rgba(40,32,68,.12)); }
+    .hero-illustration::after {
+      content:"¡RONRONEO POWER!"; right:0; bottom:8%; background:#8d5be8;
+      border:2px solid #282044; color:#fff; font-size:.75rem;
+      box-shadow:4px 4px 0 #282044; transform:rotate(5deg);
+    }
+    .cat-float { animation:catBounce 4.8s ease-in-out infinite; transform-origin:50% 80%; }
+    @keyframes catBounce { 0%,100%{transform:translateY(0) rotate(0)} 50%{transform:translateY(-12px) rotate(-2deg)} }
+    section { position:relative; padding:5rem 0 4rem; }
+    section:nth-of-type(even)::before {
+      content:"✦"; position:absolute; right:2%; top:2rem; color:var(--coral);
+      font-size:3rem; transform:rotate(18deg); opacity:.75;
+    }
+    .section-header-row { align-items:center; margin-bottom:2.4rem; }
+    .section-tag {
+      display:inline-block; padding:.35rem .85rem; border:2px solid var(--text-primary);
+      border-radius:999px; background:var(--sun); color:#282044;
+      font-weight:900; letter-spacing:.08em; transform:rotate(-2deg);
+    }
+    .section-tag.sky { background:#65dbea; }
+    .section-tag.coral { background:#ff8b82; }
+    .section-header h2,.friendship-panel h2 {
+      font-size:clamp(2.2rem,4vw,3.35rem); letter-spacing:-.045em;
+      margin:.65rem 0; text-wrap:balance;
+    }
+    .section-header p { color:var(--text-secondary); font-weight:550; }
+    .grid-3,.grid-2 { gap:1.35rem; }
+    .card {
+      position:relative; background:var(--bg-card); border:2px solid var(--text-primary);
+      border-radius:26px 26px 26px 10px; padding:1.65rem;
+      box-shadow:5px 6px 0 var(--text-primary);
+      transition:transform .22s ease,box-shadow .22s ease;
+    }
+    .card:nth-child(3n+1) { --card-accent:#ffd34f; }
+    .card:nth-child(3n+2) { --card-accent:#6de0d1; }
+    .card:nth-child(3n) { --card-accent:#ff9b91; }
+    .card::after {
+      content:""; position:absolute; top:-10px; right:18px; width:24px; height:24px;
+      border:2px solid var(--text-primary); border-radius:50%;
+      background:var(--card-accent); box-shadow:2px 2px 0 var(--text-primary);
+    }
+    .card:hover { transform:translateY(-7px) rotate(-.6deg); box-shadow:7px 10px 0 var(--text-primary); }
+    .card-cat-badge {
+      display:grid; place-items:center; background:var(--card-accent,#ffd34f);
+      border:2px solid var(--text-primary); border-radius:22px 22px 22px 7px;
+      box-shadow:3px 4px 0 var(--text-primary); transform:rotate(-4deg);
+    }
+    .card h3 { font-size:1.38rem; margin-bottom:.55rem; letter-spacing:-.025em; }
+    .card p { color:var(--text-secondary); font-size:.94rem; }
+    .cat-banner {
+      margin-top:2rem; display:flex; align-items:center; gap:1.5rem;
+      border:2px solid var(--text-primary); border-radius:26px;
+      background:#b9f1e7; color:#282044; box-shadow:5px 6px 0 var(--text-primary);
+    }
+    .cat-banner p { color:#383052; }
+    .cat-banner.warning { background:#ffd7a1; }
+    .cat-banner h3 { color:#282044; }
+    .friendship-panel {
+      background:linear-gradient(130deg,#d9f8f2,#e8dcff 60%,#ffe4d5);
+      border:3px solid var(--text-primary); border-radius:36px;
+      box-shadow:7px 8px 0 var(--text-primary);
+    }
+    .friendship-panel p { color:#48405f; }
+    .lang-item { border:2px solid var(--text-primary); border-radius:20px; background:#fff; }
+    .lang-item strong { color:#e95562; }
+    .checklist-box {
+      background:var(--bg-card); border:3px solid var(--text-primary);
+      border-radius:32px; box-shadow:7px 8px 0 var(--text-primary);
+    }
+    .progress-track { height:14px; background:var(--sun-soft); border:2px solid var(--text-primary); }
+    .progress-fill { background:linear-gradient(90deg,#17bfae,#8c5be8,#ff786e); }
+    .check-item { border:1.5px solid var(--border); background:var(--bg-primary); }
+    .check-item:hover { background:var(--sun-soft); }
+    .check-item.done { background:var(--mint-soft); }
+    .btn-contact,.btn-bsky { border:2px solid var(--text-primary); box-shadow:3px 4px 0 var(--text-primary); font-weight:850; }
+    .btn-contact { background:#ff8b82; color:#282044; }
+    .btn-bsky { background:#7addeb; color:#282044; }
+    footer { background:#282044; color:#fff9ee; border-top:5px solid #ffc928; }
+    .footer-about p { color:#f4eefa; }
+    .footer-about a { color:#ffd45b; }
+    .skip-link:focus { z-index:100; }
+    a:focus-visible,button:focus-visible,input:focus-visible { outline:4px solid #8d5be8; outline-offset:4px; }
+    @media(max-width:900px) {
+      .nav-bar { height:auto; min-height:76px; flex-wrap:wrap; padding: .8rem 0; }
+      .nav-links { order:3; width:100%; overflow-x:auto; padding:.3rem 0 .45rem; }
+      .nav-links a { flex:0 0 auto; }
+      .hero { grid-template-columns:1fr 1fr; }
+    }
+    @media(max-width:820px) {
+      .hero { margin-top:1.2rem; padding:2rem; min-height:0; }
+      .hero::before { inset:auto 0 48% 52%; }
+      .hero-illustration { min-height:280px; }
+      section { padding:3.5rem 0; }
+    }
+    @media(max-width:600px) {
+      .container { padding-left:1rem; padding-right:1rem; }
+      .brand { font-size:1.12rem; }
+      .hero { grid-template-columns:1fr; border-radius:28px; box-shadow:6px 7px 0 var(--text-primary); }
+      .hero h1 { font-size:clamp(2.8rem,13vw,4rem); max-width:12ch; }
+      .hero-illustration { min-height:240px; width:92%; margin:0 auto .8rem; }
+      .hero-illustration svg { width:min(100%,350px); }
+      .hero-actions { flex-direction:column; }
+      .hero-actions a { text-align:center; }
+      .section-header-row { gap:.7rem; }
+      .section-header-row > svg { width:76px; flex:0 0 76px; }
+      .grid-3,.grid-2 { grid-template-columns:1fr; }
+      .cat-banner { flex-direction:column; align-items:flex-start; }
+      .cat-banner svg { align-self:center; }
+      .friendship-panel { border-radius:25px; }
+      .footer-inner { flex-direction:column; text-align:center; }
+    }
+    @media(prefers-reduced-motion:reduce) {
+      *,*::before,*::after { scroll-behavior:auto !important; animation:none !important; transition:none !important; }
+    }
+
+  
+
+/* ===== CARTOON REBUILD: estructura visual, no solo cambio de paleta ===== */
+:root{--ink:#302447;--orange:#ff9638;--turq:#39c8bd;--yellow:#ffd34e;--coral:#ff786e;--purple:#9d82df;--paper:#fffaf0;--stroke:4px solid var(--ink);--shadow-pop:8px 9px 0 var(--ink)}
+body{background:var(--paper);background-image:radial-gradient(#f2dcae 1.15px,transparent 1.15px);background-size:22px 22px;color:var(--ink)}
+[data-theme="dark"] body{background-color:#201a32;background-image:radial-gradient(#49405f 1.15px,transparent 1.15px)}
+header{background:#302447;border:0;box-shadow:0 5px 0 #211a33;color:#fff}
+.brand,.nav-links a{color:#fff}.brand svg{filter:drop-shadow(2px 3px 0 #171323)}
+.nav-links a:hover{background:#51406f;color:#ffe27a}.nav-links a.active,.nav-links a[aria-current="true"]{background:#ffcf4a;color:#302447;box-shadow:3px 3px 0 #171323}
+.theme-btn{background:#40d0c3;color:#302447;border:3px solid #171323;box-shadow:3px 3px 0 #171323;font-weight:900}
+.paw-marquee{height:34px;background:#ffcf4a;border-bottom:3px solid var(--ink);display:flex;align-items:center;justify-content:space-evenly;overflow:hidden;font-size:17px;letter-spacing:1rem}
+main.container{max-width:1220px}
+.hero{position:relative;isolation:isolate;margin:30px calc(50% - 50vw) 50px;padding:60px max(calc((100vw - 1180px)/2),28px) 55px;min-height:570px;grid-template-columns:1fr 1.1fr;gap:12px;background:#ff9638;border-top:5px solid var(--ink);border-bottom:5px solid var(--ink);overflow:hidden}
+.hero:before{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(circle at 8% 18%,#ffe16a 0 8px,transparent 9px),radial-gradient(circle at 92% 20%,#fff5ce 0 13px,transparent 14px),radial-gradient(circle at 17% 83%,#ff786e 0 17px,transparent 18px),radial-gradient(circle at 82% 82%,#43d0c5 0 19px,transparent 20px);background-size:120px 120px,170px 170px,190px 190px,210px 210px}
+.hero .badge{background:#fff1b6;color:#302447;border:3px solid var(--ink);box-shadow:4px 4px 0 var(--ink);transform:rotate(-3deg);font-weight:900}
+.hero h1{font-size:clamp(2.8rem,5.6vw,5.4rem);line-height:.98;letter-spacing:-.055em;color:#302447;text-shadow:3px 3px 0 #fff1bd;max-width:620px}
+.hero p{font-size:1.15rem;max-width:52ch;color:#302447;font-weight:700}
+.btn-primary,.btn-secondary{border:3px solid var(--ink);box-shadow:5px 5px 0 var(--ink);border-radius:16px;font-weight:900;transition:transform .18s,box-shadow .18s}
+.btn-primary{background:#9e82e5;color:#fff}.btn-secondary{background:#fff0a9;color:#302447}
+.btn-primary:hover,.btn-secondary:hover{transform:translate(3px,3px);box-shadow:2px 2px 0 var(--ink)}
+.hero-illustration{background:#46cfc4;border:5px solid var(--ink);border-radius:48% 52% 43% 57% / 49% 45% 55% 51%;padding:0;box-shadow:10px 11px 0 var(--ink);min-height:445px;position:relative;overflow:visible}
+.hero-stage{width:100%;height:100%;min-height:445px;position:relative;display:grid;place-items:center;overflow:visible}
+.hero-mascot{width:min(100%,520px);height:auto;max-height:490px;filter:drop-shadow(7px 8px 0 #302447);animation:heroBob 4s ease-in-out infinite;transform-origin:50% 80%}
+.hero-sticker{border:3px solid var(--ink);box-shadow:4px 4px 0 var(--ink);font-weight:1000}.sticker-zap{background:#ffe16a;color:#302447;transform:rotate(9deg)}.sticker-heart{background:#ff786e}
+.hero-toy{filter:drop-shadow(3px 3px 0 var(--ink));font-size:2.4rem}
+.orbit-doodle{position:absolute;font-size:2.3rem;filter:drop-shadow(2px 3px 0 #302447);animation:orbitBob 3.2s ease-in-out infinite}.doodle-star{top:6%;left:10%;color:#fff}.doodle-paw{top:20%;right:3%;animation-delay:-.8s}.doodle-fish{bottom:11%;left:5%;animation-delay:-1.4s}.doodle-yarn{bottom:8%;right:5%;animation-delay:-2s}
+.hero-speech{position:absolute;right:-3%;top:2%;z-index:3;background:#fff2ad;color:#302447;border:4px solid #302447;border-radius:48% 52% 50% 42%;padding:15px 19px;font-weight:1000;font-size:1rem;line-height:1.1;text-align:center;transform:rotate(8deg);box-shadow:5px 5px 0 #302447}
+@keyframes heroBob{0%,100%{transform:translateY(0) rotate(-1deg)}50%{transform:translateY(-13px) rotate(1deg)}}@keyframes orbitBob{0%,100%{transform:translateY(0) rotate(-8deg)}50%{transform:translateY(-9px) rotate(9deg)}}
+section{padding:4.5rem 0}.cartoon-section{position:relative}.cartoon-section:before{content:attr(data-sticker);position:absolute;top:17px;right:4%;padding:8px 15px;background:#ffe16a;color:#302447;border:3px solid #302447;border-radius:12px;font-size:.78rem;font-weight:1000;letter-spacing:.07em;transform:rotate(4deg);box-shadow:3px 3px 0 #302447}
+.section-header{max-width:700px}.section-tag{display:inline-block;background:#302447;color:#fff!important;padding:5px 12px;border-radius:7px;transform:rotate(-2deg);letter-spacing:.08em}.section-header h2,.friendship-panel h2{font-size:clamp(2rem,4vw,3rem);letter-spacing:-.04em;color:#302447;text-shadow:2px 2px 0 #ffe16a}
+.section-header-row>svg{width:125px;height:115px;filter:drop-shadow(4px 4px 0 #302447);animation:heroBob 3.8s ease-in-out infinite}
+.grid-3,.grid-2{gap:26px}
+.card.story-card{position:relative;overflow:visible;padding:0 0 24px;border:4px solid var(--ink);border-radius:22px;background:#fffdf6;box-shadow:7px 8px 0 var(--ink);transition:transform .2s,box-shadow .2s;isolation:isolate}
+.card.story-card:nth-child(3n+1){transform:rotate(-1.1deg)}.card.story-card:nth-child(3n+2){transform:rotate(1deg)}.card.story-card:nth-child(3n){transform:rotate(-.4deg)}
+.card.story-card:hover{transform:translateY(-8px) rotate(0deg) scale(1.015);box-shadow:10px 13px 0 var(--ink);z-index:3}
+.card-illustration{height:188px;position:relative;overflow:hidden;border-radius:17px 17px 0 0;background:var(--art-bg);border-bottom:4px solid var(--ink);display:flex;align-items:center;justify-content:center}
+.card-illustration:before{content:"";position:absolute;width:180px;height:180px;border-radius:50%;background:var(--art-light);left:-45px;top:-85px;border:3px solid var(--ink)}
+.card-illustration svg{height:100%;width:100%;max-width:270px;position:relative;z-index:1;overflow:visible}.card-mascot{transform-origin:90px 130px;animation:cardPeek 4.5s ease-in-out infinite}.card-illustration span{position:absolute;right:10px;top:10px;z-index:2;background:#fff;border:3px solid var(--ink);border-radius:9px;padding:4px 9px;font-size:.7rem;font-weight:1000;transform:rotate(5deg);box-shadow:2px 2px 0 var(--ink)}
+@keyframes cardPeek{0%,90%,100%{transform:translateY(0)}94%{transform:translateY(-5px) rotate(-2deg)}}
+.card-cat-badge{display:none}.card.story-card h3{padding:20px 24px 6px;font-size:1.35rem;color:#302447}.card.story-card p{padding:0 24px;color:#554b68;font-size:.96rem;line-height:1.65}
+.cat-banner{background:#ffe16a;border:4px solid var(--ink);border-radius:22px;box-shadow:7px 7px 0 var(--ink);padding:20px 25px}.cat-banner.warning{background:#ff9a8b}.cat-banner svg{filter:drop-shadow(3px 3px 0 #302447)}
+.friendship-panel{background:#a58ae8;border:5px solid var(--ink);border-radius:30px;box-shadow:9px 10px 0 var(--ink);position:relative;overflow:hidden}.friendship-panel:after{content:"♥  ♥  ♥";position:absolute;right:18px;top:12px;font-size:2rem;color:#fff2a8;letter-spacing:10px;transform:rotate(12deg)}.friendship-panel h2,.friendship-panel p{color:#302447}.lang-item{border:3px solid var(--ink);border-radius:15px;box-shadow:4px 4px 0 var(--ink)}
+.checklist-box{border:4px solid var(--ink);border-radius:24px;box-shadow:8px 8px 0 var(--ink);background:#fffdf6}.check-item{border:2px solid #302447!important;border-radius:12px!important;background:#fff!important}.check-item.done{background:#d9fff3!important}.progress-track{border:2px solid var(--ink);background:#fff}.progress-fill{background:#42cabe!important}
+.checklist-contact{background:#fff0ad;border:3px dashed var(--ink);border-radius:18px;padding:18px}.btn-contact,.btn-bsky{border:3px solid var(--ink);border-radius:13px;box-shadow:4px 4px 0 var(--ink);font-weight:900}
+footer{background:#302447;color:#fff;border-top:5px solid #ffcf4a}footer a{color:#ffe16a}.footer-inner svg{filter:drop-shadow(3px 3px 0 #171323)}
+[data-theme="dark"] .card.story-card,[data-theme="dark"] .checklist-box{background:#302847;border-color:#171323;box-shadow:7px 8px 0 #100d18}[data-theme="dark"] .card.story-card h3,[data-theme="dark"] .card.story-card p,[data-theme="dark"] .section-header h2,[data-theme="dark"] .friendship-panel h2,[data-theme="dark"] .friendship-panel p{color:#fff7e8}[data-theme="dark"] .section-header h2{ text-shadow:2px 2px 0 #795bb8}[data-theme="dark"] .check-item{background:#3d3455!important;color:#fff}[data-theme="dark"] .check-item.done{background:#285b56!important}
+@media(max-width:850px){.hero{grid-template-columns:1fr;padding:44px 25px 48px;min-height:0;text-align:center}.hero p{margin-left:auto;margin-right:auto}.hero-actions{justify-content:center}.hero-illustration{width:min(90%,490px);margin:18px auto 0;min-height:330px}.hero-stage{min-height:330px}.hero-mascot{max-height:360px}.hero-speech{right:-2%;top:0}.nav-bar{height:auto;min-height:70px;flex-wrap:wrap;padding-top:10px;padding-bottom:10px}.nav-links{order:3;width:100%;overflow-x:auto;justify-content:flex-start}.nav-links a{font-size:.82rem}.theme-btn{margin-left:auto}.cartoon-section:before{display:none}}
+@media(max-width:560px){.hero{margin-top:16px;padding:36px 18px}.hero h1{font-size:2.7rem}.hero-illustration{width:100%;min-height:270px}.hero-stage{min-height:270px}.hero-mascot{max-height:290px}.orbit-doodle{font-size:1.6rem}.hero-speech{font-size:.78rem;padding:10px}.card-illustration{height:165px}.card.story-card{transform:none}.paw-marquee{letter-spacing:.45rem}.section-header-row>svg{width:82px;height:82px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important;transition-duration:.01ms!important}}
+
+</style>
+<style id="gatuna-editorial-redesign">
+    :root {
+      --bg-primary: #fbf8f1;
+      --bg-secondary: #f1eadc;
+      --bg-card: #fffefa;
+      --text-primary: #292a25;
+      --text-secondary: #68675d;
+      --coral: #c66d43;
+      --coral-hover: #a95531;
+      --coral-soft: #f5e5d9;
+      --sun: #d7a64a;
+      --sun-soft: #f6edda;
+      --mint: #718477;
+      --mint-soft: #e7eee6;
+      --sky: #66828a;
+      --sky-soft: #e7eff0;
+      --border: #e7dfd1;
+      --shadow: 0 18px 48px -30px rgba(48, 42, 31, .32);
+      --radius: 24px;
+    }
+
+    [data-theme="dark"] {
+      --bg-primary: #1d211e;
+      --bg-secondary: #292f29;
+      --bg-card: #272d28;
+      --text-primary: #f3efe5;
+      --text-secondary: #c2c2b5;
+      --coral: #e49a70;
+      --coral-hover: #f0ad84;
+      --coral-soft: #3b2d26;
+      --sun: #e5bd70;
+      --sun-soft: #393326;
+      --mint: #9eb4a0;
+      --mint-soft: #2c3930;
+      --sky: #9ab9bf;
+      --sky-soft: #29383a;
+      --border: #3c443c;
+      --shadow: 0 18px 48px -30px rgba(0, 0, 0, .7);
+    }
+
+    html { scroll-padding-top: 104px; }
+    body {
+      line-height: 1.75;
+      letter-spacing: -.012em;
+      background-image: radial-gradient(ellipse at 8% 7%, rgba(215,166,74,.09), transparent 28rem);
+    }
+    h1, h2, h3 { letter-spacing: -.035em; }
+    .container { max-width: 1160px; padding-left: 1.5rem; padding-right: 1.5rem; }
+
+    header {
+      background-color: color-mix(in srgb, var(--bg-primary) 92%, transparent);
+      border-bottom-color: color-mix(in srgb, var(--border) 80%, transparent);
+      box-shadow: 0 8px 24px -24px rgba(0,0,0,.4);
+    }
+    .nav-bar { min-height: 82px; height: auto; }
+    .brand { font-size: 1.34rem; gap: .75rem; white-space: nowrap; }
+    .brand svg { width: 42px; height: 42px; }
+    .nav-links { gap: .15rem; }
+    .nav-links a {
+      font-size: .84rem;
+      padding: .48rem .72rem;
+      color: var(--text-secondary);
+    }
+    .nav-links a.active, .nav-links a[aria-current="true"] {
+      background: var(--text-primary);
+      color: var(--bg-primary);
+      box-shadow: none;
+    }
+    [data-theme="dark"] .nav-links a.active,
+    [data-theme="dark"] .nav-links a[aria-current="true"] { color: #1d211e; }
+    .theme-btn {
+      background: var(--bg-card);
+      border-color: var(--border);
+      padding: .58rem .85rem;
+      font-size: .8rem;
+    }
+
+    .hero {
+      position: relative;
+      isolation: isolate;
+      padding: 5.2rem 0 4.5rem;
+      gap: clamp(2rem, 5vw, 5rem);
+      min-height: 510px;
+    }
+    .hero::before {
+      content: "";
+      position: absolute;
+      z-index: -1;
+      inset: 1.2rem -2rem 1rem 34%;
+      border-radius: 48% 42% 34% 46% / 42% 44% 48% 48%;
+      background: linear-gradient(135deg, var(--bg-secondary), var(--sun-soft));
+      opacity: .9;
+      transform: rotate(-2deg);
+    }
+    .badge {
+      background: var(--mint-soft);
+      color: var(--mint);
+      font-size: .76rem;
+      letter-spacing: .075em;
+      text-transform: uppercase;
+      padding: .48rem .9rem;
+      margin-bottom: 1.25rem;
+    }
+    .hero h1 {
+      font-size: clamp(2.8rem, 5.5vw, 4.65rem);
+      line-height: 1.04;
+      max-width: 12ch;
+      margin-bottom: 1.35rem;
+    }
+    .hero p {
+      max-width: 48ch;
+      font-size: 1.08rem;
+      color: var(--text-secondary);
+    }
+    .hero-actions { gap: .75rem; }
+    .btn-primary, .btn-secondary {
+      padding: .9rem 1.35rem;
+      font-size: .88rem;
+      border-radius: 999px;
+    }
+    .btn-primary {
+      background: var(--coral);
+      box-shadow: 0 12px 24px -14px var(--coral);
+    }
+    .btn-secondary {
+      background: var(--bg-card);
+      border-color: var(--border);
+      color: var(--text-primary);
+    }
+    .hero-illustration {
+      position: relative;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 34px 34px 34px 90px;
+      padding: 1.8rem;
+      box-shadow: 0 28px 65px -42px rgba(49, 42, 30, .5);
+      transform: rotate(1.5deg);
+    }
+    .hero-illustration::after {
+      content: "MIAU, QUÉ BIEN ESTÁS";
+      position: absolute;
+      right: -1.1rem;
+      bottom: 1.3rem;
+      padding: .55rem .85rem;
+      border-radius: 999px;
+      background: var(--coral);
+      color: #fffaf3;
+      font-size: .63rem;
+      font-weight: 800;
+      letter-spacing: .11em;
+      transform: rotate(-5deg);
+      box-shadow: var(--shadow);
+    }
+    .cat-float { animation-duration: 5.5s; }
+
+    section { padding: 4.1rem 0; }
+    section:nth-of-type(even) { position: relative; }
+    .section-header-row { margin-bottom: 2rem; }
+    .section-tag {
+      color: var(--mint);
+      font-size: .72rem;
+      letter-spacing: .14em;
+    }
+    .section-header h2, .friendship-panel h2 {
+      font-size: clamp(2rem, 3.5vw, 2.8rem);
+      line-height: 1.1;
+    }
+    .section-header p { max-width: 62ch; }
+    .grid-3, .grid-2 { gap: 1.15rem; }
+    .card {
+      border-radius: 22px;
+      padding: 1.65rem;
+      box-shadow: 0 12px 35px -30px rgba(39, 35, 26, .5);
+      transition: transform .24s ease, box-shadow .24s ease, border-color .24s ease;
+    }
+    .card:hover {
+      transform: translateY(-4px);
+      box-shadow: var(--shadow);
+      border-color: color-mix(in srgb, var(--coral) 35%, var(--border));
+    }
+    .card-cat-badge {
+      width: 66px;
+      height: 66px;
+      border-radius: 22px;
+      margin-bottom: 1.2rem;
+    }
+    .card h3 { font-size: 1.28rem; }
+    .card p { font-size: .93rem; }
+    .cat-banner {
+      border-radius: 22px;
+      padding: 1.45rem 1.7rem;
+      box-shadow: none;
+    }
+    .cat-banner.warning { background: var(--coral-soft); }
+    .friendship-panel {
+      background: linear-gradient(120deg, var(--mint-soft), var(--bg-secondary));
+      border: 1px solid var(--border);
+      border-radius: 30px;
+      padding: clamp(1.5rem, 4vw, 3rem);
+      gap: 2.5rem;
+      box-shadow: var(--shadow);
+    }
+    .friendship-panel p { color: var(--text-secondary); }
+    .lang-item {
+      border-radius: 17px;
+      padding: 1rem 1.2rem;
+      box-shadow: 0 8px 24px -22px rgba(0,0,0,.4);
+    }
+    .lang-item strong { color: var(--coral); }
+    .checklist-box {
+      border-radius: 28px;
+      padding: clamp(1.25rem, 3vw, 2.2rem);
+      box-shadow: var(--shadow);
+    }
+    .progress-track { border-radius: 99px; overflow: hidden; }
+    .progress-fill { background: var(--mint); border-radius: 99px; }
+    .check-item { border-radius: 14px; }
+    .checklist-contact {
+      border-top: 1px solid var(--border);
+      margin-top: 1.5rem;
+      padding-top: 1.5rem;
+    }
+    .btn-contact, .btn-bsky {
+      border-radius: 999px;
+      padding: .72rem 1.1rem;
+      font-size: .86rem;
+    }
+    footer {
+      background: var(--text-primary);
+      color: var(--bg-primary);
+      margin-top: 2rem;
+      padding: 1.3rem 0;
+    }
+    .footer-inner { gap: 1.5rem; }
+    .footer-about p { color: color-mix(in srgb, var(--bg-primary) 82%, transparent); }
+    .footer-about a { color: #e9bd7a; text-decoration-thickness: 1px; text-underline-offset: 3px; }
+    .footer-about a:hover { color: #fff0cf; }
+
+    a:focus-visible, button:focus-visible, input:focus-visible {
+      outline: 3px solid var(--sun);
+      outline-offset: 3px;
+    }
+    .skip-link:focus {
+      background: var(--text-primary);
+      color: var(--bg-primary);
+      border-radius: 8px;
+      padding: .7rem 1rem;
+    }
+
+    @media (max-width: 900px) {
+      .nav-bar { gap: .6rem; }
+      .nav-links a { padding: .45rem .6rem; }
+      .hero { gap: 2rem; }
+      .hero::before { inset: 1.2rem -1rem 1rem 25%; }
+    }
+    @media (max-width: 820px) {
+      .container { padding-left: 1.15rem; padding-right: 1.15rem; }
+      .nav-bar { padding-top: .75rem; padding-bottom: .65rem; }
+      .nav-links { gap: .25rem; }
+      .nav-links a { font-size: .82rem; }
+      .hero { padding: 3.4rem 0 3rem; min-height: 0; }
+      .hero::before { inset: 40% -1rem 0 5%; }
+      .hero h1 { max-width: 15ch; }
+      .hero-illustration { max-width: 520px; width: 100%; margin: 0 auto; }
+      section { padding: 3.2rem 0; }
+      .friendship-panel { gap: 1.5rem; }
+    }
+    @media (max-width: 520px) {
+      .brand { font-size: 1.12rem; }
+      .brand svg { width: 36px; height: 36px; }
+      .theme-btn { padding: .5rem .65rem; }
+      .hero h1 { font-size: clamp(2.55rem, 12vw, 3.4rem); }
+      .hero p { font-size: 1rem; }
+      .hero-actions { flex-direction: column; align-items: stretch; }
+      .hero-actions a { text-align: center; }
+      .hero-illustration { padding: 1rem; border-radius: 26px 26px 26px 64px; }
+      .hero-illustration svg { max-width: 100%; height: auto; }
+      .grid-3, .grid-2 { grid-template-columns: 1fr; }
+      .card { padding: 1.4rem; }
+      .cat-banner { padding: 1.25rem; }
+      .checklist-box { padding: 1.1rem; }
+      .contact-actions { flex-direction: column; align-items: stretch; }
+      .contact-actions a { text-align: center; }
+      .footer-inner { flex-direction: column; text-align: center; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .cat-float { animation: none !important; }
+      .card, .btn-primary, .btn-secondary { transition: none !important; }
+    }
   </style>
+<style>
+/* === TU PAGINA GATUNA · REDISEÑO CARTOON === */
+:root{--ink:#34264e;--orange:#ff8b32;--turquoise:#32c9c1;--yellow:#ffd84d;--coral:#ff6e78;--purple:#8e68df;--paper:#fff9ed;--bg-primary:#fff9ed;--bg-secondary:#fff0d3;--bg-card:#fffef9;--text-primary:#34264e;--text-secondary:#5c5271;--border:#34264e;--shadow:7px 8px 0 rgba(52,38,78,.13);--radius:27px}
+[data-theme="dark"]{--bg-primary:#211b35;--bg-secondary:#302448;--bg-card:#302846;--text-primary:#fff8e9;--text-secondary:#e0d4f5;--border:#f6d5a1;--shadow:7px 8px 0 rgba(0,0,0,.24)}
+body{background-color:var(--bg-primary);background-image:radial-gradient(rgba(142,104,223,.12) 1.5px,transparent 1.5px);background-size:22px 22px;overflow-x:hidden}
+header{background:var(--paper);border-bottom:3px solid var(--ink);box-shadow:0 5px 0 rgba(52,38,78,.08)}
+[data-theme="dark"] header{background:#211b35}
+.nav-bar{height:82px}.brand{font-size:1.35rem;letter-spacing:-.7px}.brand svg{filter:drop-shadow(2px 3px 0 var(--yellow));transform:rotate(-8deg)}
+.nav-links a{color:var(--ink);font-weight:800;border:2px solid transparent}.nav-links a:hover{color:var(--ink);background:var(--yellow);border-color:var(--ink);transform:rotate(-2deg)}
+.nav-links a.active,.nav-links a[aria-current="true"]{background:var(--purple);color:white;border:2px solid var(--ink);box-shadow:3px 4px 0 var(--ink)}
+.theme-btn{background:var(--yellow);border:2px solid var(--ink);color:var(--ink);box-shadow:3px 4px 0 var(--ink);font-weight:900}.theme-btn:hover{transform:translate(-2px,-2px);box-shadow:5px 6px 0 var(--ink)}
+.container{max-width:1220px}
+.hero{position:relative;isolation:isolate;min-height:570px;margin:34px auto 80px;padding:58px 54px 48px;grid-template-columns:1fr 1.05fr;gap:12px;background:#ffca45;border:4px solid var(--ink);border-radius:48px 48px 48px 16px;box-shadow:12px 13px 0 var(--ink);overflow:hidden}
+.hero:before{content:"";position:absolute;z-index:-1;width:540px;height:540px;border-radius:50%;background:#ffed9b;right:5%;top:4%;border:4px dashed var(--ink)}
+.hero:after{content:"✦";position:absolute;right:43%;top:10%;font-size:54px;color:var(--coral);text-shadow:3px 3px 0 var(--ink);transform:rotate(12deg)}
+.hero .badge{background:var(--turquoise);color:var(--ink);border:2px solid var(--ink);box-shadow:3px 4px 0 var(--ink);font-size:.92rem;font-weight:900;transform:rotate(-2deg)}
+.hero h1{font-family:'Fraunces',Georgia,serif;font-size:clamp(3rem,5.3vw,5.2rem);line-height:.98;letter-spacing:-2px;color:var(--ink);max-width:10ch;text-shadow:2px 3px 0 rgba(255,255,255,.55);margin:10px 0 22px}
+.hero p{font-size:1.14rem;font-weight:700;color:#49365e;max-width:44ch}
+.hero-actions{gap:16px}.btn-primary,.btn-secondary,.btn-contact,.btn-bsky{border:3px solid var(--ink);border-radius:15px;box-shadow:5px 6px 0 var(--ink);font-weight:900;transition:transform .18s ease,box-shadow .18s ease}
+.btn-primary{background:var(--coral);color:var(--ink)}.btn-secondary{background:var(--turquoise);color:var(--ink)}
+.btn-primary:hover,.btn-secondary:hover,.btn-contact:hover,.btn-bsky:hover{transform:translate(3px,3px) rotate(-1deg);box-shadow:2px 3px 0 var(--ink)}
+.hero-illustration{position:relative;min-height:440px;background:transparent;border:0;padding:0;display:grid;place-items:center;overflow:visible}
+.hero-stage{position:relative;width:min(100%,500px);height:440px;display:grid;place-items:center;isolation:isolate}
+.hero-mascot{width:100%;height:auto;max-height:450px;overflow:visible;filter:drop-shadow(9px 10px 0 rgba(52,38,78,.18));animation:mascotBob 4s ease-in-out infinite;transform-origin:50% 75%}
+.hero-sticker{position:absolute;z-index:2;border:3px solid var(--ink);box-shadow:4px 5px 0 var(--ink);font-weight:1000;color:var(--ink)}
+.sticker-zap{right:1%;top:9%;background:var(--coral);border-radius:50%;padding:17px 13px;transform:rotate(12deg);font-size:1.1rem}.sticker-heart{left:2%;top:34%;background:var(--purple);color:white;border-radius:50%;padding:8px 16px;font-size:2rem;transform:rotate(-15deg)}
+.hero-toy{position:absolute;z-index:3;font-size:2.6rem;filter:drop-shadow(2px 3px 0 white);animation:toyWiggle 3s ease-in-out infinite}.toy-fish{right:4%;bottom:9%;transform:rotate(-15deg)}.toy-yarn{left:2%;bottom:4%;animation-delay:-1s}.toy-paw{right:9%;top:1%;font-size:2rem;animation-delay:-2s}
+@keyframes mascotBob{0%,100%{transform:translateY(0) rotate(-1deg)}50%{transform:translateY(-9px) rotate(1deg)}}@keyframes toyWiggle{0%,100%{translate:0 0;rotate:-8deg}50%{translate:0 -8px;rotate:9deg}}
+main>section:not(.hero){position:relative;margin:0 auto 78px;padding:42px 38px 38px;border:3px solid var(--ink);border-radius:34px 34px 34px 12px;box-shadow:8px 9px 0 var(--ink);overflow:hidden;isolation:isolate}
+main>section:not(.hero):before{content:attr(data-sticker);position:absolute;z-index:4;right:26px;top:-1px;padding:9px 18px;background:var(--yellow);color:var(--ink);border:3px solid var(--ink);border-top:0;border-radius:0 0 14px 14px;font-size:.78rem;font-weight:1000;letter-spacing:1px;transform:rotate(2deg)}
+#llegada{background:#c9f4ed}#alimentacion{background:#ffe5a0}#cuidados{background:#ffd8d7}#amigo{background:#e5d8ff}#preparativos{background:#d6f1ff}
+[data-theme="dark"] #llegada{background:#214b4a}[data-theme="dark"] #alimentacion{background:#594524}[data-theme="dark"] #cuidados{background:#59323d}[data-theme="dark"] #amigo{background:#40315f}[data-theme="dark"] #preparativos{background:#234454}
+.section-header{max-width:760px}.section-header h2,.friendship-panel h2{font-size:clamp(2rem,4vw,3.3rem);color:var(--ink);letter-spacing:-1px}
+[data-theme="dark"] .section-header h2,[data-theme="dark"] .friendship-panel h2{color:#fff8e9}
+.section-tag{display:inline-flex;background:var(--purple);color:white;border:2px solid var(--ink);border-radius:10px 10px 10px 2px;padding:7px 13px;font-weight:1000;box-shadow:3px 3px 0 var(--ink);transform:rotate(-2deg)}
+.section-tag.sky{background:var(--turquoise);color:var(--ink)}.section-tag.coral{background:var(--coral);color:var(--ink)}
+.section-header-row>svg{filter:drop-shadow(4px 5px 0 rgba(52,38,78,.22));transform:rotate(8deg) scale(1.25)}
+.grid-3,.grid-2{gap:20px}.card{position:relative;background:#fffdf7;border:3px solid var(--ink);border-radius:23px 23px 23px 8px;box-shadow:5px 6px 0 var(--ink);padding:24px 22px 25px;transition:transform .2s ease,box-shadow .2s ease;overflow:visible}
+[data-theme="dark"] .card{background:#312943;color:#fff8e9}
+.card:hover{transform:translateY(-7px) rotate(-.7deg);box-shadow:8px 11px 0 var(--ink)}.card:nth-child(even):hover{transform:translateY(-7px) rotate(.7deg)}
+.card-cat-badge{width:78px;height:78px;border:3px solid var(--ink);border-radius:24px 24px 24px 7px;background:var(--yellow);box-shadow:3px 4px 0 var(--ink);display:grid;place-items:center;margin-bottom:16px;transform:rotate(-5deg)}
+.card-cat-badge.mint{background:var(--turquoise)}.card-cat-badge.coral{background:var(--coral)}.card-cat-badge.sun{background:var(--yellow)}
+.card h3{font-size:1.3rem;color:var(--ink);margin-bottom:8px}[data-theme="dark"] .card h3{color:#fff1b9}
+.card p{font-size:.97rem;font-weight:550;line-height:1.65}
+.cartoon-card-1{border-radius:9px 24px 24px 24px}.cartoon-card-2{border-radius:24px 9px 24px 24px}.cartoon-card-3{border-radius:24px 24px 9px 24px}
+.cat-banner{margin-top:24px;background:var(--purple);color:white;border:3px solid var(--ink);border-radius:26px 26px 26px 8px;box-shadow:6px 7px 0 var(--ink);padding:18px 24px;gap:20px}.cat-banner h3{color:#fff1b9;font-size:1.35rem}.cat-banner p{color:white;font-weight:600}
+.friendship-panel{background:#bca2f5;border:3px solid var(--ink);border-radius:30px 30px 30px 9px;box-shadow:7px 8px 0 var(--ink);padding:34px;gap:26px}
+[data-theme="dark"] .friendship-panel{background:#40315f}.language-cards{gap:13px}.lang-item{background:#fff9ed;color:#34264e;border:3px solid var(--ink);border-radius:17px;padding:17px 18px;box-shadow:4px 5px 0 var(--ink);transition:transform .18s ease}.lang-item:nth-child(even){background:#baf0e8}.lang-item:nth-child(3){background:#ffd8d7}.lang-item:hover{transform:translateX(5px) rotate(-1deg)}
+.checklist-box{background:#fffdf7;border:3px solid var(--ink);border-radius:28px 28px 28px 9px;box-shadow:7px 8px 0 var(--ink);padding:28px}[data-theme="dark"] .checklist-box{background:#312943}
+.progress-track{height:15px;border:2px solid var(--ink);border-radius:30px;background:#eee3ff;overflow:hidden}.progress-fill{background:var(--turquoise);border-right:2px solid var(--ink)}
+.check-item{border:2px solid var(--ink);border-radius:14px;background:#fff4d5;padding:13px 14px;box-shadow:3px 3px 0 rgba(52,38,78,.18);font-weight:750;transition:transform .16s ease}.check-item:hover{transform:translateY(-3px) rotate(-.5deg)}.check-item input{accent-color:#8e68df}
+[data-theme="dark"] .check-item{background:#443858;color:#fff8e9}
+.checklist-contact{border-top:3px dashed var(--purple);margin-top:25px;padding-top:22px}.btn-contact{background:var(--coral);color:var(--ink)}.btn-bsky{background:var(--turquoise);color:var(--ink)}
+footer{background:#34264e;color:#fff8e9;border-top:5px solid var(--yellow);margin-top:40px;padding:28px 0}footer a{color:#ffdc68}footer svg{filter:drop-shadow(3px 4px 0 #1e172c)}
+/* Patitas, peces y bigotes como detalles de fondo, sin tapar la lectura */
+.cartoon-section:after{content:"🐾";position:absolute;z-index:-1;right:16px;bottom:2px;font-size:4rem;opacity:.15;transform:rotate(-20deg);pointer-events:none}
+#alimentacion:after{content:"🐟"}#cuidados:after{content:"🧶"}#amigo:after{content:"♥"}#preparativos:after{content:"📦"}
+@media(min-width:1000px){#llegada .grid-3 .card:nth-child(2){transform:translateY(14px)}#llegada .grid-3 .card:nth-child(2):hover{transform:translateY(5px) rotate(.7deg)}#alimentacion .grid-3 .card:nth-child(2){transform:translateY(12px)}#cuidados .grid-3 .card:nth-child(2){transform:translateY(12px)}}
+@media(max-width:850px){.hero{grid-template-columns:1fr;padding:38px 28px 25px;gap:0}.hero h1{max-width:13ch}.hero-illustration{min-height:350px}.hero-stage{height:350px;width:min(100%,390px)}.hero-mascot{max-height:350px}.hero:before{width:360px;height:360px;right:10%;top:auto;bottom:4%}main>section:not(.hero){padding:34px 24px 27px}.nav-bar{height:auto;min-height:76px;flex-wrap:wrap;padding-top:12px;padding-bottom:12px}.nav-links{order:3;width:100%;overflow-x:auto;padding:5px 0}.nav-links a{font-size:.82rem}}
+@media(max-width:520px){.hero{margin:18px auto 56px;padding:29px 20px 20px;border-radius:30px 30px 30px 10px;box-shadow:7px 8px 0 var(--ink)}.hero h1{font-size:clamp(2.7rem,13vw,3.8rem)}.hero-illustration{min-height:280px}.hero-stage{height:285px}.hero-mascot{max-height:290px}.hero-sticker{font-size:.8rem}.sticker-heart{font-size:1.4rem}.hero-toy{font-size:1.8rem}main>section:not(.hero){margin-bottom:55px;padding:32px 16px 22px;border-radius:25px 25px 25px 8px;box-shadow:6px 7px 0 var(--ink)}main>section:not(.hero):before{right:14px;font-size:.65rem}.section-header-row{align-items:flex-start}.card{padding:20px}.friendship-panel{padding:22px 17px}.checklist-box{padding:20px 15px}.cat-banner{padding:16px}.brand{font-size:1.12rem}}
+@media(prefers-reduced-motion:reduce){.hero-mascot,.hero-toy{animation:none!important}.card,.lang-item,.check-item,.btn-primary,.btn-secondary{transition:none!important}}
+</style>
+<style>
+/* Ajuste solicitado: paleta más clara y portada sencilla con gatito y ovillo */
+:root{
+ --paper:#fffdf7;--bg-primary:#fffdf7;--bg-secondary:#fff6e8;--bg-card:#fffefa;
+ --orange:#ffad68;--turquoise:#a9e8df;--yellow:#ffe9a6;--coral:#ffc0b7;--purple:#cbb9f0;
+ --text-primary:#49365e;--text-secondary:#70647f;--border:#49365e;--ink:#49365e;
+}
+body{background-color:#fffdf7;background-image:radial-gradient(rgba(170,145,207,.10) 1.2px,transparent 1.2px);background-size:24px 24px}
+header{background:#fffdf7}
+.hero{min-height:500px;grid-template-columns:1.08fr .92fr;gap:28px;padding:48px 52px 42px;background:#fff0d4;border-color:#49365e;box-shadow:9px 10px 0 rgba(73,54,94,.14);border-radius:42px 42px 42px 18px}
+.hero:before{width:430px;height:430px;right:5%;top:7%;background:#dff7f1;border:0}
+.hero:after{content:none}
+.hero .badge{background:#c9eee7;color:#49365e;border-color:#49365e;box-shadow:2px 3px 0 rgba(73,54,94,.15);transform:none}
+.hero h1{font-size:clamp(2.65rem,4.7vw,4.55rem);line-height:1.02;max-width:12ch;color:#49365e;text-shadow:2px 2px 0 #fff}
+.hero p{font-size:1.08rem;max-width:43ch;color:#665775}
+.hero-illustration{min-height:390px;display:grid;place-items:center;background:transparent;border:0;box-shadow:none}
+.hero-stage{width:min(100%,420px);height:390px;min-height:0;display:grid;place-items:center;overflow:visible}
+.hero-mascot{width:100%;max-height:390px;filter:drop-shadow(5px 7px 0 rgba(73,54,94,.10));animation:kittenPlay 4.2s ease-in-out infinite;transform-origin:50% 80%}
+.yarn-ball{transform-origin:353px 353px;animation:yarnNudge 2.4s ease-in-out infinite}
+.yarn-thread{stroke-dasharray:8 7;animation:threadPlay 3s linear infinite}
+.kitten-paw{transform-origin:302px 333px;animation:kittenPaw 1.8s ease-in-out infinite}
+@keyframes kittenPlay{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
+@keyframes yarnNudge{0%,100%{transform:rotate(0)}50%{transform:rotate(8deg)}}
+@keyframes threadPlay{to{stroke-dashoffset:-30}}
+@keyframes kittenPaw{0%,100%{transform:rotate(0)}50%{transform:rotate(-7deg) translate(-2px,2px)}}
+.btn-primary,.btn-secondary,.btn-contact,.btn-bsky{box-shadow:4px 5px 0 rgba(73,54,94,.18)}
+.btn-primary{background:#ffc0b7}.btn-secondary{background:#a9e8df}
+#llegada{background:#e5f8f3}#alimentacion{background:#fff2c9}#cuidados{background:#ffe9e5}#amigo{background:#f0eaff}#preparativos{background:#e7f4ff}
+.card{box-shadow:4px 5px 0 rgba(73,54,94,.14)}
+@media(max-width:850px){.hero{grid-template-columns:1fr;padding:34px 28px 25px;gap:4px;text-align:center}.hero h1{max-width:15ch;margin-left:auto;margin-right:auto}.hero p{margin-left:auto;margin-right:auto}.hero-illustration{min-height:320px}.hero-stage{height:320px;width:min(100%,370px)}.hero-mascot{max-height:320px}.hero:before{width:310px;height:310px;right:50%;transform:translateX(50%);top:auto;bottom:2%}}
+@media(max-width:520px){.hero{padding:28px 18px 20px}.hero h1{font-size:clamp(2.4rem,11vw,3.35rem)}.hero-illustration{min-height:275px}.hero-stage{height:275px;width:min(100%,320px)}.hero-mascot{max-height:275px}.hero:before{width:260px;height:260px}}
+@media(prefers-reduced-motion:reduce){.hero-mascot,.yarn-ball,.yarn-thread,.kitten-paw{animation:none!important}}
+</style>
+
+
+<style>
+/* Ajuste localizado: mejorar la legibilidad de la sección «Por qué es tu mejor amigo» */
+#amigo .friendship-panel{background:#e8ddff;color:#34264e}
+#amigo .friendship-panel h2{color:#34264e}
+#amigo .friendship-panel p{color:#49365e;font-weight:600;line-height:1.7}
+#amigo .friendship-panel .lang-item{background:#fffdf8;color:#34264e;border-color:#49365e}
+#amigo .friendship-panel .lang-item:nth-child(even){background:#e3f7f2;color:#34264e}
+#amigo .friendship-panel .lang-item:nth-child(3){background:#ffe9e5;color:#34264e}
+#amigo .friendship-panel .lang-item strong{display:block;color:#34264e;font-weight:850;margin-bottom:5px}
+#amigo .friendship-panel .lang-item span{display:block;color:#49365e;font-weight:550;line-height:1.6}
+[data-theme="dark"] #amigo .friendship-panel{background:#302448;color:#fff8e9}
+[data-theme="dark"] #amigo .friendship-panel h2{color:#fff8e9}
+[data-theme="dark"] #amigo .friendship-panel p{color:#eee5ff}
+[data-theme="dark"] #amigo .friendship-panel .lang-item,
+[data-theme="dark"] #amigo .friendship-panel .lang-item:nth-child(even),
+[data-theme="dark"] #amigo .friendship-panel .lang-item:nth-child(3){background:#f7f1ff;color:#34264e}
+[data-theme="dark"] #amigo .friendship-panel .lang-item strong{color:#34264e}
+[data-theme="dark"] #amigo .friendship-panel .lang-item span{color:#49365e}
+</style>
+<style>
+/* Ajustes finales solicitados: retirar el rótulo, ampliar el gatito y reforzar el título */
+.hero-illustration::after{content:none!important;display:none!important}
+.hero-stage{width:min(112%,470px);height:410px}
+.hero-mascot{width:112%;max-height:450px}
+.brand{color:#49316f!important;text-shadow:0 1px 0 #fff!important}
+.hero h1{color:#49316f!important;text-shadow:2px 2px 0 #fff!important}
+@media(max-width:850px){.hero-stage{width:min(112%,410px);height:350px}.hero-mascot{width:112%;max-height:390px}}
+@media(max-width:520px){.hero-stage{width:min(112%,350px);height:295px}.hero-mascot{width:112%;max-height:320px}.brand{color:#49316f!important}}
+[data-theme="dark"] .brand,[data-theme="dark"] .hero h1{color:#fff2c9!important;text-shadow:2px 2px 0 #49316f!important}
+</style><style>
+/* Unificar el color de los trazos en la tarjeta de contacto «¿Dudas?» */
+.checklist-contact{border-top-color:var(--ink)!important}
+.checklist-contact .btn-contact,
+.checklist-contact .btn-bsky{border-color:var(--ink)!important;outline-color:var(--ink)!important}
+</style><style>
+/* Mejorar la legibilidad del aviso de alimentos peligrosos */
+.cat-banner.warning,
+.cat-banner.warning h3,
+.cat-banner.warning p {
+  color: #34264e !important;
+}
+.cat-banner.warning h3 {
+  text-shadow: none !important;
+}
+</style><style id="gatuna-legibilidad-global">
+/* Ajuste global de contraste: texto siempre legible sobre fondos claros y oscuros. */
+:root {
+  --text-primary: #35264f;
+  --text-secondary: #51465f;
+  --ink: #35264f;
+}
+body { color: #35264f; }
+body p, main p, .section-header p, .card p, .story-card p,
+.cat-banner p, .friendship-panel p, .lang-item span,
+.checklist-box, .check-item, .checklist-contact,
+footer .footer-about p {
+  color: #51465f;
+}
+.hero h1, .section-header h2, .card h3, .story-card h3,
+.cat-banner h3, .friendship-panel h2, .friendship-panel h3,
+main label, .checklist-box h2, .checklist-box h3 {
+  color: #35264f;
+}
+/* El panel «¡A jugar cada día!» usa un fondo lavanda claro: texto oscuro. */
+.cat-banner:not(.warning) { background: #d9c9f5; color: #35264f; }
+.cat-banner:not(.warning) h3,
+.cat-banner:not(.warning) p { color: #35264f !important; }
+/* El aviso de alimentos mantiene el contraste reforzado. */
+.cat-banner.warning { background: #ffd7c9; color: #35264f; }
+.cat-banner.warning h3, .cat-banner.warning p { color: #35264f !important; }
+/* Colores de texto de botones y etiquetas sobre fondos saturados. */
+.btn-primary, .btn-secondary, .btn-contact, .btn-bsky,
+.nav-links a.active, .nav-links a[aria-current="true"] { color: #35264f; }
+.section-tag { color: #fff !important; }
+.section-tag.sky, .section-tag.coral { color: #35264f !important; }
+/* Modo oscuro: superficies oscuras con texto claro de alto contraste. */
+[data-theme="dark"] body,
+[data-theme="dark"] body p,
+[data-theme="dark"] main p,
+[data-theme="dark"] .section-header p,
+[data-theme="dark"] .card p,
+[data-theme="dark"] .story-card p,
+[data-theme="dark"] .friendship-panel p,
+[data-theme="dark"] .lang-item span,
+[data-theme="dark"] .checklist-box,
+[data-theme="dark"] .check-item,
+[data-theme="dark"] .checklist-contact { color: #f8f2ff; }
+[data-theme="dark"] .hero h1,
+[data-theme="dark"] .section-header h2,
+[data-theme="dark"] .card h3,
+[data-theme="dark"] .story-card h3,
+[data-theme="dark"] .friendship-panel h2,
+[data-theme="dark"] .friendship-panel h3,
+[data-theme="dark"] .checklist-box h2,
+[data-theme="dark"] .checklist-box h3 { color: #fff4d8; }
+[data-theme="dark"] .cat-banner:not(.warning) { background: #51406f; }
+[data-theme="dark"] .cat-banner:not(.warning) h3,
+[data-theme="dark"] .cat-banner:not(.warning) p { color: #fff4d8 !important; }
+[data-theme="dark"] .cat-banner.warning { background: #593c46; }
+[data-theme="dark"] .cat-banner.warning h3,
+[data-theme="dark"] .cat-banner.warning p { color: #fff4d8 !important; }
+[data-theme="dark"] .btn-primary, [data-theme="dark"] .btn-secondary,
+[data-theme="dark"] .btn-contact, [data-theme="dark"] .btn-bsky { color: #241a35; }
+</style><style id="footer-privacy-legibility">
+/* Contraste del aviso de privacidad en el pie de página */
+footer .footer-about p {
+  color: #fff8e9 !important;
+  opacity: 1 !important;
+  text-shadow: none !important;
+}
+footer .footer-about a,
+footer .footer-about a strong {
+  color: #ffe16a !important;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+footer .footer-about a:hover { color: #ffffff !important; }
+</style>
+<style id="correcciones">
+/* El :root de legibilidad pisaba las variables del modo oscuro */
+:root[data-theme="dark"]{--text-primary:#fff4d8;--text-secondary:#ddd5ee;--ink:#120e1d}
+[data-theme="dark"] header{background:#302447}
+[data-theme="dark"] .nav-links a{color:#fff4d8}
+[data-theme="dark"] .nav-links a:hover{color:#ffe27a}
+[data-theme="dark"] .nav-links a.active,[data-theme="dark"] .nav-links a[aria-current="true"]{background:#ffcf4a;color:#241a35}
+[data-theme="dark"] .hero{background:#3d3158}
+[data-theme="dark"] .hero p{color:#f8f2ff}
+[data-theme="dark"] .hero::before{opacity:.12}
+[data-theme="dark"] .hero .badge{color:#302447}
+[data-theme="dark"] .checklist-contact{background:#3d3455}
+[data-theme="dark"] .checklist-contact :is(h3,p,small){color:#fff4d8}
+.section-tag:not(.sky):not(.coral){background:#302447}
+[data-theme="dark"] .card-illustration span{color:#302447}
+/* Cuidados: 4 tarjetas en 4, 2 o 1 columnas, sin ninguna suelta */
+#cuidados .grid-2{grid-template-columns:repeat(4,minmax(0,1fr))}
+@media(max-width:1100px){#cuidados .grid-2{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:620px){#cuidados .grid-2{grid-template-columns:1fr}}
+</style>
 </head>
 <body>
-  <a class="skip-link" href="#contenido">Saltar al contenido</a>
-
-  <!-- Definiciones variadas de gatos de distintos colores y estilos para reutilizar -->
-  <svg width="0" height="0" style="position:absolute;visibility:hidden;" aria-hidden="true">
-    <defs>
-      <!-- 1. Gato naranja atigrado -->
-      <g id="cat-orange">
-        <path d="M22 40L14 12L42 26Z" fill="#ff7b66" stroke="#252236" stroke-width="3.5" stroke-linejoin="round"/>
-        <path d="M24 35L19 18L36 27Z" fill="#ffd6ce"/>
-        <path d="M78 40L86 12L58 26Z" fill="#ff7b66" stroke="#252236" stroke-width="3.5" stroke-linejoin="round"/>
-        <path d="M76 35L81 18L64 27Z" fill="#ffd6ce"/>
-        <ellipse cx="50" cy="55" rx="34" ry="29" fill="#ff7b66" stroke="#252236" stroke-width="3.5"/>
-        <path d="M50 26V34M43 27L45 34M57 27L55 34" stroke="#d95340" stroke-width="3" stroke-linecap="round"/>
-        <path d="M6 48L24 51M6 57L24 57M6 66L24 63" stroke="#252236" stroke-width="2.8" stroke-linecap="round"/>
-        <path d="M94 48L76 51M94 57L76 57M94 66L76 63" stroke="#252236" stroke-width="2.8" stroke-linecap="round"/>
-        <polygon points="46,56 54,56 50,61" fill="#ff9ebb" stroke="#252236" stroke-width="2" stroke-linejoin="round"/>
-      </g>
-
-      <!-- 2. Gato gris azulado -->
-      <g id="cat-grey">
-        <path d="M22 40L15 13L42 26Z" fill="#7fa6c9" stroke="#252236" stroke-width="3.5" stroke-linejoin="round"/>
-        <path d="M24 35L20 19L36 27Z" fill="#d8e8f5"/>
-        <path d="M78 40L85 13L58 26Z" fill="#7fa6c9" stroke="#252236" stroke-width="3.5" stroke-linejoin="round"/>
-        <path d="M76 35L80 19L64 27Z" fill="#d8e8f5"/>
-        <ellipse cx="50" cy="55" rx="34" ry="29" fill="#7fa6c9" stroke="#252236" stroke-width="3.5"/>
-        <path d="M6 48L24 51M6 57L24 57M6 66L24 63" stroke="#252236" stroke-width="2.8" stroke-linecap="round"/>
-        <path d="M94 48L76 51M94 57L76 57M94 66L76 63" stroke="#252236" stroke-width="2.8" stroke-linecap="round"/>
-        <polygon points="46,56 54,56 50,61" fill="#ff9ebb" stroke="#252236" stroke-width="2" stroke-linejoin="round"/>
-      </g>
-
-      <!-- 3. Gatito crema miel -->
-      <g id="cat-cream">
-        <path d="M22 40L15 13L42 26Z" fill="#ffd166" stroke="#252236" stroke-width="3.5" stroke-linejoin="round"/>
-        <path d="M24 35L20 19L36 27Z" fill="#fff3c4"/>
-        <path d="M78 40L85 13L58 26Z" fill="#ffd166" stroke="#252236" stroke-width="3.5" stroke-linejoin="round"/>
-        <path d="M76 35L80 19L64 27Z" fill="#fff3c4"/>
-        <ellipse cx="50" cy="55" rx="34" ry="29" fill="#ffd166" stroke="#252236" stroke-width="3.5"/>
-        <path d="M6 48L24 51M6 57L24 57M6 66L24 63" stroke="#252236" stroke-width="2.8" stroke-linecap="round"/>
-        <path d="M94 48L76 51M94 57L76 57M94 66L76 63" stroke="#252236" stroke-width="2.8" stroke-linecap="round"/>
-        <polygon points="46,56 54,56 50,61" fill="#ff7b66" stroke="#252236" stroke-width="2" stroke-linejoin="round"/>
-      </g>
-
-      <!-- 4. Gato oscuro con manchitas -->
-      <g id="cat-charcoal">
-        <path d="M22 40L15 13L42 26Z" fill="#3b3654" stroke="#252236" stroke-width="3.5" stroke-linejoin="round"/>
-        <path d="M24 35L20 19L36 27Z" fill="#ff9ebb"/>
-        <path d="M78 40L85 13L58 26Z" fill="#3b3654" stroke="#252236" stroke-width="3.5" stroke-linejoin="round"/>
-        <path d="M76 35L80 19L64 27Z" fill="#ff9ebb"/>
-        <ellipse cx="50" cy="55" rx="34" ry="29" fill="#3b3654" stroke="#252236" stroke-width="3.5"/>
-        <!-- Mancha clara en un lado -->
-        <circle cx="67" cy="40" r="10" fill="#fffdf7" opacity="0.25"/>
-        <path d="M6 48L24 51M6 57L24 57M6 66L24 63" stroke="#252236" stroke-width="2.8" stroke-linecap="round"/>
-        <path d="M94 48L76 51M94 57L76 57M94 66L76 63" stroke="#252236" stroke-width="2.8" stroke-linecap="round"/>
-        <polygon points="46,56 54,56 50,61" fill="#ff9ebb" stroke="#252236" stroke-width="2" stroke-linejoin="round"/>
-      </g>
-    </defs>
-  </svg>
-
-  <header>
-    <div class="container nav-bar">
-      <a href="#" class="brand" aria-label="Tu página gatuna, ir al inicio">
-        <svg width="36" height="36" viewBox="0 0 100 100" aria-hidden="true">
-          <use href="#cat-orange"/>
-          <circle cx="37" cy="49" r="5" fill="#252236"/>
-          <circle cx="38.5" cy="47.5" r="1.8" fill="#ffffff"/>
-          <circle cx="63" cy="49" r="5" fill="#252236"/>
-          <circle cx="64.5" cy="47.5" r="1.8" fill="#ffffff"/>
-          <path d="M42 64Q46 69 50 62Q54 69 58 64" fill="none" stroke="#252236" stroke-width="3" stroke-linecap="round"/>
-        </svg>
+<a class="skip-link" href="#contenido">Saltar al contenido</a>
+<!-- Definiciones variadas de gatos de distintos colores y estilos para reutilizar -->
+<svg aria-hidden="true" height="0" style="position:absolute;visibility:hidden;" width="0">
+<defs>
+<!-- 1. Gato naranja atigrado -->
+<g id="cat-orange">
+<path d="M22 40L14 12L42 26Z" fill="#ff7b66" stroke="#252236" stroke-linejoin="round" stroke-width="3.5"></path>
+<path d="M24 35L19 18L36 27Z" fill="#ffd6ce"></path>
+<path d="M78 40L86 12L58 26Z" fill="#ff7b66" stroke="#252236" stroke-linejoin="round" stroke-width="3.5"></path>
+<path d="M76 35L81 18L64 27Z" fill="#ffd6ce"></path>
+<ellipse cx="50" cy="55" fill="#ff7b66" rx="34" ry="29" stroke="#252236" stroke-width="3.5"></ellipse>
+<path d="M50 26V34M43 27L45 34M57 27L55 34" stroke="#d95340" stroke-linecap="round" stroke-width="3"></path>
+<path d="M6 48L24 51M6 57L24 57M6 66L24 63" stroke="#252236" stroke-linecap="round" stroke-width="2.8"></path>
+<path d="M94 48L76 51M94 57L76 57M94 66L76 63" stroke="#252236" stroke-linecap="round" stroke-width="2.8"></path>
+<polygon fill="#ff9ebb" points="46,56 54,56 50,61" stroke="#252236" stroke-linejoin="round" stroke-width="2"></polygon>
+</g>
+<!-- 2. Gato gris azulado -->
+<g id="cat-grey">
+<path d="M22 40L15 13L42 26Z" fill="#7fa6c9" stroke="#252236" stroke-linejoin="round" stroke-width="3.5"></path>
+<path d="M24 35L20 19L36 27Z" fill="#d8e8f5"></path>
+<path d="M78 40L85 13L58 26Z" fill="#7fa6c9" stroke="#252236" stroke-linejoin="round" stroke-width="3.5"></path>
+<path d="M76 35L80 19L64 27Z" fill="#d8e8f5"></path>
+<ellipse cx="50" cy="55" fill="#7fa6c9" rx="34" ry="29" stroke="#252236" stroke-width="3.5"></ellipse>
+<path d="M6 48L24 51M6 57L24 57M6 66L24 63" stroke="#252236" stroke-linecap="round" stroke-width="2.8"></path>
+<path d="M94 48L76 51M94 57L76 57M94 66L76 63" stroke="#252236" stroke-linecap="round" stroke-width="2.8"></path>
+<polygon fill="#ff9ebb" points="46,56 54,56 50,61" stroke="#252236" stroke-linejoin="round" stroke-width="2"></polygon>
+</g>
+<!-- 3. Gatito crema miel -->
+<g id="cat-cream">
+<path d="M22 40L15 13L42 26Z" fill="#ffd166" stroke="#252236" stroke-linejoin="round" stroke-width="3.5"></path>
+<path d="M24 35L20 19L36 27Z" fill="#fff3c4"></path>
+<path d="M78 40L85 13L58 26Z" fill="#ffd166" stroke="#252236" stroke-linejoin="round" stroke-width="3.5"></path>
+<path d="M76 35L80 19L64 27Z" fill="#fff3c4"></path>
+<ellipse cx="50" cy="55" fill="#ffd166" rx="34" ry="29" stroke="#252236" stroke-width="3.5"></ellipse>
+<path d="M6 48L24 51M6 57L24 57M6 66L24 63" stroke="#252236" stroke-linecap="round" stroke-width="2.8"></path>
+<path d="M94 48L76 51M94 57L76 57M94 66L76 63" stroke="#252236" stroke-linecap="round" stroke-width="2.8"></path>
+<polygon fill="#ff7b66" points="46,56 54,56 50,61" stroke="#252236" stroke-linejoin="round" stroke-width="2"></polygon>
+</g>
+<!-- 4. Gato oscuro con manchitas -->
+<g id="cat-charcoal">
+<path d="M22 40L15 13L42 26Z" fill="#3b3654" stroke="#252236" stroke-linejoin="round" stroke-width="3.5"></path>
+<path d="M24 35L20 19L36 27Z" fill="#ff9ebb"></path>
+<path d="M78 40L85 13L58 26Z" fill="#3b3654" stroke="#252236" stroke-linejoin="round" stroke-width="3.5"></path>
+<path d="M76 35L80 19L64 27Z" fill="#ff9ebb"></path>
+<ellipse cx="50" cy="55" fill="#3b3654" rx="34" ry="29" stroke="#252236" stroke-width="3.5"></ellipse>
+<!-- Mancha clara en un lado -->
+<circle cx="67" cy="40" fill="#fffdf7" opacity="0.25" r="10"></circle>
+<path d="M6 48L24 51M6 57L24 57M6 66L24 63" stroke="#252236" stroke-linecap="round" stroke-width="2.8"></path>
+<path d="M94 48L76 51M94 57L76 57M94 66L76 63" stroke="#252236" stroke-linecap="round" stroke-width="2.8"></path>
+<polygon fill="#ff9ebb" points="46,56 54,56 50,61" stroke="#252236" stroke-linejoin="round" stroke-width="2"></polygon>
+</g>
+</defs>
+</svg>
+<header>
+<div class="container nav-bar">
+<a aria-label="Tu página gatuna, ir al inicio" class="brand" href="#">
+<svg aria-hidden="true" height="36" viewbox="0 0 100 100" width="36">
+<use href="#cat-orange"></use>
+<circle cx="37" cy="49" fill="#252236" r="5"></circle>
+<circle cx="38.5" cy="47.5" fill="#ffffff" r="1.8"></circle>
+<circle cx="63" cy="49" fill="#252236" r="5"></circle>
+<circle cx="64.5" cy="47.5" fill="#ffffff" r="1.8"></circle>
+<path d="M42 64Q46 69 50 62Q54 69 58 64" fill="none" stroke="#252236" stroke-linecap="round" stroke-width="3"></path>
+</svg>
         Tu página gatuna
       </a>
-
-      <nav class="nav-links" aria-label="Navegación principal">
-        <a href="#llegada">Llegada a casa</a>
-        <a href="#alimentacion">Alimentación</a>
-        <a href="#cuidados">Cuidados</a>
-        <a href="#amigo">Tu mejor amigo</a>
-        <a href="#preparativos">Preparativos</a>
-      </nav>
-
-      <button class="theme-btn" id="themeToggle" type="button" aria-label="Cambiar tema de color">
-        <span id="themeIcon">🌙</span>
-        <span id="themeText">Modo oscuro</span>
-      </button>
-    </div>
-  </header>
-
-  <main class="container" id="contenido">
-    <!-- Hero: Dos gatitos de distinto color jugando dentro de una caja grande -->
-    <section class="hero">
-      <div>
-        <span class="badge">🐾 Guía de convivencia felina</span>
-        <h1>Todo lo que necesitas saber para cuidar a tu gatito</h1>
-        <p>Acompaña a tu nuevo compañero desde su primer día en casa hasta construir una amistad llena de juegos, ronroneos y cariño mutuo</p>
-        <div class="hero-actions">
-          <a href="#llegada" class="btn-primary">Empezar la guía</a>
-          <a href="#preparativos" class="btn-secondary">Lista de bienvenida</a>
-        </div>
-      </div>
-
-      <div class="hero-illustration">
-        <!-- Ilustración Hero: Dos gatitos jugando con un ratoncito/pelota dentro de una caja -->
-        <svg class="cat-float" width="310" height="260" viewBox="0 0 310 260" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Dos gatitos de colores diferentes jugando juntos dentro de una caja">
-          <ellipse cx="155" cy="238" rx="115" ry="12" fill="#ffffff" opacity="0.8"/>
-
-          <!-- Parte trasera de la caja -->
-          <polygon points="45,120 265,120 250,225 60,225" fill="#d99b43" stroke="#252236" stroke-width="3.5" stroke-linejoin="round"/>
-          <!-- Solapas abiertas de la caja -->
-          <polygon points="45,120 15,92 85,92 75,120" fill="#f3be6b" stroke="#252236" stroke-width="3.5" stroke-linejoin="round"/>
-          <polygon points="265,120 295,92 225,92 235,120" fill="#f3be6b" stroke="#252236" stroke-width="3.5" stroke-linejoin="round"/>
-
-          <!-- Gatito 1 (naranja) asomado a la izquierda jugando -->
-          <g transform="translate(55, 38) scale(0.95)">
-            <use href="#cat-orange"/>
-            <circle cx="37" cy="49" r="5.5" fill="#252236"/>
-            <circle cx="38.5" cy="47.5" r="2" fill="#ffffff"/>
-            <circle cx="63" cy="49" r="5.5" fill="#252236"/>
-            <circle cx="64.5" cy="47.5" r="2" fill="#ffffff"/>
-            <path d="M42 64Q46 69 50 62Q54 69 58 64" fill="none" stroke="#252236" stroke-width="3" stroke-linecap="round"/>
-          </g>
-
-          <!-- Gatito 2 (gris azulado) asomado a la derecha jugando -->
-          <g transform="translate(158, 44) scale(0.92)">
-            <use href="#cat-grey"/>
-            <path d="M31 50Q37 45 43 50" fill="none" stroke="#252236" stroke-width="3" stroke-linecap="round"/>
-            <circle cx="63" cy="49" r="5.5" fill="#252236"/>
-            <circle cx="64.5" cy="47.5" r="2" fill="#ffffff"/>
-            <circle cx="50" cy="65" r="3.5" fill="none" stroke="#252236" stroke-width="2.5"/>
-          </g>
-
-          <!-- Patitas sacudiendo una pelotita en el borde de la caja -->
-          <ellipse cx="122" cy="134" rx="14" ry="8" fill="#ff7b66" stroke="#252236" stroke-width="3"/>
-          <ellipse cx="188" cy="134" rx="14" ry="8" fill="#7fa6c9" stroke="#252236" stroke-width="3"/>
-          <circle cx="155" cy="130" r="10" fill="#1fb89c" stroke="#252236" stroke-width="3"/>
-
-          <!-- Frente de la caja -->
-          <polygon points="36,142 274,142 258,228 52,228" fill="#f7c873" stroke="#252236" stroke-width="3.5" stroke-linejoin="round"/>
-          <line x1="155" y1="142" x2="155" y2="228" stroke="#d99b43" stroke-width="3"/>
-        </svg>
-      </div>
-    </section>
-
-    <!-- Llegada a casa -->
-    <section id="llegada">
-      <div class="section-header-row">
-        <div class="section-header">
-          <span class="section-tag sky">Primeros días</span>
-          <h2>La llegada a casa sin estrés</h2>
-          <p>Los gatos son exploradores curiosos que necesitan ir descubriendo su nuevo territorio paso a paso y sentirse seguros</p>
-        </div>
-        <!-- Gatito crema curioso -->
-        <svg width="105" height="95" viewBox="0 0 100 100" role="img" aria-label="Gatito crema mirando con curiosidad">
-          <use href="#cat-cream"/>
-          <circle cx="37" cy="49" r="6" fill="#252236"/>
-          <circle cx="38.5" cy="47.5" r="2" fill="#ffffff"/>
-          <circle cx="63" cy="49" r="6" fill="#252236"/>
-          <circle cx="64.5" cy="47.5" r="2" fill="#ffffff"/>
-          <circle cx="50" cy="65" r="3.5" fill="none" stroke="#252236" stroke-width="2.5"/>
-        </svg>
-      </div>
-
-      <div class="grid-3">
-        <article class="card">
-          <div class="card-cat-badge">
-            <!-- Gatito gris dormilón -->
-            <svg width="68" height="68" viewBox="0 0 100 100" aria-hidden="true">
-              <use href="#cat-grey"/>
-              <path d="M31 50Q37 56 43 50" fill="none" stroke="#252236" stroke-width="3" stroke-linecap="round"/>
-              <path d="M57 50Q63 56 69 50" fill="none" stroke="#252236" stroke-width="3" stroke-linecap="round"/>
-              <path d="M44 64Q50 68 56 64" fill="none" stroke="#252236" stroke-width="2.8" stroke-linecap="round"/>
-            </svg>
-          </div>
-          <h3>Una habitación base</h3>
-          <p>Prepara un espacio tranquilo con su cama, arenero, agua y comida separados entre sí. Déjalo allí los primeros días para que asimile los nuevos olores sin abrumarse</p>
-        </article>
-
-        <article class="card">
-          <div class="card-cat-badge">
-            <!-- Gatito crema guiñando -->
-            <svg width="68" height="68" viewBox="0 0 100 100" aria-hidden="true">
-              <use href="#cat-cream"/>
-              <circle cx="37" cy="49" r="5" fill="#252236"/>
-              <circle cx="38.5" cy="47.5" r="1.8" fill="#ffffff"/>
-              <path d="M57 50Q63 45 69 50" fill="none" stroke="#252236" stroke-width="3.2" stroke-linecap="round"/>
-              <path d="M42 64Q46 69 50 62Q54 69 58 64" fill="none" stroke="#252236" stroke-width="2.8" stroke-linecap="round"/>
-            </svg>
-          </div>
-          <h3>Respeta su ritmo</h3>
-          <p>Si se esconde debajo de un mueble o dentro de una caja, no lo fuerces a salir. Siéntate cerca en silencio, háblale con dulzura y deja que sea él quien se acerque</p>
-        </article>
-
-        <article class="card">
-          <div class="card-cat-badge">
-            <!-- Gatito oscuro atento -->
-            <svg width="68" height="68" viewBox="0 0 100 100" aria-hidden="true">
-              <use href="#cat-charcoal"/>
-              <circle cx="37" cy="49" r="5.5" fill="#ffb703"/>
-              <circle cx="37" cy="49" r="2.5" fill="#252236"/>
-              <circle cx="63" cy="49" r="5.5" fill="#ffb703"/>
-              <circle cx="63" cy="49" r="2.5" fill="#252236"/>
-              <path d="M43 65H57" fill="none" stroke="#ff9ebb" stroke-width="2.8" stroke-linecap="round"/>
-            </svg>
-          </div>
-          <h3>Hogar a prueba de curiosos</h3>
-          <p>Asegura ventanas y balcones con redes protectoras, guarda cables sueltos y retira plantas tóxicas como lirios, potos o flor de Pascua</p>
-        </article>
-      </div>
-
-      <!-- Banner: Dos gatitos jugando dentro de una caja -->
-      <div class="cat-banner">
-        <svg width="140" height="105" viewBox="0 0 140 105" role="img" aria-label="Dos gatitos jugando dentro de una caja">
-          <polygon points="16,46 124,46 114,96 26,96" fill="#d99b43" stroke="#252236" stroke-width="2.8"/>
-          <g transform="translate(22, 4) scale(0.62)">
-            <use href="#cat-cream"/>
-            <circle cx="37" cy="49" r="5" fill="#252236"/>
-            <circle cx="63" cy="49" r="5" fill="#252236"/>
-            <path d="M42 64Q46 69 50 62Q54 69 58 64" fill="none" stroke="#252236" stroke-width="3" stroke-linecap="round"/>
-          </g>
-          <g transform="translate(68, 8) scale(0.6)">
-            <use href="#cat-orange"/>
-            <path d="M31 50Q37 45 43 50" fill="none" stroke="#252236" stroke-width="3" stroke-linecap="round"/>
-            <circle cx="63" cy="49" r="5" fill="#252236"/>
-            <path d="M42 64Q46 69 50 62Q54 69 58 64" fill="none" stroke="#252236" stroke-width="3" stroke-linecap="round"/>
-          </g>
-          <polygon points="12,56 128,56 118,96 22,96" fill="#f7c873" stroke="#252236" stroke-width="2.8"/>
-        </svg>
-        <div>
-          <h3>El secreto de las cajas de cartón</h3>
-          <p>A casi todos los gatos les encantan las cajas porque les ofrecen un refugio cerrado desde donde observar el mundo o jugar con seguridad. Deja una a su alcance durante los primeros días</p>
-        </div>
-      </div>
-    </section>
-
-    <!-- Alimentación -->
-    <section id="alimentacion">
-      <div class="section-header-row">
-        <div class="section-header">
-          <span class="section-tag">Nutrición felina</span>
-          <h2>Una alimentación sana y equilibrada</h2>
-          <p>Como carnívoro estricto, tu gatito necesita proteínas animales de calidad y buena hidratación para crecer fuerte y sano</p>
-        </div>
-        <!-- Gatito gris relamiéndose -->
-        <svg width="105" height="95" viewBox="0 0 100 100" role="img" aria-label="Gatito gris relamiéndose después de comer">
-          <use href="#cat-grey"/>
-          <path d="M31 50Q37 45 43 50" fill="none" stroke="#252236" stroke-width="3" stroke-linecap="round"/>
-          <path d="M57 50Q63 45 69 50" fill="none" stroke="#252236" stroke-width="3" stroke-linecap="round"/>
-          <path d="M44 64Q50 68 56 64" fill="none" stroke="#252236" stroke-width="2.8" stroke-linecap="round"/>
-          <path d="M52 65C52 74 60 74 60 65Z" fill="#ff9ebb" stroke="#252236" stroke-width="2"/>
-        </svg>
-      </div>
-
-      <div class="grid-3">
-        <article class="card">
-          <div class="card-cat-badge mint">
-            <svg width="68" height="68" viewBox="0 0 100 100" aria-hidden="true">
-              <use href="#cat-orange"/>
-              <circle cx="37" cy="49" r="5" fill="#252236"/>
-              <circle cx="63" cy="49" r="5" fill="#252236"/>
-              <path d="M42 64Q46 69 50 62Q54 69 58 64" fill="none" stroke="#252236" stroke-width="2.8" stroke-linecap="round"/>
-            </svg>
-          </div>
-          <h3>Comida húmeda y seca</h3>
-          <p>Combina alimento seco específico para gatitos con raciones húmedas diarias, que aportan agua extra y ayudan a mantener un sistema urinario saludable</p>
-        </article>
-
-        <article class="card">
-          <div class="card-cat-badge mint">
-            <svg width="68" height="68" viewBox="0 0 100 100" aria-hidden="true">
-              <use href="#cat-cream"/>
-              <circle cx="37" cy="49" r="5" fill="#252236"/>
-              <circle cx="63" cy="49" r="5" fill="#252236"/>
-              <path d="M42 64Q46 69 50 62Q54 69 58 64" fill="none" stroke="#252236" stroke-width="2.8" stroke-linecap="round"/>
-            </svg>
-          </div>
-          <h3>Agua siempre fresca</h3>
-          <p>Coloca varios cuencos de cerámica o acero inoxidable lejos del arenero y del plato de comida. Muchos gatos beben más con una fuente de agua en movimiento</p>
-        </article>
-
-        <article class="card">
-          <div class="card-cat-badge mint">
-            <svg width="68" height="68" viewBox="0 0 100 100" aria-hidden="true">
-              <use href="#cat-grey"/>
-              <circle cx="37" cy="49" r="5" fill="#252236"/>
-              <circle cx="63" cy="49" r="5" fill="#252236"/>
-              <path d="M42 64Q46 69 50 62Q54 69 58 64" fill="none" stroke="#252236" stroke-width="2.8" stroke-linecap="round"/>
-            </svg>
-          </div>
-          <h3>Tomas frecuentes</h3>
-          <p>Los gatitos queman mucha energía y tienen estómagos pequeños. Reparte su comida en tres o cuatro tomas al día y haz cualquier cambio de dieta de forma gradual</p>
-        </article>
-      </div>
-
-      <div class="cat-banner warning">
-        <svg width="120" height="100" viewBox="0 0 120 100" role="img" aria-label="Gatito oscuro junto a su cuenco de comida">
-          <g transform="translate(8, 2) scale(0.72)">
-            <use href="#cat-charcoal"/>
-            <circle cx="37" cy="49" r="5" fill="#ffb703"/>
-            <circle cx="63" cy="49" r="5" fill="#ffb703"/>
-            <path d="M42 64Q46 69 50 62Q54 69 58 64" fill="none" stroke="#ff9ebb" stroke-width="3" stroke-linecap="round"/>
-          </g>
-          <path d="M68 72H110L103 88H75L68 72Z" fill="#219ebc" stroke="#252236" stroke-width="3" stroke-linejoin="round"/>
-          <ellipse cx="89" cy="72" rx="21" ry="5" fill="#90e0ef" stroke="#252236" stroke-width="2.5"/>
-        </svg>
-        <div>
-          <h3>Alimentos que nunca debes darle</h3>
-          <p>Evita por completo el chocolate, la cebolla, el ajo, las uvas, las pasas, el aguacate, la cafeína, los huesos cocidos y la leche de vaca, ya que resultan tóxicos o causan molestias digestivas</p>
-        </div>
-      </div>
-    </section>
-
-    <!-- Cuidados -->
-    <section id="cuidados">
-      <div class="section-header-row">
-        <div class="section-header">
-          <span class="section-tag coral">Salud e higiene</span>
-          <h2>Cuidados diarios y bienestar</h2>
-          <p>Pequeñas rutinas constantes mantienen su pelaje brillante, su mente despierta y su salud protegida</p>
-        </div>
-        <!-- Gatito naranja sonriente -->
-        <svg width="105" height="95" viewBox="0 0 100 100" role="img" aria-label="Gatito naranja contento">
-          <use href="#cat-orange"/>
-          <path d="M31 50Q37 45 43 50" fill="none" stroke="#252236" stroke-width="3" stroke-linecap="round"/>
-          <path d="M57 50Q63 45 69 50" fill="none" stroke="#252236" stroke-width="3" stroke-linecap="round"/>
-          <path d="M42 64Q46 69 50 62Q54 69 58 64" fill="none" stroke="#252236" stroke-width="3" stroke-linecap="round"/>
-        </svg>
-      </div>
-
-      <div class="grid-2">
-        <article class="card">
-          <div class="card-cat-badge coral">
-            <svg width="68" height="68" viewBox="0 0 100 100" aria-hidden="true">
-              <use href="#cat-cream"/>
-              <circle cx="37" cy="49" r="5" fill="#252236"/>
-              <circle cx="63" cy="49" r="5" fill="#252236"/>
-              <path d="M42 64Q46 69 50 62Q54 69 58 64" fill="none" stroke="#252236" stroke-width="2.8" stroke-linecap="round"/>
-            </svg>
-          </div>
-          <h3>El arenero impecable</h3>
-          <p>Retira los residuos a diario y limpia la bandeja con regularidad. Usa una arena que le resulte cómoda, en un rincón tranquilo y alejado de su comida y agua</p>
-        </article>
-
-        <article class="card">
-          <div class="card-cat-badge coral">
-            <svg width="68" height="68" viewBox="0 0 100 100" aria-hidden="true">
-              <use href="#cat-grey"/>
-              <circle cx="37" cy="49" r="5" fill="#252236"/>
-              <circle cx="63" cy="49" r="5" fill="#252236"/>
-              <path d="M42 64Q46 69 50 62Q54 69 58 64" fill="none" stroke="#252236" stroke-width="2.8" stroke-linecap="round"/>
-            </svg>
-          </div>
-          <h3>Revisiones veterinarias</h3>
-          <p>Acude al veterinario para iniciar su calendario de vacunas, desparasitación interna y externa, microchip y resolver dudas sobre la esterilización en su etapa adecuada</p>
-        </article>
-
-        <article class="card">
-          <div class="card-cat-badge sun">
-            <svg width="68" height="68" viewBox="0 0 100 100" aria-hidden="true">
-              <use href="#cat-orange"/>
-              <circle cx="37" cy="49" r="5" fill="#252236"/>
-              <circle cx="63" cy="49" r="5" fill="#252236"/>
-              <path d="M42 64Q46 69 50 62Q54 69 58 64" fill="none" stroke="#252236" stroke-width="2.8" stroke-linecap="round"/>
-            </svg>
-          </div>
-          <h3>Juego y rascadores</h3>
-          <p>Juega con él un par de veces al día con cañas o pelotas para estimular su mente y liberar energía. Pon rascadores estables para cuidar sus uñas y articulaciones</p>
-        </article>
-
-        <article class="card">
-          <div class="card-cat-badge sun">
-            <svg width="68" height="68" viewBox="0 0 100 100" aria-hidden="true">
-              <use href="#cat-charcoal"/>
-              <circle cx="37" cy="49" r="5.5" fill="#ffb703"/>
-              <circle cx="37" cy="49" r="2.5" fill="#252236"/>
-              <circle cx="63" cy="49" r="5.5" fill="#ffb703"/>
-              <circle cx="63" cy="49" r="2.5" fill="#252236"/>
-              <path d="M42 64Q46 69 50 62Q54 69 58 64" fill="none" stroke="#ff9ebb" stroke-width="2.8" stroke-linecap="round"/>
-            </svg>
-          </div>
-          <h3>Cepillado y revisiones</h3>
-          <p>El cepillado habitual reduce las bolas de pelo y fortalece la confianza mutua. Revisa también sus orejas, dientes y la punta de sus uñas con suavidad</p>
-        </article>
-      </div>
-
-      <!-- Banner con gatito jugando con un ovillo dentro de una caja -->
-      <div class="cat-banner">
-        <svg width="140" height="105" viewBox="0 0 140 105" role="img" aria-label="Gatito jugando con un ovillo dentro de una caja">
-          <polygon points="18,48 122,48 112,96 28,96" fill="#d99b43" stroke="#252236" stroke-width="2.8"/>
-          <g transform="translate(26, 4) scale(0.65)">
-            <use href="#cat-grey"/>
-            <circle cx="37" cy="49" r="5" fill="#252236"/>
-            <circle cx="63" cy="49" r="5" fill="#252236"/>
-            <path d="M42 64Q46 69 50 62Q54 69 58 64" fill="none" stroke="#252236" stroke-width="3" stroke-linecap="round"/>
-          </g>
-          <circle cx="96" cy="42" r="14" fill="#ff6b57" stroke="#252236" stroke-width="2.8"/>
-          <path d="M84 38Q96 42 108 36M85 47Q96 44 107 48" fill="none" stroke="#fffdf7" stroke-width="2" stroke-linecap="round"/>
-          <polygon points="14,58 126,58 116,96 24,96" fill="#f7c873" stroke="#252236" stroke-width="2.8"/>
-        </svg>
-        <div>
-          <h3>¡A jugar cada día!</h3>
-          <p>El juego diario no es solo diversión: ayuda a que tu gatito canalice su instinto de caza de forma sana, evite el aburrimiento y descanse mejor por la noche</p>
-        </div>
-      </div>
-    </section>
-
-    <!-- Tu mejor amigo -->
-    <section id="amigo">
-      <div class="friendship-panel">
-        <div>
-          <span class="section-tag coral">Vínculo único</span>
-          <h2>Por qué es tu mejor amigo</h2>
-          <p>La amistad de un gato se construye despacio, con gestos sutiles y sinceros. Cuando confía en ti, te regala una compañía serena, alegre y llena de complicidad</p>
-          <p>Te espera en casa, se acomoda cerca cuando lees o trabajas y convierte cualquier tarde sencilla en un momento especial</p>
-
-          <!-- Dos gatitos de distinto color jugando dentro de una caja con un corazón -->
-          <svg width="240" height="125" viewBox="0 0 240 125" role="img" aria-label="Dos gatitos de diferentes colores dentro de una caja con un corazón">
-            <path d="M120 20C115 10 101 10 101 22C101 32 120 42 120 42C120 42 139 32 139 22C139 10 125 10 120 20Z" fill="#ff6b57" stroke="#252236" stroke-width="2.5"/>
-            <polygon points="36,68 204,68 190,118 50,118" fill="#d99b43" stroke="#252236" stroke-width="3"/>
-            <g transform="translate(46, 26) scale(0.72)">
-              <use href="#cat-orange"/>
-              <path d="M31 50Q37 45 43 50" fill="none" stroke="#252236" stroke-width="3" stroke-linecap="round"/>
-              <path d="M57 50Q63 45 69 50" fill="none" stroke="#252236" stroke-width="3" stroke-linecap="round"/>
-              <path d="M42 64Q46 69 50 62Q54 69 58 64" fill="none" stroke="#252236" stroke-width="3" stroke-linecap="round"/>
-            </g>
-            <g transform="translate(122, 26) scale(0.72)">
-              <use href="#cat-cream"/>
-              <path d="M31 50Q37 45 43 50" fill="none" stroke="#252236" stroke-width="3" stroke-linecap="round"/>
-              <path d="M57 50Q63 45 69 50" fill="none" stroke="#252236" stroke-width="3" stroke-linecap="round"/>
-              <path d="M42 64Q46 69 50 62Q54 69 58 64" fill="none" stroke="#252236" stroke-width="3" stroke-linecap="round"/>
-            </g>
-            <polygon points="32,80 208,80 194,118 46,118" fill="#f7c873" stroke="#252236" stroke-width="3"/>
-          </svg>
-        </div>
-
-        <div class="language-cards">
-          <div class="lang-item">
-            <strong>Parpadeo lento</strong>
-            <span>Es su forma de decirte que confía en ti y se siente tranquilo a tu lado. Devuélvele el parpadeo suavemente</span>
-          </div>
-          <div class="lang-item">
-            <strong>Ronroneo y amasado</strong>
-            <span>Expresa alegría, calma y bienestar profundo cuando está a gusto contigo</span>
-          </div>
-          <div class="lang-item">
-            <strong>Frotar sus mejillas</strong>
-            <span>Te saluda y te incluye en su círculo de confianza y afecto</span>
-          </div>
-          <div class="lang-item">
-            <strong>Seguirte por la casa</strong>
-            <span>Le gusta estar cerca de ti y compartir tu día a día a su manera</span>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- Lista interactiva -->
-    <section id="preparativos">
-      <div class="section-header-row">
-        <div class="section-header">
-          <span class="section-tag">Antes de empezar</span>
-          <h2>Lista de bienvenida para tu gatito</h2>
-          <p>Marca lo que ya tienes preparado en casa; tu progreso se guarda automáticamente en este navegador</p>
-        </div>
-        <!-- Gatito crema feliz -->
-        <svg width="105" height="95" viewBox="0 0 100 100" role="img" aria-label="Gatito crema feliz">
-          <use href="#cat-cream"/>
-          <circle cx="37" cy="49" r="5" fill="#252236"/>
-          <circle cx="38.5" cy="47.5" r="1.8" fill="#ffffff"/>
-          <circle cx="63" cy="49" r="5" fill="#252236"/>
-          <circle cx="64.5" cy="47.5" r="1.8" fill="#ffffff"/>
-          <path d="M42 64Q46 69 50 62Q54 69 58 64" fill="none" stroke="#252236" stroke-width="3" stroke-linecap="round"/>
-        </svg>
-      </div>
-
-      <div class="checklist-box">
-        <div class="progress-header">
-          <span>Preparación del hogar</span>
-          <span id="progressLabel">0 de 8 listos</span>
-        </div>
-        <div class="progress-track">
-          <div class="progress-fill" id="progressBar"></div>
-        </div>
-
-        <div class="check-grid" id="checklist">
-          <label class="check-item"><input type="checkbox" data-id="item1"><span>Arenero amplio y arena aglomerante sin perfume</span></label>
-          <label class="check-item"><input type="checkbox" data-id="item2"><span>Comedero y bebedero de cerámica o acero</span></label>
-          <label class="check-item"><input type="checkbox" data-id="item3"><span>Alimento completo para gatitos (seco y húmedo)</span></label>
-          <label class="check-item"><input type="checkbox" data-id="item4"><span>Transportín rígido y cómodo</span></label>
-          <label class="check-item"><input type="checkbox" data-id="item5"><span>Rascador estable de sisal o cartón</span></label>
-          <label class="check-item"><input type="checkbox" data-id="item6"><span>Cama suave o mantita acogedora</span></label>
-          <label class="check-item"><input type="checkbox" data-id="item7"><span>Juguetes interactivos tipo caña y pelotas</span></label>
-          <label class="check-item"><input type="checkbox" data-id="item8"><span>Protección segura en ventanas y balcones</span></label>
-        </div>
-
-        <div class="checklist-contact">
-          <h3>¿Dudas?</h3>
-          <p>Puedes escribirnos un correo electrónico.</p>
-          <div class="contact-actions">
-            <a class="btn-contact" href="mailto:tupaginagatuna@outlook.com?subject=Contacto%20desde%20Tu%20p%C3%A1gina%20gatuna">✉️ Contacto</a>
-            <a class="btn-bsky" href="https://bsky.app/profile/tupaginagatuna.es" target="_blank" rel="noopener">🦋 Síguenos en Bluesky</a>
-          </div>
-          <small>Si nos escribes, usaremos tu correo únicamente para responderte.</small>
-        </div>
-      </div>
-    </section>
-  </main>
-
-  <footer>
-    <div class="container footer-inner">
-      <!-- Gatito dormido dentro de una cajita -->
-      <svg width="110" height="74" viewBox="0 0 110 74" role="img" aria-label="Gatito dormido dentro de una cajita">
-        <polygon points="18,34 92,34 86,68 24,68" fill="#d99b43" stroke="#252236" stroke-width="2.5"/>
-        <g transform="translate(30, 4) scale(0.55)">
-          <use href="#cat-grey"/>
-          <path d="M31 50Q37 56 43 50" fill="none" stroke="#252236" stroke-width="3.5" stroke-linecap="round"/>
-          <path d="M57 50Q63 56 69 50" fill="none" stroke="#252236" stroke-width="3.5" stroke-linecap="round"/>
-          <path d="M44 64Q50 68 56 64" fill="none" stroke="#252236" stroke-width="3" stroke-linecap="round"/>
-        </g>
-        <polygon points="15,42 95,42 88,68 22,68" fill="#f7c873" stroke="#252236" stroke-width="2.5"/>
-      </svg>
-      <div class="footer-about">
-        <p>Tu página gatuna es una web de <a href="https://www.retrovulcano.es" target="_blank" rel="noopener">Retrovulcano</a> que respeta tu privacidad y no utiliza ni cookies ni rastreadores de terceros.</p>
-      </div>
-    </div>
-  </footer>
-
-  <script>
+<nav aria-label="Navegación principal" class="nav-links">
+<a href="#llegada">Llegada a casa</a>
+<a href="#alimentacion">Alimentación</a>
+<a href="#cuidados">Cuidados</a>
+<a href="#amigo">Tu mejor amigo</a>
+<a href="#preparativos">Preparativos</a>
+</nav>
+<button aria-label="Cambiar tema de color" class="theme-btn" id="themeToggle" type="button">
+<span id="themeIcon">🌙</span>
+<span id="themeText">Modo oscuro</span>
+</button>
+</div>
+</header><div aria-hidden="true" class="paw-marquee"><span>🐾</span><span>✦</span><span>🐟</span><span>✦</span><span>🐾</span><span>✦</span><span>🧶</span><span>✦</span><span>🐾</span></div>
+<main class="container" id="contenido">
+<!-- Hero: Dos gatitos de distinto color jugando dentro de una caja grande -->
+<section class="hero">
+<div>
+<span class="badge">🐾 Guía de convivencia felina</span>
+<h1>Todo lo que necesitas saber para cuidar a tu gatito</h1>
+<p>Acompaña a tu nuevo compañero desde su primer día en casa hasta construir una amistad llena de juegos, ronroneos y cariño mutuo</p>
+<div class="hero-actions">
+<a class="btn-primary" href="#llegada">Empezar la guía</a>
+<a class="btn-secondary" href="#preparativos">Lista de bienvenida</a>
+</div>
+</div>
+<div class="hero-illustration"><div aria-label="Un gatito naranja jugando con un ovillo de lana" class="hero-stage" role="img">
+<svg aria-hidden="true" class="hero-mascot" viewBox="0 0 470 440" xmlns="http://www.w3.org/2000/svg">
+  <ellipse cx="246" cy="391" rx="164" ry="19" fill="#8acfc7" opacity=".28"/>
+  <!-- Ovillo y hebra: el juguete del gatito -->
+  <path class="yarn-thread" d="M300 319 C365 302 368 365 318 354 C276 345 287 302 333 295 C381 287 403 333 382 366" fill="none" stroke="#9b78d5" stroke-width="8" stroke-linecap="round"/>
+  <g class="yarn-ball">
+    <circle cx="353" cy="353" r="48" fill="#b79be9" stroke="#49365e" stroke-width="7"/>
+    <path d="M315 338Q350 365 389 328M312 354Q351 383 394 347M326 389Q351 352 381 316M341 401Q344 357 370 308" fill="none" stroke="#f9efff" stroke-width="7" stroke-linecap="round"/>
+  </g>
+  <!-- Cuerpo pequeño, agachado y listo para jugar -->
+  <path d="M101 292 Q92 350 139 372 Q194 399 266 370 Q301 354 294 310 Q278 266 222 263Z" fill="#f49a4b" stroke="#49365e" stroke-width="9" stroke-linejoin="round"/>
+  <path d="M111 321Q74 331 78 365Q86 392 119 380" fill="none" stroke="#f49a4b" stroke-width="23" stroke-linecap="round"/>
+  <path d="M111 321Q74 331 78 365Q86 392 119 380" fill="none" stroke="#49365e" stroke-width="8" stroke-linecap="round"/>
+  <!-- Cabeza y orejas -->
+  <path d="M105 177L91 79Q89 61 107 73L174 119Q218 100 262 119L329 73Q347 61 345 81L333 184Q363 216 351 263Q336 322 220 325Q105 323 87 263Q75 215 105 177Z" fill="#ffad5c" stroke="#49365e" stroke-width="10" stroke-linejoin="round"/>
+  <path d="M111 157L104 96L158 132Q130 136 111 157ZM327 157L334 96L280 132Q307 136 327 157Z" fill="#f5a6ad" stroke="#49365e" stroke-width="6" stroke-linejoin="round"/>
+  <!-- Manchita suave y mejillas -->
+  <path d="M191 117Q215 133 238 119" fill="none" stroke="#df7c39" stroke-width="9" stroke-linecap="round"/>
+  <ellipse cx="153" cy="243" rx="39" ry="48" fill="#fff9eb" stroke="#49365e" stroke-width="6"/>
+  <ellipse cx="282" cy="243" rx="39" ry="48" fill="#fff9eb" stroke="#49365e" stroke-width="6"/>
+  <ellipse cx="165" cy="247" rx="12" ry="20" fill="#49365e"/><ellipse cx="270" cy="247" rx="12" ry="20" fill="#49365e"/>
+  <circle cx="169" cy="239" r="5" fill="#fff"/><circle cx="274" cy="239" r="5" fill="#fff"/>
+  <ellipse cx="125" cy="282" rx="18" ry="10" fill="#f58e9b" opacity=".65"/><ellipse cx="310" cy="282" rx="18" ry="10" fill="#f58e9b" opacity=".65"/>
+  <path d="M207 293Q220 304 233 293Q230 313 220 313Q210 312 207 293Z" fill="#e87991" stroke="#49365e" stroke-width="5"/>
+  <path d="M220 313Q212 324 199 318M220 313Q229 324 241 318" fill="none" stroke="#49365e" stroke-width="5" stroke-linecap="round"/>
+  <path d="M143 291L91 285M145 305L93 310M297 291L345 285M295 305L345 310" fill="none" stroke="#49365e" stroke-width="4" stroke-linecap="round"/>
+  <!-- Patita levantada tocando el ovillo -->
+  <path class="kitten-paw" d="M276 319Q302 294 324 318Q337 332 323 346Q305 360 285 342Z" fill="#ffad5c" stroke="#49365e" stroke-width="8" stroke-linejoin="round"/>
+  <path d="M300 342q8 7 15 0" fill="none" stroke="#f5a6ad" stroke-width="4" stroke-linecap="round"/>
+</svg></div></div>
+</section>
+<!-- Llegada a casa -->
+<section class="cartoon-section comic-section" data-sticker="¡HOLA, HOGAR!" id="llegada">
+<div class="section-header-row">
+<div class="section-header">
+<span class="section-tag sky">Primeros días</span>
+<h2>La llegada a casa sin estrés</h2>
+<p>Los gatos son exploradores curiosos que necesitan ir descubriendo su nuevo territorio paso a paso y sentirse seguros</p>
+</div>
+<!-- Gatito crema curioso -->
+<svg aria-label="Gatito crema mirando con curiosidad" height="95" role="img" viewbox="0 0 100 100" width="105">
+<use href="#cat-cream"></use>
+<circle cx="37" cy="49" fill="#252236" r="6"></circle>
+<circle cx="38.5" cy="47.5" fill="#ffffff" r="2"></circle>
+<circle cx="63" cy="49" fill="#252236" r="6"></circle>
+<circle cx="64.5" cy="47.5" fill="#ffffff" r="2"></circle>
+<circle cx="50" cy="65" fill="none" r="3.5" stroke="#252236" stroke-width="2.5"></circle>
+</svg>
+</div>
+<div class="grid-3">
+<article class="card cartoon-card-0 story-card story-card-0"><div aria-hidden="true" class="card-illustration" style="--art-bg:#ffb13b;--art-light:#fff0bd"><svg role="presentation" viewbox="0 0 230 205" xmlns="http://www.w3.org/2000/svg"><circle cx="42" cy="35" fill="#fff0bd" r="18"></circle><path d="M192 30l6 13 14 2-10 10 2 14-12-7-13 7 3-14-10-10 14-2Z" fill="#fff" stroke="#34264e" stroke-width="3"></path><path d="M15 176q25-13 47 0t45 0" fill="none" stroke="#34264e" stroke-linecap="round" stroke-width="4"></path><path d="M22 104L94 43l72 61v64H22Z" fill="#fff7e7" stroke="#34264e" stroke-linejoin="round" stroke-width="6"></path><path d="M12 105L94 34l82 71" fill="none" stroke="#34264e" stroke-linecap="round" stroke-width="9"></path><rect fill="#f2a65a" height="49" rx="8" stroke="#34264e" stroke-width="5" width="38" x="76" y="119"></rect><circle cx="106" cy="144" fill="#34264e" r="3"></circle><g class="card-mascot"><path d="M42 92L37 39q0-8 9-3l29 23q18-8 37 0l29-23q9-6 8 4l-6 53q12 18 7 42-9 35-60 35T30 134q-5-24 12-42Z" fill="#ff9b35" stroke="#34264e" stroke-linejoin="round" stroke-width="7"></path><path d="M49 73l-5-23 23 16q-10 0-18 7m82 0 5-23-23 16q10 0 18 7" fill="#ffb5ad" stroke="#34264e" stroke-width="4"></path><ellipse cx="91" cy="137" fill="#fff1df" rx="24" ry="17"></ellipse><ellipse cx="75" cy="111" fill="#34264e" rx="7" ry="11"></ellipse><ellipse cx="108" cy="111" fill="#34264e" rx="7" ry="11"></ellipse><circle cx="77" cy="107" fill="#fff" r="2.5"></circle><circle cx="110" cy="107" fill="#fff" r="2.5"></circle><path d="M85 130h12l-6 7Z" fill="#f07891" stroke="#34264e" stroke-width="2"></path><path d="M91 137q-8 10-17 4m17-4q8 10 17 4" fill="none" stroke="#34264e" stroke-linecap="round" stroke-width="3"></path><path d="M58 139l-29-4m29 13-29 5m92-14 29-4m-29 13 29 5" stroke="#34264e" stroke-linecap="round" stroke-width="3"></path></g></svg><span>¡HOGAR!</span></div>
+<div class="card-cat-badge">
+<!-- Gatito gris dormilón -->
+<svg aria-hidden="true" height="68" viewbox="0 0 100 100" width="68">
+<use href="#cat-grey"></use>
+<path d="M31 50Q37 56 43 50" fill="none" stroke="#252236" stroke-linecap="round" stroke-width="3"></path>
+<path d="M57 50Q63 56 69 50" fill="none" stroke="#252236" stroke-linecap="round" stroke-width="3"></path>
+<path d="M44 64Q50 68 56 64" fill="none" stroke="#252236" stroke-linecap="round" stroke-width="2.8"></path>
+</svg>
+</div>
+<h3>Una habitación base</h3>
+<p>Prepara un espacio tranquilo con su cama, arenero, agua y comida separados entre sí. Déjalo allí los primeros días para que asimile los nuevos olores sin abrumarse</p>
+</article>
+<article class="card cartoon-card-1 story-card story-card-1"><div aria-hidden="true" class="card-illustration" style="--art-bg:#51cbbd;--art-light:#d8fff3"><svg role="presentation" viewbox="0 0 230 205" xmlns="http://www.w3.org/2000/svg"><circle cx="42" cy="35" fill="#d8fff3" r="18"></circle><path d="M192 30l6 13 14 2-10 10 2 14-12-7-13 7 3-14-10-10 14-2Z" fill="#fff" stroke="#34264e" stroke-width="3"></path><path d="M15 176q25-13 47 0t45 0" fill="none" stroke="#34264e" stroke-linecap="round" stroke-width="4"></path><circle cx="145" cy="137" fill="#e98bd1" r="37" stroke="#34264e" stroke-width="6"></circle><path d="M116 117q29 18 58-2M112 139q34-18 65 4M126 164q20-26 43-12" fill="none" stroke="#fff" stroke-linecap="round" stroke-width="5"></path><path d="M172 160q23 20 34 3" fill="none" stroke="#34264e" stroke-width="5"></path><g class="card-mascot"><path d="M42 92L37 39q0-8 9-3l29 23q18-8 37 0l29-23q9-6 8 4l-6 53q12 18 7 42-9 35-60 35T30 134q-5-24 12-42Z" fill="#7bafd0" stroke="#34264e" stroke-linejoin="round" stroke-width="7"></path><path d="M49 73l-5-23 23 16q-10 0-18 7m82 0 5-23-23 16q10 0 18 7" fill="#ffb5ad" stroke="#34264e" stroke-width="4"></path><ellipse cx="91" cy="137" fill="#fff1df" rx="24" ry="17"></ellipse><path d="M62 112q11-10 22 0M96 112q11-10 22 0" fill="none" stroke="#34264e" stroke-linecap="round" stroke-width="5"></path><path d="M85 130h12l-6 7Z" fill="#f07891" stroke="#34264e" stroke-width="2"></path><path d="M91 137q-8 10-17 4m17-4q8 10 17 4" fill="none" stroke="#34264e" stroke-linecap="round" stroke-width="3"></path><path d="M58 139l-29-4m29 13-29 5m92-14 29-4m-29 13 29 5" stroke="#34264e" stroke-linecap="round" stroke-width="3"></path></g></svg><span>¡JUEGA!</span></div>
+<div class="card-cat-badge">
+<!-- Gatito crema guiñando -->
+<svg aria-hidden="true" height="68" viewbox="0 0 100 100" width="68">
+<use href="#cat-cream"></use>
+<circle cx="37" cy="49" fill="#252236" r="5"></circle>
+<circle cx="38.5" cy="47.5" fill="#ffffff" r="1.8"></circle>
+<path d="M57 50Q63 45 69 50" fill="none" stroke="#252236" stroke-linecap="round" stroke-width="3.2"></path>
+<path d="M42 64Q46 69 50 62Q54 69 58 64" fill="none" stroke="#252236" stroke-linecap="round" stroke-width="2.8"></path>
+</svg>
+</div>
+<h3>Respeta su ritmo</h3>
+<p>Si se esconde debajo de un mueble o dentro de una caja, no lo fuerces a salir. Siéntate cerca en silencio, háblale con dulzura y deja que sea él quien se acerque</p>
+</article>
+<article class="card cartoon-card-2 story-card story-card-2"><div aria-hidden="true" class="card-illustration" style="--art-bg:#ff796c;--art-light:#ffe0d8"><svg role="presentation" viewbox="0 0 230 205" xmlns="http://www.w3.org/2000/svg"><circle cx="42" cy="35" fill="#ffe0d8" r="18"></circle><path d="M192 30l6 13 14 2-10 10 2 14-12-7-13 7 3-14-10-10 14-2Z" fill="#fff" stroke="#34264e" stroke-width="3"></path><path d="M15 176q25-13 47 0t45 0" fill="none" stroke="#34264e" stroke-linecap="round" stroke-width="4"></path><ellipse cx="151" cy="145" fill="#9da4b8" rx="32" ry="22" stroke="#34264e" stroke-width="5"></ellipse><circle cx="132" cy="124" fill="#f4b4c6" r="13" stroke="#34264e" stroke-width="4"></circle><circle cx="160" cy="124" fill="#f4b4c6" r="13" stroke="#34264e" stroke-width="4"></circle><circle cx="164" cy="143" fill="#34264e" r="3"></circle><path d="M180 145q22 0 25 19" fill="none" stroke="#34264e" stroke-linecap="round" stroke-width="4"></path><g class="card-mascot"><path d="M42 92L37 39q0-8 9-3l29 23q18-8 37 0l29-23q9-6 8 4l-6 53q12 18 7 42-9 35-60 35T30 134q-5-24 12-42Z" fill="#ffd166" stroke="#34264e" stroke-linejoin="round" stroke-width="7"></path><path d="M49 73l-5-23 23 16q-10 0-18 7m82 0 5-23-23 16q10 0 18 7" fill="#ffb5ad" stroke="#34264e" stroke-width="4"></path><ellipse cx="91" cy="137" fill="#fff1df" rx="24" ry="17"></ellipse><ellipse cx="75" cy="111" fill="#34264e" rx="7" ry="11"></ellipse><ellipse cx="108" cy="111" fill="#34264e" rx="7" ry="11"></ellipse><circle cx="77" cy="107" fill="#fff" r="2.5"></circle><circle cx="110" cy="107" fill="#fff" r="2.5"></circle><path d="M85 130h12l-6 7Z" fill="#f07891" stroke="#34264e" stroke-width="2"></path><path d="M91 137q-8 10-17 4m17-4q8 10 17 4" fill="none" stroke="#34264e" stroke-linecap="round" stroke-width="3"></path><path d="M58 139l-29-4m29 13-29 5m92-14 29-4m-29 13 29 5" stroke="#34264e" stroke-linecap="round" stroke-width="3"></path></g></svg><span>¡EXPLORA!</span></div>
+<div class="card-cat-badge">
+<!-- Gatito oscuro atento -->
+<svg aria-hidden="true" height="68" viewbox="0 0 100 100" width="68">
+<use href="#cat-charcoal"></use>
+<circle cx="37" cy="49" fill="#ffb703" r="5.5"></circle>
+<circle cx="37" cy="49" fill="#252236" r="2.5"></circle>
+<circle cx="63" cy="49" fill="#ffb703" r="5.5"></circle>
+<circle cx="63" cy="49" fill="#252236" r="2.5"></circle>
+<path d="M43 65H57" fill="none" stroke="#ff9ebb" stroke-linecap="round" stroke-width="2.8"></path>
+</svg>
+</div>
+<h3>Hogar a prueba de curiosos</h3>
+<p>Asegura ventanas y balcones con redes protectoras, guarda cables sueltos y retira plantas tóxicas como lirios, potos o flor de Pascua</p>
+</article>
+</div>
+<!-- Banner: Dos gatitos jugando dentro de una caja -->
+<div class="cat-banner">
+<svg aria-label="Dos gatitos jugando dentro de una caja" height="105" role="img" viewbox="0 0 140 105" width="140">
+<polygon fill="#d99b43" points="16,46 124,46 114,96 26,96" stroke="#252236" stroke-width="2.8"></polygon>
+<g transform="translate(22, 4) scale(0.62)">
+<use href="#cat-cream"></use>
+<circle cx="37" cy="49" fill="#252236" r="5"></circle>
+<circle cx="63" cy="49" fill="#252236" r="5"></circle>
+<path d="M42 64Q46 69 50 62Q54 69 58 64" fill="none" stroke="#252236" stroke-linecap="round" stroke-width="3"></path>
+</g>
+<g transform="translate(68, 8) scale(0.6)">
+<use href="#cat-orange"></use>
+<path d="M31 50Q37 45 43 50" fill="none" stroke="#252236" stroke-linecap="round" stroke-width="3"></path>
+<circle cx="63" cy="49" fill="#252236" r="5"></circle>
+<path d="M42 64Q46 69 50 62Q54 69 58 64" fill="none" stroke="#252236" stroke-linecap="round" stroke-width="3"></path>
+</g>
+<polygon fill="#f7c873" points="12,56 128,56 118,96 22,96" stroke="#252236" stroke-width="2.8"></polygon>
+</svg>
+<div>
+<h3>El secreto de las cajas de cartón</h3>
+<p>A casi todos los gatos les encantan las cajas porque les ofrecen un refugio cerrado desde donde observar el mundo o jugar con seguridad. Deja una a su alcance durante los primeros días</p>
+</div>
+</div>
+</section>
+<!-- Alimentación -->
+<section class="cartoon-section comic-section" data-sticker="ÑAM ÑAM" id="alimentacion">
+<div class="section-header-row">
+<div class="section-header">
+<span class="section-tag">Nutrición felina</span>
+<h2>Una alimentación sana y equilibrada</h2>
+<p>Como carnívoro estricto, tu gatito necesita proteínas animales de calidad y buena hidratación para crecer fuerte y sano</p>
+</div>
+<!-- Gatito gris relamiéndose -->
+<svg aria-label="Gatito gris relamiéndose después de comer" height="95" role="img" viewbox="0 0 100 100" width="105">
+<use href="#cat-grey"></use>
+<path d="M31 50Q37 45 43 50" fill="none" stroke="#252236" stroke-linecap="round" stroke-width="3"></path>
+<path d="M57 50Q63 45 69 50" fill="none" stroke="#252236" stroke-linecap="round" stroke-width="3"></path>
+<path d="M44 64Q50 68 56 64" fill="none" stroke="#252236" stroke-linecap="round" stroke-width="2.8"></path>
+<path d="M52 65C52 74 60 74 60 65Z" fill="#ff9ebb" stroke="#252236" stroke-width="2"></path>
+</svg>
+</div>
+<div class="grid-3">
+<article class="card cartoon-card-3 story-card story-card-3"><div aria-hidden="true" class="card-illustration" style="--art-bg:#52c9bf;--art-light:#d7fff5"><svg role="presentation" viewbox="0 0 230 205" xmlns="http://www.w3.org/2000/svg"><circle cx="42" cy="35" fill="#d7fff5" r="18"></circle><path d="M192 30l6 13 14 2-10 10 2 14-12-7-13 7 3-14-10-10 14-2Z" fill="#fff" stroke="#34264e" stroke-width="3"></path><path d="M15 176q25-13 47 0t45 0" fill="none" stroke="#34264e" stroke-linecap="round" stroke-width="4"></path><path d="M123 134q35-39 76 0-41 39-76 0Z" fill="#ff9a54" stroke="#34264e" stroke-width="6"></path><path d="M123 134l-28-24v48Z" fill="#ffca50" stroke="#34264e" stroke-linejoin="round" stroke-width="6"></path><circle cx="174" cy="128" fill="#34264e" r="5"></circle><path d="M143 116q12 18 0 36" fill="none" stroke="#fff0bd" stroke-width="5"></path><g class="card-mascot"><path d="M42 92L37 39q0-8 9-3l29 23q18-8 37 0l29-23q9-6 8 4l-6 53q12 18 7 42-9 35-60 35T30 134q-5-24 12-42Z" fill="#f17e73" stroke="#34264e" stroke-linejoin="round" stroke-width="7"></path><path d="M49 73l-5-23 23 16q-10 0-18 7m82 0 5-23-23 16q10 0 18 7" fill="#ffb5ad" stroke="#34264e" stroke-width="4"></path><ellipse cx="91" cy="137" fill="#fff1df" rx="24" ry="17"></ellipse><ellipse cx="75" cy="111" fill="#34264e" rx="7" ry="11"></ellipse><ellipse cx="108" cy="111" fill="#34264e" rx="7" ry="11"></ellipse><circle cx="77" cy="107" fill="#fff" r="2.5"></circle><circle cx="110" cy="107" fill="#fff" r="2.5"></circle><path d="M85 130h12l-6 7Z" fill="#f07891" stroke="#34264e" stroke-width="2"></path><path d="M91 137q-8 10-17 4m17-4q8 10 17 4" fill="none" stroke="#34264e" stroke-linecap="round" stroke-width="3"></path><path d="M58 139l-29-4m29 13-29 5m92-14 29-4m-29 13 29 5" stroke="#34264e" stroke-linecap="round" stroke-width="3"></path></g></svg><span>¡ÑAM!</span></div>
+<div class="card-cat-badge mint">
+<svg aria-hidden="true" height="68" viewbox="0 0 100 100" width="68">
+<use href="#cat-orange"></use>
+<circle cx="37" cy="49" fill="#252236" r="5"></circle>
+<circle cx="63" cy="49" fill="#252236" r="5"></circle>
+<path d="M42 64Q46 69 50 62Q54 69 58 64" fill="none" stroke="#252236" stroke-linecap="round" stroke-width="2.8"></path>
+</svg>
+</div>
+<h3>Comida húmeda y seca</h3>
+<p>Combina alimento seco específico para gatitos con raciones húmedas diarias, que aportan agua extra y ayudan a mantener un sistema urinario saludable</p>
+</article>
+<article class="card cartoon-card-4 story-card story-card-4"><div aria-hidden="true" class="card-illustration" style="--art-bg:#ffd34f;--art-light:#fff2b0"><svg role="presentation" viewbox="0 0 230 205" xmlns="http://www.w3.org/2000/svg"><circle cx="42" cy="35" fill="#fff2b0" r="18"></circle><path d="M192 30l6 13 14 2-10 10 2 14-12-7-13 7 3-14-10-10 14-2Z" fill="#fff" stroke="#34264e" stroke-width="3"></path><path d="M15 176q25-13 47 0t45 0" fill="none" stroke="#34264e" stroke-linecap="round" stroke-width="4"></path><path d="M112 121h89l-11 45q-33 25-66 0Z" fill="#48c9bd" stroke="#34264e" stroke-linejoin="round" stroke-width="6"></path><ellipse cx="156" cy="121" fill="#e5fffa" rx="45" ry="12" stroke="#34264e" stroke-width="5"></ellipse><path d="M135 105q-9-16 0-25M157 104q-9-16 0-25M179 105q-9-16 0-25" fill="none" stroke="#fff" stroke-linecap="round" stroke-width="5"></path><g class="card-mascot"><path d="M42 92L37 39q0-8 9-3l29 23q18-8 37 0l29-23q9-6 8 4l-6 53q12 18 7 42-9 35-60 35T30 134q-5-24 12-42Z" fill="#9a82d7" stroke="#34264e" stroke-linejoin="round" stroke-width="7"></path><path d="M49 73l-5-23 23 16q-10 0-18 7m82 0 5-23-23 16q10 0 18 7" fill="#ffb5ad" stroke="#34264e" stroke-width="4"></path><ellipse cx="91" cy="137" fill="#fff1df" rx="24" ry="17"></ellipse><path d="M62 112q11-10 22 0M96 112q11-10 22 0" fill="none" stroke="#34264e" stroke-linecap="round" stroke-width="5"></path><path d="M85 130h12l-6 7Z" fill="#f07891" stroke="#34264e" stroke-width="2"></path><path d="M91 137q-8 10-17 4m17-4q8 10 17 4" fill="none" stroke="#34264e" stroke-linecap="round" stroke-width="3"></path><path d="M58 139l-29-4m29 13-29 5m92-14 29-4m-29 13 29 5" stroke="#34264e" stroke-linecap="round" stroke-width="3"></path></g></svg><span>¡AGUA!</span></div>
+<div class="card-cat-badge mint">
+<svg aria-hidden="true" height="68" viewbox="0 0 100 100" width="68">
+<use href="#cat-cream"></use>
+<circle cx="37" cy="49" fill="#252236" r="5"></circle>
+<circle cx="63" cy="49" fill="#252236" r="5"></circle>
+<path d="M42 64Q46 69 50 62Q54 69 58 64" fill="none" stroke="#252236" stroke-linecap="round" stroke-width="2.8"></path>
+</svg>
+</div>
+<h3>Agua siempre fresca</h3>
+<p>Coloca varios cuencos de cerámica o acero inoxidable lejos del arenero y del plato de comida. Muchos gatos beben más con una fuente de agua en movimiento</p>
+</article>
+<article class="card cartoon-card-0 story-card story-card-0"><div aria-hidden="true" class="card-illustration" style="--art-bg:#aa8be8;--art-light:#eee4ff"><svg role="presentation" viewbox="0 0 230 205" xmlns="http://www.w3.org/2000/svg"><circle cx="42" cy="35" fill="#eee4ff" r="18"></circle><path d="M192 30l6 13 14 2-10 10 2 14-12-7-13 7 3-14-10-10 14-2Z" fill="#fff" stroke="#34264e" stroke-width="3"></path><path d="M15 176q25-13 47 0t45 0" fill="none" stroke="#34264e" stroke-linecap="round" stroke-width="4"></path><path d="M113 126h87l-12 42q-31 20-62 0Z" fill="#ff8d70" stroke="#34264e" stroke-width="6"></path><ellipse cx="156" cy="126" fill="#fff1b2" rx="44" ry="12" stroke="#34264e" stroke-width="5"></ellipse><circle cx="139" cy="121" fill="#a16ad5" r="6"></circle><circle cx="157" cy="116" fill="#a16ad5" r="7"></circle><circle cx="176" cy="123" fill="#a16ad5" r="6"></circle><g class="card-mascot"><path d="M42 92L37 39q0-8 9-3l29 23q18-8 37 0l29-23q9-6 8 4l-6 53q12 18 7 42-9 35-60 35T30 134q-5-24 12-42Z" fill="#ff9b35" stroke="#34264e" stroke-linejoin="round" stroke-width="7"></path><path d="M49 73l-5-23 23 16q-10 0-18 7m82 0 5-23-23 16q10 0 18 7" fill="#ffb5ad" stroke="#34264e" stroke-width="4"></path><ellipse cx="91" cy="137" fill="#fff1df" rx="24" ry="17"></ellipse><ellipse cx="75" cy="111" fill="#34264e" rx="7" ry="11"></ellipse><ellipse cx="108" cy="111" fill="#34264e" rx="7" ry="11"></ellipse><circle cx="77" cy="107" fill="#fff" r="2.5"></circle><circle cx="110" cy="107" fill="#fff" r="2.5"></circle><path d="M85 130h12l-6 7Z" fill="#f07891" stroke="#34264e" stroke-width="2"></path><path d="M91 137q-8 10-17 4m17-4q8 10 17 4" fill="none" stroke="#34264e" stroke-linecap="round" stroke-width="3"></path><path d="M58 139l-29-4m29 13-29 5m92-14 29-4m-29 13 29 5" stroke="#34264e" stroke-linecap="round" stroke-width="3"></path></g></svg><span>¡ENERGÍA!</span></div>
+<div class="card-cat-badge mint">
+<svg aria-hidden="true" height="68" viewbox="0 0 100 100" width="68">
+<use href="#cat-grey"></use>
+<circle cx="37" cy="49" fill="#252236" r="5"></circle>
+<circle cx="63" cy="49" fill="#252236" r="5"></circle>
+<path d="M42 64Q46 69 50 62Q54 69 58 64" fill="none" stroke="#252236" stroke-linecap="round" stroke-width="2.8"></path>
+</svg>
+</div>
+<h3>Tomas frecuentes</h3>
+<p>Los gatitos queman mucha energía y tienen estómagos pequeños. Reparte su comida en tres o cuatro tomas al día y haz cualquier cambio de dieta de forma gradual</p>
+</article>
+</div>
+<div class="cat-banner warning">
+<svg aria-label="Gatito oscuro junto a su cuenco de comida" height="100" role="img" viewbox="0 0 120 100" width="120">
+<g transform="translate(8, 2) scale(0.72)">
+<use href="#cat-charcoal"></use>
+<circle cx="37" cy="49" fill="#ffb703" r="5"></circle>
+<circle cx="63" cy="49" fill="#ffb703" r="5"></circle>
+<path d="M42 64Q46 69 50 62Q54 69 58 64" fill="none" stroke="#ff9ebb" stroke-linecap="round" stroke-width="3"></path>
+</g>
+<path d="M68 72H110L103 88H75L68 72Z" fill="#219ebc" stroke="#252236" stroke-linejoin="round" stroke-width="3"></path>
+<ellipse cx="89" cy="72" fill="#90e0ef" rx="21" ry="5" stroke="#252236" stroke-width="2.5"></ellipse>
+</svg>
+<div>
+<h3>Alimentos que nunca debes darle</h3>
+<p>Evita por completo el chocolate, la cebolla, el ajo, las uvas, las pasas, el aguacate, la cafeína, los huesos cocidos y la leche de vaca, ya que resultan tóxicos o causan molestias digestivas</p>
+</div>
+</div>
+</section>
+<!-- Cuidados -->
+<section class="cartoon-section comic-section" data-sticker="GATO SANO" id="cuidados">
+<div class="section-header-row">
+<div class="section-header">
+<span class="section-tag coral">Salud e higiene</span>
+<h2>Cuidados diarios y bienestar</h2>
+<p>Pequeñas rutinas constantes mantienen su pelaje brillante, su mente despierta y su salud protegida</p>
+</div>
+<!-- Gatito naranja sonriente -->
+<svg aria-label="Gatito naranja contento" height="95" role="img" viewbox="0 0 100 100" width="105">
+<use href="#cat-orange"></use>
+<path d="M31 50Q37 45 43 50" fill="none" stroke="#252236" stroke-linecap="round" stroke-width="3"></path>
+<path d="M57 50Q63 45 69 50" fill="none" stroke="#252236" stroke-linecap="round" stroke-width="3"></path>
+<path d="M42 64Q46 69 50 62Q54 69 58 64" fill="none" stroke="#252236" stroke-linecap="round" stroke-width="3"></path>
+</svg>
+</div>
+<div class="grid-2">
+<article class="card cartoon-card-1 story-card story-card-1"><div aria-hidden="true" class="card-illustration" style="--art-bg:#ff8b79;--art-light:#ffe0d9"><svg role="presentation" viewbox="0 0 230 205" xmlns="http://www.w3.org/2000/svg"><circle cx="42" cy="35" fill="#ffe0d9" r="18"></circle><path d="M192 30l6 13 14 2-10 10 2 14-12-7-13 7 3-14-10-10 14-2Z" fill="#fff" stroke="#34264e" stroke-width="3"></path><path d="M15 176q25-13 47 0t45 0" fill="none" stroke="#34264e" stroke-linecap="round" stroke-width="4"></path><path d="M110 112h92l-9 59h-74Z" fill="#b59ae8" stroke="#34264e" stroke-width="6"></path><path d="M117 117q36 18 77 0" fill="none" stroke="#fff" stroke-width="5"></path><circle cx="134" cy="140" fill="#fff" r="4"></circle><circle cx="158" cy="148" fill="#fff" r="4"></circle><circle cx="179" cy="137" fill="#fff" r="4"></circle><g class="card-mascot"><path d="M42 92L37 39q0-8 9-3l29 23q18-8 37 0l29-23q9-6 8 4l-6 53q12 18 7 42-9 35-60 35T30 134q-5-24 12-42Z" fill="#7bafd0" stroke="#34264e" stroke-linejoin="round" stroke-width="7"></path><path d="M49 73l-5-23 23 16q-10 0-18 7m82 0 5-23-23 16q10 0 18 7" fill="#ffb5ad" stroke="#34264e" stroke-width="4"></path><ellipse cx="91" cy="137" fill="#fff1df" rx="24" ry="17"></ellipse><ellipse cx="75" cy="111" fill="#34264e" rx="7" ry="11"></ellipse><ellipse cx="108" cy="111" fill="#34264e" rx="7" ry="11"></ellipse><circle cx="77" cy="107" fill="#fff" r="2.5"></circle><circle cx="110" cy="107" fill="#fff" r="2.5"></circle><path d="M85 130h12l-6 7Z" fill="#f07891" stroke="#34264e" stroke-width="2"></path><path d="M91 137q-8 10-17 4m17-4q8 10 17 4" fill="none" stroke="#34264e" stroke-linecap="round" stroke-width="3"></path><path d="M58 139l-29-4m29 13-29 5m92-14 29-4m-29 13 29 5" stroke="#34264e" stroke-linecap="round" stroke-width="3"></path></g></svg><span>¡LIMPIO!</span></div>
+<div class="card-cat-badge coral">
+<svg aria-hidden="true" height="68" viewbox="0 0 100 100" width="68">
+<use href="#cat-cream"></use>
+<circle cx="37" cy="49" fill="#252236" r="5"></circle>
+<circle cx="63" cy="49" fill="#252236" r="5"></circle>
+<path d="M42 64Q46 69 50 62Q54 69 58 64" fill="none" stroke="#252236" stroke-linecap="round" stroke-width="2.8"></path>
+</svg>
+</div>
+<h3>El arenero impecable</h3>
+<p>Retira los residuos a diario y limpia la bandeja con regularidad. Usa una arena que le resulte cómoda, en un rincón tranquilo y alejado de su comida y agua</p>
+</article>
+<article class="card cartoon-card-2 story-card story-card-2"><div aria-hidden="true" class="card-illustration" style="--art-bg:#5dc8c2;--art-light:#d9fffa"><svg role="presentation" viewbox="0 0 230 205" xmlns="http://www.w3.org/2000/svg"><circle cx="42" cy="35" fill="#d9fffa" r="18"></circle><path d="M192 30l6 13 14 2-10 10 2 14-12-7-13 7 3-14-10-10 14-2Z" fill="#fff" stroke="#34264e" stroke-width="3"></path><path d="M15 176q25-13 47 0t45 0" fill="none" stroke="#34264e" stroke-linecap="round" stroke-width="4"></path><rect fill="#ff9b72" height="77" rx="15" stroke="#34264e" stroke-width="6" width="93" x="111" y="91"></rect><path d="M135 91v-13q0-15 22-15t22 15v13" fill="none" stroke="#34264e" stroke-width="7"></path><path d="M125 118h65M125 135h65M125 152h65" stroke="#fff2bd" stroke-linecap="round" stroke-width="5"></path><g class="card-mascot"><path d="M42 92L37 39q0-8 9-3l29 23q18-8 37 0l29-23q9-6 8 4l-6 53q12 18 7 42-9 35-60 35T30 134q-5-24 12-42Z" fill="#ffd166" stroke="#34264e" stroke-linejoin="round" stroke-width="7"></path><path d="M49 73l-5-23 23 16q-10 0-18 7m82 0 5-23-23 16q10 0 18 7" fill="#ffb5ad" stroke="#34264e" stroke-width="4"></path><ellipse cx="91" cy="137" fill="#fff1df" rx="24" ry="17"></ellipse><path d="M62 112q11-10 22 0M96 112q11-10 22 0" fill="none" stroke="#34264e" stroke-linecap="round" stroke-width="5"></path><path d="M85 130h12l-6 7Z" fill="#f07891" stroke="#34264e" stroke-width="2"></path><path d="M91 137q-8 10-17 4m17-4q8 10 17 4" fill="none" stroke="#34264e" stroke-linecap="round" stroke-width="3"></path><path d="M58 139l-29-4m29 13-29 5m92-14 29-4m-29 13 29 5" stroke="#34264e" stroke-linecap="round" stroke-width="3"></path></g></svg><span>¡VET!</span></div>
+<div class="card-cat-badge coral">
+<svg aria-hidden="true" height="68" viewbox="0 0 100 100" width="68">
+<use href="#cat-grey"></use>
+<circle cx="37" cy="49" fill="#252236" r="5"></circle>
+<circle cx="63" cy="49" fill="#252236" r="5"></circle>
+<path d="M42 64Q46 69 50 62Q54 69 58 64" fill="none" stroke="#252236" stroke-linecap="round" stroke-width="2.8"></path>
+</svg>
+</div>
+<h3>Revisiones veterinarias</h3>
+<p>Acude al veterinario para iniciar su calendario de vacunas, desparasitación interna y externa, microchip y resolver dudas sobre la esterilización en su etapa adecuada</p>
+</article>
+<article class="card cartoon-card-3 story-card story-card-3"><div aria-hidden="true" class="card-illustration" style="--art-bg:#ffd34f;--art-light:#fff1ad"><svg role="presentation" viewbox="0 0 230 205" xmlns="http://www.w3.org/2000/svg"><circle cx="42" cy="35" fill="#fff1ad" r="18"></circle><path d="M192 30l6 13 14 2-10 10 2 14-12-7-13 7 3-14-10-10 14-2Z" fill="#fff" stroke="#34264e" stroke-width="3"></path><path d="M15 176q25-13 47 0t45 0" fill="none" stroke="#34264e" stroke-linecap="round" stroke-width="4"></path><path d="M124 111q31-30 61 0-30 31-61 0Z" fill="#ffce4d" stroke="#34264e" stroke-width="5"></path><path d="M185 111l25-19v38Z" fill="#ff8b79" stroke="#34264e" stroke-width="5"></path><circle cx="145" cy="106" fill="#34264e" r="4"></circle><path d="M111 153q-17 19-33 3" fill="none" stroke="#34264e" stroke-linecap="round" stroke-width="5"></path><g class="card-mascot"><path d="M42 92L37 39q0-8 9-3l29 23q18-8 37 0l29-23q9-6 8 4l-6 53q12 18 7 42-9 35-60 35T30 134q-5-24 12-42Z" fill="#f17e73" stroke="#34264e" stroke-linejoin="round" stroke-width="7"></path><path d="M49 73l-5-23 23 16q-10 0-18 7m82 0 5-23-23 16q10 0 18 7" fill="#ffb5ad" stroke="#34264e" stroke-width="4"></path><ellipse cx="91" cy="137" fill="#fff1df" rx="24" ry="17"></ellipse><ellipse cx="75" cy="111" fill="#34264e" rx="7" ry="11"></ellipse><ellipse cx="108" cy="111" fill="#34264e" rx="7" ry="11"></ellipse><circle cx="77" cy="107" fill="#fff" r="2.5"></circle><circle cx="110" cy="107" fill="#fff" r="2.5"></circle><path d="M85 130h12l-6 7Z" fill="#f07891" stroke="#34264e" stroke-width="2"></path><path d="M91 137q-8 10-17 4m17-4q8 10 17 4" fill="none" stroke="#34264e" stroke-linecap="round" stroke-width="3"></path><path d="M58 139l-29-4m29 13-29 5m92-14 29-4m-29 13 29 5" stroke="#34264e" stroke-linecap="round" stroke-width="3"></path></g></svg><span>¡A JUGAR!</span></div>
+<div class="card-cat-badge sun">
+<svg aria-hidden="true" height="68" viewbox="0 0 100 100" width="68">
+<use href="#cat-orange"></use>
+<circle cx="37" cy="49" fill="#252236" r="5"></circle>
+<circle cx="63" cy="49" fill="#252236" r="5"></circle>
+<path d="M42 64Q46 69 50 62Q54 69 58 64" fill="none" stroke="#252236" stroke-linecap="round" stroke-width="2.8"></path>
+</svg>
+</div>
+<h3>Juego y rascadores</h3>
+<p>Juega con él un par de veces al día con cañas o pelotas para estimular su mente y liberar energía. Pon rascadores estables para cuidar sus uñas y articulaciones</p>
+</article>
+<article class="card cartoon-card-4 story-card story-card-4"><div aria-hidden="true" class="card-illustration" style="--art-bg:#b69ae9;--art-light:#eee5ff"><svg role="presentation" viewbox="0 0 230 205" xmlns="http://www.w3.org/2000/svg"><circle cx="42" cy="35" fill="#eee5ff" r="18"></circle><path d="M192 30l6 13 14 2-10 10 2 14-12-7-13 7 3-14-10-10 14-2Z" fill="#fff" stroke="#34264e" stroke-width="3"></path><path d="M15 176q25-13 47 0t45 0" fill="none" stroke="#34264e" stroke-linecap="round" stroke-width="4"></path><rect fill="#ff8b79" height="63" rx="12" stroke="#34264e" stroke-width="5" transform="rotate(28 145 143)" width="26" x="132" y="112"></rect><path d="M112 105l14-14m2 24 18-15m-4 28 20-13m-5 27 19-9" stroke="#34264e" stroke-linecap="round" stroke-width="5"></path><path d="M178 83q18-20 34 0" fill="none" stroke="#f2a5ca" stroke-linecap="round" stroke-width="6"></path><g class="card-mascot"><path d="M42 92L37 39q0-8 9-3l29 23q18-8 37 0l29-23q9-6 8 4l-6 53q12 18 7 42-9 35-60 35T30 134q-5-24 12-42Z" fill="#9a82d7" stroke="#34264e" stroke-linejoin="round" stroke-width="7"></path><path d="M49 73l-5-23 23 16q-10 0-18 7m82 0 5-23-23 16q10 0 18 7" fill="#ffb5ad" stroke="#34264e" stroke-width="4"></path><ellipse cx="91" cy="137" fill="#fff1df" rx="24" ry="17"></ellipse><ellipse cx="75" cy="111" fill="#34264e" rx="7" ry="11"></ellipse><ellipse cx="108" cy="111" fill="#34264e" rx="7" ry="11"></ellipse><circle cx="77" cy="107" fill="#fff" r="2.5"></circle><circle cx="110" cy="107" fill="#fff" r="2.5"></circle><path d="M85 130h12l-6 7Z" fill="#f07891" stroke="#34264e" stroke-width="2"></path><path d="M91 137q-8 10-17 4m17-4q8 10 17 4" fill="none" stroke="#34264e" stroke-linecap="round" stroke-width="3"></path><path d="M58 139l-29-4m29 13-29 5m92-14 29-4m-29 13 29 5" stroke="#34264e" stroke-linecap="round" stroke-width="3"></path></g></svg><span>¡MIMO!</span></div>
+<div class="card-cat-badge sun">
+<svg aria-hidden="true" height="68" viewbox="0 0 100 100" width="68">
+<use href="#cat-charcoal"></use>
+<circle cx="37" cy="49" fill="#ffb703" r="5.5"></circle>
+<circle cx="37" cy="49" fill="#252236" r="2.5"></circle>
+<circle cx="63" cy="49" fill="#ffb703" r="5.5"></circle>
+<circle cx="63" cy="49" fill="#252236" r="2.5"></circle>
+<path d="M42 64Q46 69 50 62Q54 69 58 64" fill="none" stroke="#ff9ebb" stroke-linecap="round" stroke-width="2.8"></path>
+</svg>
+</div>
+<h3>Cepillado y revisiones</h3>
+<p>El cepillado habitual reduce las bolas de pelo y fortalece la confianza mutua. Revisa también sus orejas, dientes y la punta de sus uñas con suavidad</p>
+</article>
+</div>
+<!-- Banner con gatito jugando con un ovillo dentro de una caja -->
+<div class="cat-banner">
+<svg aria-label="Gatito jugando con un ovillo dentro de una caja" height="105" role="img" viewbox="0 0 140 105" width="140">
+<polygon fill="#d99b43" points="18,48 122,48 112,96 28,96" stroke="#252236" stroke-width="2.8"></polygon>
+<g transform="translate(26, 4) scale(0.65)">
+<use href="#cat-grey"></use>
+<circle cx="37" cy="49" fill="#252236" r="5"></circle>
+<circle cx="63" cy="49" fill="#252236" r="5"></circle>
+<path d="M42 64Q46 69 50 62Q54 69 58 64" fill="none" stroke="#252236" stroke-linecap="round" stroke-width="3"></path>
+</g>
+<circle cx="96" cy="42" fill="#ff6b57" r="14" stroke="#252236" stroke-width="2.8"></circle>
+<path d="M84 38Q96 42 108 36M85 47Q96 44 107 48" fill="none" stroke="#fffdf7" stroke-linecap="round" stroke-width="2"></path>
+<polygon fill="#f7c873" points="14,58 126,58 116,96 24,96" stroke="#252236" stroke-width="2.8"></polygon>
+</svg>
+<div>
+<h3>¡A jugar cada día!</h3>
+<p>El juego diario no es solo diversión: ayuda a que tu gatito canalice su instinto de caza de forma sana, evite el aburrimiento y descanse mejor por la noche</p>
+</div>
+</div>
+</section>
+<!-- Tu mejor amigo -->
+<section class="cartoon-section comic-section" data-sticker="PURR-FECTO" id="amigo">
+<div class="friendship-panel">
+<div>
+<span class="section-tag coral">Vínculo único</span>
+<h2>Por qué es tu mejor amigo</h2>
+<p>La amistad de un gato se construye despacio, con gestos sutiles y sinceros. Cuando confía en ti, te regala una compañía serena, alegre y llena de complicidad</p>
+<p>Te espera en casa, se acomoda cerca cuando lees o trabajas y convierte cualquier tarde en un momento especial</p>
+<!-- Dos gatitos de distinto color jugando dentro de una caja con un corazón -->
+<svg aria-label="Dos gatitos de diferentes colores dentro de una caja con un corazón" height="125" role="img" viewbox="0 0 240 125" width="240">
+<path d="M120 20C115 10 101 10 101 22C101 32 120 42 120 42C120 42 139 32 139 22C139 10 125 10 120 20Z" fill="#ff6b57" stroke="#252236" stroke-width="2.5"></path>
+<polygon fill="#d99b43" points="36,68 204,68 190,118 50,118" stroke="#252236" stroke-width="3"></polygon>
+<g transform="translate(46, 26) scale(0.72)">
+<use href="#cat-orange"></use>
+<path d="M31 50Q37 45 43 50" fill="none" stroke="#252236" stroke-linecap="round" stroke-width="3"></path>
+<path d="M57 50Q63 45 69 50" fill="none" stroke="#252236" stroke-linecap="round" stroke-width="3"></path>
+<path d="M42 64Q46 69 50 62Q54 69 58 64" fill="none" stroke="#252236" stroke-linecap="round" stroke-width="3"></path>
+</g>
+<g transform="translate(122, 26) scale(0.72)">
+<use href="#cat-cream"></use>
+<path d="M31 50Q37 45 43 50" fill="none" stroke="#252236" stroke-linecap="round" stroke-width="3"></path>
+<path d="M57 50Q63 45 69 50" fill="none" stroke="#252236" stroke-linecap="round" stroke-width="3"></path>
+<path d="M42 64Q46 69 50 62Q54 69 58 64" fill="none" stroke="#252236" stroke-linecap="round" stroke-width="3"></path>
+</g>
+<polygon fill="#f7c873" points="32,80 208,80 194,118 46,118" stroke="#252236" stroke-width="3"></polygon>
+</svg>
+</div>
+<div class="language-cards">
+<div class="lang-item">
+<strong>Parpadeo lento</strong>
+<span>Es su forma de decirte que confía en ti y se siente tranquilo a tu lado. Devuélvele el parpadeo suavemente</span>
+</div>
+<div class="lang-item">
+<strong>Ronroneo y amasado</strong>
+<span>Expresa alegría, calma y bienestar profundo cuando está a gusto contigo</span>
+</div>
+<div class="lang-item">
+<strong>Frotar sus mejillas</strong>
+<span>Te saluda y te incluye en su círculo de confianza y afecto</span>
+</div>
+<div class="lang-item">
+<strong>Seguirte por la casa</strong>
+<span>Le gusta estar cerca de ti y compartir tu día a día a su manera</span>
+</div>
+</div>
+</div>
+</section>
+<!-- Lista interactiva -->
+<section class="cartoon-section comic-section" data-sticker="¡LISTOS!" id="preparativos">
+<div class="section-header-row">
+<div class="section-header">
+<span class="section-tag">Antes de empezar</span>
+<h2>Lista de bienvenida para tu gatito</h2>
+<p>Marca lo que ya tienes preparado en casa; tu progreso se guarda automáticamente en este navegador</p>
+</div>
+<!-- Gatito crema feliz -->
+<svg aria-label="Gatito crema feliz" height="95" role="img" viewbox="0 0 100 100" width="105">
+<use href="#cat-cream"></use>
+<circle cx="37" cy="49" fill="#252236" r="5"></circle>
+<circle cx="38.5" cy="47.5" fill="#ffffff" r="1.8"></circle>
+<circle cx="63" cy="49" fill="#252236" r="5"></circle>
+<circle cx="64.5" cy="47.5" fill="#ffffff" r="1.8"></circle>
+<path d="M42 64Q46 69 50 62Q54 69 58 64" fill="none" stroke="#252236" stroke-linecap="round" stroke-width="3"></path>
+</svg>
+</div>
+<div class="checklist-box">
+<div class="progress-header">
+<span>Preparación del hogar</span>
+<span id="progressLabel">0 de 8 listos</span>
+</div>
+<div class="progress-track">
+<div class="progress-fill" id="progressBar"></div>
+</div>
+<div class="check-grid" id="checklist">
+<label class="check-item"><input data-id="item1" type="checkbox"/><span>Arenero amplio y arena aglomerante sin perfume</span></label>
+<label class="check-item"><input data-id="item2" type="checkbox"/><span>Comedero y bebedero de cerámica o acero</span></label>
+<label class="check-item"><input data-id="item3" type="checkbox"/><span>Alimento completo para gatitos (seco y húmedo)</span></label>
+<label class="check-item"><input data-id="item4" type="checkbox"/><span>Transportín rígido y cómodo</span></label>
+<label class="check-item"><input data-id="item5" type="checkbox"/><span>Rascador estable de sisal o cartón</span></label>
+<label class="check-item"><input data-id="item6" type="checkbox"/><span>Cama suave o mantita acogedora</span></label>
+<label class="check-item"><input data-id="item7" type="checkbox"/><span>Juguetes interactivos tipo caña y pelotas</span></label>
+<label class="check-item"><input data-id="item8" type="checkbox"/><span>Protección segura en ventanas y balcones</span></label>
+</div>
+<div class="checklist-contact">
+<h3>¿Dudas?</h3>
+<p>Puedes escribirnos un correo electrónico.</p>
+<div class="contact-actions">
+<a class="btn-contact" href="mailto:tupaginagatuna@outlook.com?subject=Contacto%20desde%20Tu%20p%C3%A1gina%20gatuna">✉️ Contacto</a>
+<a class="btn-bsky" href="https://bsky.app/profile/tupaginagatuna.es" rel="noopener noreferrer" target="_blank">🦋 Síguenos en Bluesky</a>
+</div>
+<small>Si nos escribes, usaremos tu correo únicamente para responderte.</small>
+</div>
+</div>
+</section>
+</main>
+<footer>
+<div class="container footer-inner">
+<!-- Gatito dormido dentro de una cajita -->
+<svg aria-label="Gatito dormido dentro de una cajita" height="74" role="img" viewbox="0 0 110 74" width="110">
+<polygon fill="#d99b43" points="18,34 92,34 86,68 24,68" stroke="#252236" stroke-width="2.5"></polygon>
+<g transform="translate(30, 4) scale(0.55)">
+<use href="#cat-grey"></use>
+<path d="M31 50Q37 56 43 50" fill="none" stroke="#252236" stroke-linecap="round" stroke-width="3.5"></path>
+<path d="M57 50Q63 56 69 50" fill="none" stroke="#252236" stroke-linecap="round" stroke-width="3.5"></path>
+<path d="M44 64Q50 68 56 64" fill="none" stroke="#252236" stroke-linecap="round" stroke-width="3"></path>
+</g>
+<polygon fill="#f7c873" points="15,42 95,42 88,68 22,68" stroke="#252236" stroke-width="2.5"></polygon>
+</svg>
+<div class="footer-about">
+<p>Tu página gatuna es una web de <a href="https://www.retrovulcano.es/" rel="noopener noreferrer" target="_blank"><strong>Retrovulcano</strong></a> que respeta tu privacidad y no utiliza ni cookies ni rastreadores de terceros.</p>
+</div>
+</div>
+</footer>
+<script>
     const themeToggle = document.getElementById('themeToggle');
     const themeIcon = document.getElementById('themeIcon');
     const themeText = document.getElementById('themeText');
@@ -1261,8 +2010,13 @@
     const progressBar = document.getElementById('progressBar');
     const progressLabel = document.getElementById('progressLabel');
 
+    let memoryState = {};
+    function readState() {
+      try { memoryState = JSON.parse(localStorage.getItem('gatuna-checklist')) || memoryState; } catch (e) {}
+      return memoryState;
+    }
     function updateChecklist() {
-      const savedState = JSON.parse(localStorage.getItem('gatuna-checklist') || '{}');
+      const savedState = readState();
       let completed = 0;
 
       checkboxes.forEach(cb => {
@@ -1285,9 +2039,9 @@
 
     checkboxes.forEach(cb => {
       cb.addEventListener('change', () => {
-        const savedState = JSON.parse(localStorage.getItem('gatuna-checklist') || '{}');
+        const savedState = readState();
         savedState[cb.dataset.id] = cb.checked;
-        localStorage.setItem('gatuna-checklist', JSON.stringify(savedState));
+        try { localStorage.setItem('gatuna-checklist', JSON.stringify(savedState)); } catch (e) {}
         updateChecklist();
       });
     });
