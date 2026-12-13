@@ -1,31 +1,21 @@
-# Tu página gatuna — rediseño cartoon
+# Tu página gatuna
 
-Versión estática lista para GitHub Pages.
+Web estática lista para GitHub Pages. Sin cookies, analítica ni rastreadores.
 
 ## Publicación
 1. Descomprime este archivo.
-2. Sube `index.html`, `favicon.svg` y las dos fuentes WOFF2 a la raíz del repositorio.
+2. Sube estos archivos sueltos a la raíz del repositorio (sin carpetas):
+   `index.html`, `favicon.svg`, `robots.txt`, `sitemap.xml`,
+   `fraunces-latin-wght-normal.woff2` y `plus-jakarta-sans-latin-wght-normal.woff2`.
 3. En GitHub: Settings → Pages → Deploy from a branch → `main` / root.
 
-## Conservado
-- Textos y secciones existentes.
-- Contacto: tupaginagatuna@outlook.com.
-- Bluesky: https://bsky.app/profile/tupaginagatuna.es.
+## Contenido
+- Secciones: llegada a casa, plantas peligrosas, alimentación, cuidados, tu mejor amigo y preparativos.
+- Contacto: tupaginagatuna@outlook.com · Bluesky: https://bsky.app/profile/tupaginagatuna.es
 - Aviso de privacidad y atribución a Retrovulcano.
-- Selector claro/oscuro y checklist con guardado local.
+- Selector claro/oscuro (recuerda la elección) y checklist con guardado local.
 
-## Diseño
-Ilustraciones SVG originales en las tarjetas, mascota protagonista en portada, escenas con accesorios felinos, contornos tipo cómic, sombras duras, pegatinas, detalles decorativos y animaciones suaves con respeto a `prefers-reduced-motion`.
-
-No se añaden cookies, analítica ni rastreadores.
-
-
-Actualización visual: paleta pastel más clara y portada simplificada con un gatito naranja jugando con un ovillo de lana; se han retirado los rótulos y adornos flotantes alrededor del personaje.
-
-
-## Nueva sección: plantas peligrosas
-Se ha añadido una sección ilustrada sobre plantas tóxicas para gatos, con una advertencia especial sobre los lirios, pautas de actuación y enlaces a fuentes veterinarias y de bienestar animal.
-
-
-## Optimización (13-12-2026)
-CSS sin reglas muertas y minificado, lista de bienvenida tolerante a errores de almacenamiento, etiqueta canónica, robots.txt y sitemap.xml.
+## Técnico
+- Todo el CSS está unificado en un único bloque `<style>` en la cabecera.
+- Contraste revisado en modo claro y oscuro, en escritorio y móvil.
+- Fuentes alojadas en el propio sitio; respeta `prefers-reduced-motion`.
