@@ -37,7 +37,7 @@ main .hero h1{font-size:clamp(2.5rem,4.4vw,4.1rem);max-width:12ch;margin:1.1rem 
 main .hero p{max-width:42ch}
 main .hero-illustration{position:relative;isolation:isolate;display:grid;grid-template-columns:minmax(0,1fr);place-items:center;width:100%;max-width:560px;min-height:0;margin:0;padding:0;justify-self:center;transform:none}
 main .hero-illustration:before{content:"";position:absolute;inset:5% 4% 3%;z-index:-1;border-radius:50%;background:var(--hero-disc)}
-main .hero-stage{position:relative;width:100%;height:auto;min-height:0;aspect-ratio:360/372}
+main .hero-stage{position:relative;width:100%;height:auto;min-height:0;aspect-ratio:200/195}
 main .hero-illustration svg.hero-mascot{display:block;width:100%;max-width:none;height:auto;max-height:none;filter:drop-shadow(6px 8px rgba(52,38,78,.22))}
 html[data-theme="dark"] main .hero-illustration svg.hero-mascot{filter:drop-shadow(2.5px 0 0 #ffe7bd) drop-shadow(-2.5px 0 0 #ffe7bd) drop-shadow(0 2.5px 0 #ffe7bd) drop-shadow(0 -2.5px 0 #ffe7bd) drop-shadow(6px 8px rgba(10,8,20,.45))}
 html[data-theme="dark"] main .hero-illustration svg.hero-mascot>ellipse:first-child{display:none}
@@ -147,34 +147,31 @@ html[data-theme="dark"] main .hero-illustration svg.hero-mascot>ellipse:first-ch
 </div>
 </div>
 <div class="hero-illustration"><div aria-label="Un gatito naranja jugando con un ovillo de lana" class="hero-stage" role="img">
-<svg aria-hidden="true" class="hero-mascot" viewBox="60 48 360 372" xmlns="http://www.w3.org/2000/svg">
-  <ellipse cx="246" cy="391" rx="164" ry="19" fill="#8acfc7" opacity=".28"/>
-  <!-- Ovillo y hebra: el juguete del gatito -->
-  <path class="yarn-thread" d="M300 319 C365 302 368 365 318 354 C276 345 287 302 333 295 C381 287 403 333 382 366" fill="none" stroke="#9b78d5" stroke-width="8" stroke-linecap="round"/>
-  <g class="yarn-ball">
-    <circle cx="353" cy="353" r="48" fill="#b79be9" stroke="#49365e" stroke-width="7"/>
-    <path d="M315 338Q350 365 389 328M312 354Q351 383 394 347M326 389Q351 352 381 316M341 401Q344 357 370 308" fill="none" stroke="#f9efff" stroke-width="7" stroke-linecap="round"/>
+<svg aria-hidden="true" class="hero-mascot" viewBox="0 0 200 195" xmlns="http://www.w3.org/2000/svg">
+  <!-- Mismo estilo que el resto de gatos: formas planas, contorno #252236 y la cabeza reutilizada de #cat-orange -->
+  <ellipse cx="100" cy="187" rx="74" ry="7" fill="#252236" opacity=".14"/>
+  <!-- Cola -->
+  <path d="M54 158C16 168 4 136 28 126" fill="none" stroke="#252236" stroke-width="20" stroke-linecap="round"/>
+  <path d="M54 158C16 168 4 136 28 126" fill="none" stroke="#ff7b66" stroke-width="8" stroke-linecap="round"/>
+  <path d="M17 140l9 -3M24 150l8 -5" fill="none" stroke="#d95340" stroke-width="4" stroke-linecap="round"/>
+  <!-- Cuerpo -->
+  <ellipse cx="100" cy="150" rx="50" ry="33" fill="#ff7b66" stroke="#252236" stroke-width="6"/>
+  <path d="M60 138l10 4M58 150l11 3M140 138l-10 4" fill="none" stroke="#d95340" stroke-width="5" stroke-linecap="round"/>
+  <!-- Ovillo -->
+  <path d="M141 177Q127 193 100 188" fill="none" stroke="#252236" stroke-width="3.5" stroke-linecap="round"/>
+  <circle cx="162" cy="160" r="24" fill="#b79be9" stroke="#252236" stroke-width="6"/>
+  <path d="M144 152Q161 168 180 152M141 164Q161 180 183 164M152 178Q156 160 170 142" fill="none" stroke="#f3e9ff" stroke-width="4" stroke-linecap="round"/>
+  <!-- Cabeza -->
+  <g transform="translate(15 4) scale(1.7)">
+    <use href="#cat-orange"></use>
+    <circle cx="37" cy="49" r="5" fill="#252236"></circle>
+    <circle cx="63" cy="49" r="5" fill="#252236"></circle>
+    <path d="M42 64Q46 69 50 62Q54 69 58 64" fill="none" stroke="#252236" stroke-linecap="round" stroke-width="3"></path>
   </g>
-  <!-- Cuerpo pequeño, agachado y listo para jugar -->
-  <path d="M101 292 Q92 350 139 372 Q194 399 266 370 Q301 354 294 310 Q278 266 222 263Z" fill="#f49a4b" stroke="#49365e" stroke-width="9" stroke-linejoin="round"/>
-  <path d="M111 321Q74 331 78 365Q86 392 119 380" fill="none" stroke="#f49a4b" stroke-width="23" stroke-linecap="round"/>
-  <path d="M111 321Q74 331 78 365Q86 392 119 380" fill="none" stroke="#49365e" stroke-width="8" stroke-linecap="round"/>
-  <!-- Cabeza y orejas -->
-  <path d="M105 177L91 79Q89 61 107 73L174 119Q218 100 262 119L329 73Q347 61 345 81L333 184Q363 216 351 263Q336 322 220 325Q105 323 87 263Q75 215 105 177Z" fill="#ffad5c" stroke="#49365e" stroke-width="10" stroke-linejoin="round"/>
-  <path d="M111 157L104 96L158 132Q130 136 111 157ZM327 157L334 96L280 132Q307 136 327 157Z" fill="#f5a6ad" stroke="#49365e" stroke-width="6" stroke-linejoin="round"/>
-  <!-- Manchita suave y mejillas -->
-  <path d="M191 117Q215 133 238 119" fill="none" stroke="#df7c39" stroke-width="9" stroke-linecap="round"/>
-  <ellipse cx="153" cy="243" rx="39" ry="48" fill="#fff9eb" stroke="#49365e" stroke-width="6"/>
-  <ellipse cx="282" cy="243" rx="39" ry="48" fill="#fff9eb" stroke="#49365e" stroke-width="6"/>
-  <ellipse cx="165" cy="247" rx="12" ry="20" fill="#49365e"/><ellipse cx="270" cy="247" rx="12" ry="20" fill="#49365e"/>
-  <circle cx="169" cy="239" r="5" fill="#fff"/><circle cx="274" cy="239" r="5" fill="#fff"/>
-  <ellipse cx="125" cy="282" rx="18" ry="10" fill="#f58e9b" opacity=".65"/><ellipse cx="310" cy="282" rx="18" ry="10" fill="#f58e9b" opacity=".65"/>
-  <path d="M207 293Q220 304 233 293Q230 313 220 313Q210 312 207 293Z" fill="#e87991" stroke="#49365e" stroke-width="5"/>
-  <path d="M220 313Q212 324 199 318M220 313Q229 324 241 318" fill="none" stroke="#49365e" stroke-width="5" stroke-linecap="round"/>
-  <path d="M143 291L91 285M145 305L93 310M297 291L345 285M295 305L345 310" fill="none" stroke="#49365e" stroke-width="4" stroke-linecap="round"/>
-  <!-- Patita levantada tocando el ovillo -->
-  <path class="kitten-paw" d="M276 319Q302 294 324 318Q337 332 323 346Q305 360 285 342Z" fill="#ffad5c" stroke="#49365e" stroke-width="8" stroke-linejoin="round"/>
-  <path d="M300 342q8 7 15 0" fill="none" stroke="#f5a6ad" stroke-width="4" stroke-linecap="round"/>
+  <!-- Patitas -->
+  <ellipse cx="78" cy="170" rx="15" ry="11" fill="#ff7b66" stroke="#252236" stroke-width="5.5"/>
+  <ellipse cx="125" cy="168" rx="15" ry="11" fill="#ff7b66" stroke="#252236" stroke-width="5.5"/>
+  <path d="M73 168v6M83 168v6M120 166v6M130 166v6" fill="none" stroke="#d95340" stroke-width="3" stroke-linecap="round"/>
 </svg></div></div>
 </section>
 <!-- Llegada a casa -->
