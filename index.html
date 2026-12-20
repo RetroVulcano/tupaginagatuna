@@ -7,6 +7,8 @@
 <meta content="#fffaf0" media="(prefers-color-scheme: light)" name="theme-color"/>
 <meta content="#211b35" media="(prefers-color-scheme: dark)" name="theme-color"/>
 <meta content="light dark" name="color-scheme"/>
+<meta content="Tu página gatuna" property="og:site_name"/>
+<meta content="@tupaginagatuna@mast.lat" name="fediverse:creator"/>
 <meta content="website" property="og:type"/>
 <meta content="es_ES" property="og:locale"/>
 <meta content="Tu página gatuna — Un rincón para vivir mejor con gatos" property="og:title"/>
@@ -49,7 +51,7 @@
   --item:#fffdf7;--item-done:#d3f5cb;--track:#fff;--fill:linear-gradient(90deg,#27c3b3,#b6e86a);
   --contact:#fff0a6;--note:#e3f6c8;
   --tag-bg:var(--ink);--tag-fg:#ffe36e;--tag-sky-bg:#fff;--tag-sky-fg:var(--ink);--tag-coral-bg:var(--pink);--tag-coral-fg:var(--ink);
-  --btn1:var(--pink);--btn2:#fff;--btn-fg:var(--ink);--btn-contact:var(--pink);--btn-bsky:var(--sky);
+  --btn1:var(--pink);--btn2:#fff;--btn-fg:var(--ink);--btn-contact:var(--pink);--btn-bsky:var(--sky);--btn-masto:#c3b4ff;
 }
 [data-theme=dark]{
   --text:#f8f2ff;--soft:#e6dcf7;--head:#fff4d8;
@@ -65,7 +67,7 @@
   --item:#3d3455;--item-done:#285b56;--track:#171323;--fill:linear-gradient(90deg,#40d0c3,#b6e86a);
   --contact:#423358;--note:#314d46;
   --tag-bg:#cbb9f0;--tag-fg:#241a35;--tag-sky-bg:#7addeb;--tag-sky-fg:#241a35;--tag-coral-bg:#ff8b82;--tag-coral-fg:#241a35;
-  --btn1:#ffc0b7;--btn2:#a9e8df;--btn-fg:#241a35;--btn-contact:#ffc0b7;--btn-bsky:#a9e8df;
+  --btn1:#ffc0b7;--btn2:#a9e8df;--btn-fg:#241a35;--btn-contact:#ffc0b7;--btn-bsky:#a9e8df;--btn-masto:#d6c8ff;
 }
 
 /* ===== Base ===== */
@@ -108,9 +110,9 @@ header{position:sticky;top:0;z-index:50;background:var(--header);border-bottom:3
 .hero p{max-width:42ch;color:var(--ink);font-size:1.08rem;font-weight:700}
 [data-theme=dark] .hero p{color:#e9e2fa}
 .hero-actions{display:flex;flex-wrap:wrap;gap:16px;margin-top:1.7rem}
-.btn-primary,.btn-secondary,.btn-contact,.btn-bsky{display:inline-flex;align-items:center;gap:.5rem;color:var(--btn-fg);border:3px solid var(--ink);border-radius:15px;box-shadow:4px 5px 0 var(--ink);padding:.8rem 1.3rem;font-size:.92rem;font-weight:900;text-decoration:none;transition:transform .18s,box-shadow .18s}
-[data-theme=dark] :is(.btn-primary,.btn-secondary,.btn-contact,.btn-bsky){border-color:#0f0a1a;box-shadow:4px 5px 0 #0f0a1a}
-.btn-primary{background:var(--btn1)}.btn-secondary{background:var(--btn2)}.btn-contact{background:var(--btn-contact)}.btn-bsky{background:var(--btn-bsky)}
+.btn-primary,.btn-secondary,.btn-contact,.btn-bsky,.btn-mastodon{display:inline-flex;align-items:center;gap:.5rem;color:var(--btn-fg);border:3px solid var(--ink);border-radius:15px;box-shadow:4px 5px 0 var(--ink);padding:.8rem 1.3rem;font-size:.92rem;font-weight:900;text-decoration:none;transition:transform .18s,box-shadow .18s}
+[data-theme=dark] :is(.btn-primary,.btn-secondary,.btn-contact,.btn-bsky,.btn-mastodon){border-color:#0f0a1a;box-shadow:4px 5px 0 #0f0a1a}
+.btn-primary{background:var(--btn1)}.btn-secondary{background:var(--btn2)}.btn-contact{background:var(--btn-contact)}.btn-bsky{background:var(--btn-bsky)}.btn-mastodon{background:var(--btn-masto)}
 .btn-primary:hover,.btn-secondary:hover,.btn-contact:hover,.btn-bsky:hover{transform:translate(3px,3px);box-shadow:1px 2px 0 var(--ink)}
 .hero-illustration{position:relative;isolation:isolate;display:grid;place-items:center;width:100%;max-width:560px;justify-self:center}
 .hero-illustration:before{content:"";position:absolute;inset:5% 4% 3%;z-index:-1;border-radius:50%;background:var(--disc);border:4px solid var(--line)}
@@ -324,7 +326,7 @@ footer{margin-top:40px;padding:28px 0;background:#2d1b4e;color:#fff8e9;border-to
 <header>
 <div class="container nav-bar">
 <a aria-label="Tu página gatuna, ir al inicio" class="brand" href="#">
-<svg aria-hidden="true" height="36" viewbox="0 0 100 100" width="36">
+<svg aria-hidden="true" height="36" viewBox="0 0 100 100" width="36">
 <use href="#cat-orange"></use>
 <circle cx="37" cy="49" fill="#252236" r="5"></circle>
 <circle cx="38.5" cy="47.5" fill="#ffffff" r="1.8"></circle>
@@ -397,7 +399,7 @@ footer{margin-top:40px;padding:28px 0;background:#2d1b4e;color:#fff8e9;border-to
 <p>Los gatos son exploradores curiosos que necesitan ir descubriendo su nuevo territorio paso a paso y sentirse seguros</p>
 </div>
 <!-- Gatito crema curioso -->
-<svg aria-label="Gatito crema mirando con curiosidad" height="95" role="img" viewbox="0 0 100 100" width="105">
+<svg aria-label="Gatito crema mirando con curiosidad" height="95" role="img" viewBox="0 0 100 100" width="105">
 <use href="#cat-cream"></use>
 <circle cx="37" cy="49" fill="#252236" r="6"></circle>
 <circle cx="38.5" cy="47.5" fill="#ffffff" r="2"></circle>
@@ -407,10 +409,10 @@ footer{margin-top:40px;padding:28px 0;background:#2d1b4e;color:#fff8e9;border-to
 </svg>
 </div>
 <div class="grid-3">
-<article class="card cartoon-card-0 story-card story-card-0"><div aria-hidden="true" class="card-illustration" style="--art-bg:#ffb13b;--art-light:#fff0bd"><svg role="presentation" viewbox="0 0 230 205" xmlns="http://www.w3.org/2000/svg"><circle cx="42" cy="35" fill="#fff0bd" r="18"></circle><path d="M192 30l6 13 14 2-10 10 2 14-12-7-13 7 3-14-10-10 14-2Z" fill="#fff" stroke="#34264e" stroke-width="3"></path><path d="M15 176q25-13 47 0t45 0" fill="none" stroke="#34264e" stroke-linecap="round" stroke-width="4"></path><path d="M22 104L94 43l72 61v64H22Z" fill="#fff7e7" stroke="#34264e" stroke-linejoin="round" stroke-width="6"></path><path d="M12 105L94 34l82 71" fill="none" stroke="#34264e" stroke-linecap="round" stroke-width="9"></path><rect fill="#f2a65a" height="49" rx="8" stroke="#34264e" stroke-width="5" width="38" x="76" y="119"></rect><circle cx="106" cy="144" fill="#34264e" r="3"></circle><g class="card-mascot"><path d="M42 92L37 39q0-8 9-3l29 23q18-8 37 0l29-23q9-6 8 4l-6 53q12 18 7 42-9 35-60 35T30 134q-5-24 12-42Z" fill="#ff9b35" stroke="#34264e" stroke-linejoin="round" stroke-width="7"></path><path d="M49 73l-5-23 23 16q-10 0-18 7m82 0 5-23-23 16q10 0 18 7" fill="#ffb5ad" stroke="#34264e" stroke-width="4"></path><ellipse cx="91" cy="137" fill="#fff1df" rx="24" ry="17"></ellipse><ellipse cx="75" cy="111" fill="#34264e" rx="7" ry="11"></ellipse><ellipse cx="108" cy="111" fill="#34264e" rx="7" ry="11"></ellipse><circle cx="77" cy="107" fill="#fff" r="2.5"></circle><circle cx="110" cy="107" fill="#fff" r="2.5"></circle><path d="M85 130h12l-6 7Z" fill="#f07891" stroke="#34264e" stroke-width="2"></path><path d="M91 137q-8 10-17 4m17-4q8 10 17 4" fill="none" stroke="#34264e" stroke-linecap="round" stroke-width="3"></path><path d="M58 139l-29-4m29 13-29 5m92-14 29-4m-29 13 29 5" stroke="#34264e" stroke-linecap="round" stroke-width="3"></path></g></svg><span>¡HOGAR!</span></div>
+<article class="card cartoon-card-0 story-card story-card-0"><div aria-hidden="true" class="card-illustration" style="--art-bg:#ffb13b;--art-light:#fff0bd"><svg role="presentation" viewBox="0 0 230 205" xmlns="http://www.w3.org/2000/svg"><circle cx="42" cy="35" fill="#fff0bd" r="18"></circle><path d="M192 30l6 13 14 2-10 10 2 14-12-7-13 7 3-14-10-10 14-2Z" fill="#fff" stroke="#34264e" stroke-width="3"></path><path d="M15 176q25-13 47 0t45 0" fill="none" stroke="#34264e" stroke-linecap="round" stroke-width="4"></path><path d="M22 104L94 43l72 61v64H22Z" fill="#fff7e7" stroke="#34264e" stroke-linejoin="round" stroke-width="6"></path><path d="M12 105L94 34l82 71" fill="none" stroke="#34264e" stroke-linecap="round" stroke-width="9"></path><rect fill="#f2a65a" height="49" rx="8" stroke="#34264e" stroke-width="5" width="38" x="76" y="119"></rect><circle cx="106" cy="144" fill="#34264e" r="3"></circle><g class="card-mascot"><path d="M42 92L37 39q0-8 9-3l29 23q18-8 37 0l29-23q9-6 8 4l-6 53q12 18 7 42-9 35-60 35T30 134q-5-24 12-42Z" fill="#ff9b35" stroke="#34264e" stroke-linejoin="round" stroke-width="7"></path><path d="M49 73l-5-23 23 16q-10 0-18 7m82 0 5-23-23 16q10 0 18 7" fill="#ffb5ad" stroke="#34264e" stroke-width="4"></path><ellipse cx="91" cy="137" fill="#fff1df" rx="24" ry="17"></ellipse><ellipse cx="75" cy="111" fill="#34264e" rx="7" ry="11"></ellipse><ellipse cx="108" cy="111" fill="#34264e" rx="7" ry="11"></ellipse><circle cx="77" cy="107" fill="#fff" r="2.5"></circle><circle cx="110" cy="107" fill="#fff" r="2.5"></circle><path d="M85 130h12l-6 7Z" fill="#f07891" stroke="#34264e" stroke-width="2"></path><path d="M91 137q-8 10-17 4m17-4q8 10 17 4" fill="none" stroke="#34264e" stroke-linecap="round" stroke-width="3"></path><path d="M58 139l-29-4m29 13-29 5m92-14 29-4m-29 13 29 5" stroke="#34264e" stroke-linecap="round" stroke-width="3"></path></g></svg><span>¡HOGAR!</span></div>
 <div class="card-cat-badge">
 <!-- Gatito gris dormilón -->
-<svg aria-hidden="true" height="68" viewbox="0 0 100 100" width="68">
+<svg aria-hidden="true" height="68" viewBox="0 0 100 100" width="68">
 <use href="#cat-grey"></use>
 <path d="M31 50Q37 56 43 50" fill="none" stroke="#252236" stroke-linecap="round" stroke-width="3"></path>
 <path d="M57 50Q63 56 69 50" fill="none" stroke="#252236" stroke-linecap="round" stroke-width="3"></path>
@@ -420,10 +422,10 @@ footer{margin-top:40px;padding:28px 0;background:#2d1b4e;color:#fff8e9;border-to
 <h3>Una habitación base</h3>
 <p>Prepara un espacio tranquilo con su cama, arenero, agua y comida separados entre sí. Déjalo allí los primeros días para que asimile los nuevos olores sin abrumarse</p>
 </article>
-<article class="card cartoon-card-1 story-card story-card-1"><div aria-hidden="true" class="card-illustration" style="--art-bg:#51cbbd;--art-light:#d8fff3"><svg role="presentation" viewbox="0 0 230 205" xmlns="http://www.w3.org/2000/svg"><circle cx="42" cy="35" fill="#d8fff3" r="18"></circle><path d="M192 30l6 13 14 2-10 10 2 14-12-7-13 7 3-14-10-10 14-2Z" fill="#fff" stroke="#34264e" stroke-width="3"></path><path d="M15 176q25-13 47 0t45 0" fill="none" stroke="#34264e" stroke-linecap="round" stroke-width="4"></path><circle cx="145" cy="137" fill="#e98bd1" r="37" stroke="#34264e" stroke-width="6"></circle><path d="M116 117q29 18 58-2M112 139q34-18 65 4M126 164q20-26 43-12" fill="none" stroke="#fff" stroke-linecap="round" stroke-width="5"></path><path d="M172 160q23 20 34 3" fill="none" stroke="#34264e" stroke-width="5"></path><g class="card-mascot"><path d="M42 92L37 39q0-8 9-3l29 23q18-8 37 0l29-23q9-6 8 4l-6 53q12 18 7 42-9 35-60 35T30 134q-5-24 12-42Z" fill="#7bafd0" stroke="#34264e" stroke-linejoin="round" stroke-width="7"></path><path d="M49 73l-5-23 23 16q-10 0-18 7m82 0 5-23-23 16q10 0 18 7" fill="#ffb5ad" stroke="#34264e" stroke-width="4"></path><ellipse cx="91" cy="137" fill="#fff1df" rx="24" ry="17"></ellipse><path d="M62 112q11-10 22 0M96 112q11-10 22 0" fill="none" stroke="#34264e" stroke-linecap="round" stroke-width="5"></path><path d="M85 130h12l-6 7Z" fill="#f07891" stroke="#34264e" stroke-width="2"></path><path d="M91 137q-8 10-17 4m17-4q8 10 17 4" fill="none" stroke="#34264e" stroke-linecap="round" stroke-width="3"></path><path d="M58 139l-29-4m29 13-29 5m92-14 29-4m-29 13 29 5" stroke="#34264e" stroke-linecap="round" stroke-width="3"></path></g></svg><span>¡JUEGA!</span></div>
+<article class="card cartoon-card-1 story-card story-card-1"><div aria-hidden="true" class="card-illustration" style="--art-bg:#51cbbd;--art-light:#d8fff3"><svg role="presentation" viewBox="0 0 230 205" xmlns="http://www.w3.org/2000/svg"><circle cx="42" cy="35" fill="#d8fff3" r="18"></circle><path d="M192 30l6 13 14 2-10 10 2 14-12-7-13 7 3-14-10-10 14-2Z" fill="#fff" stroke="#34264e" stroke-width="3"></path><path d="M15 176q25-13 47 0t45 0" fill="none" stroke="#34264e" stroke-linecap="round" stroke-width="4"></path><circle cx="145" cy="137" fill="#e98bd1" r="37" stroke="#34264e" stroke-width="6"></circle><path d="M116 117q29 18 58-2M112 139q34-18 65 4M126 164q20-26 43-12" fill="none" stroke="#fff" stroke-linecap="round" stroke-width="5"></path><path d="M172 160q23 20 34 3" fill="none" stroke="#34264e" stroke-width="5"></path><g class="card-mascot"><path d="M42 92L37 39q0-8 9-3l29 23q18-8 37 0l29-23q9-6 8 4l-6 53q12 18 7 42-9 35-60 35T30 134q-5-24 12-42Z" fill="#7bafd0" stroke="#34264e" stroke-linejoin="round" stroke-width="7"></path><path d="M49 73l-5-23 23 16q-10 0-18 7m82 0 5-23-23 16q10 0 18 7" fill="#ffb5ad" stroke="#34264e" stroke-width="4"></path><ellipse cx="91" cy="137" fill="#fff1df" rx="24" ry="17"></ellipse><path d="M62 112q11-10 22 0M96 112q11-10 22 0" fill="none" stroke="#34264e" stroke-linecap="round" stroke-width="5"></path><path d="M85 130h12l-6 7Z" fill="#f07891" stroke="#34264e" stroke-width="2"></path><path d="M91 137q-8 10-17 4m17-4q8 10 17 4" fill="none" stroke="#34264e" stroke-linecap="round" stroke-width="3"></path><path d="M58 139l-29-4m29 13-29 5m92-14 29-4m-29 13 29 5" stroke="#34264e" stroke-linecap="round" stroke-width="3"></path></g></svg><span>¡JUEGA!</span></div>
 <div class="card-cat-badge">
 <!-- Gatito crema guiñando -->
-<svg aria-hidden="true" height="68" viewbox="0 0 100 100" width="68">
+<svg aria-hidden="true" height="68" viewBox="0 0 100 100" width="68">
 <use href="#cat-cream"></use>
 <circle cx="37" cy="49" fill="#252236" r="5"></circle>
 <circle cx="38.5" cy="47.5" fill="#ffffff" r="1.8"></circle>
@@ -434,10 +436,10 @@ footer{margin-top:40px;padding:28px 0;background:#2d1b4e;color:#fff8e9;border-to
 <h3>Respeta su ritmo</h3>
 <p>Si se esconde debajo de un mueble o dentro de una caja, no lo fuerces a salir. Siéntate cerca en silencio, háblale con dulzura y deja que sea él quien se acerque</p>
 </article>
-<article class="card cartoon-card-2 story-card story-card-2"><div aria-hidden="true" class="card-illustration" style="--art-bg:#ff796c;--art-light:#ffe0d8"><svg role="presentation" viewbox="0 0 230 205" xmlns="http://www.w3.org/2000/svg"><circle cx="42" cy="35" fill="#ffe0d8" r="18"></circle><path d="M192 30l6 13 14 2-10 10 2 14-12-7-13 7 3-14-10-10 14-2Z" fill="#fff" stroke="#34264e" stroke-width="3"></path><path d="M15 176q25-13 47 0t45 0" fill="none" stroke="#34264e" stroke-linecap="round" stroke-width="4"></path><ellipse cx="151" cy="145" fill="#9da4b8" rx="32" ry="22" stroke="#34264e" stroke-width="5"></ellipse><circle cx="132" cy="124" fill="#f4b4c6" r="13" stroke="#34264e" stroke-width="4"></circle><circle cx="160" cy="124" fill="#f4b4c6" r="13" stroke="#34264e" stroke-width="4"></circle><circle cx="164" cy="143" fill="#34264e" r="3"></circle><path d="M180 145q22 0 25 19" fill="none" stroke="#34264e" stroke-linecap="round" stroke-width="4"></path><g class="card-mascot"><path d="M42 92L37 39q0-8 9-3l29 23q18-8 37 0l29-23q9-6 8 4l-6 53q12 18 7 42-9 35-60 35T30 134q-5-24 12-42Z" fill="#ffd166" stroke="#34264e" stroke-linejoin="round" stroke-width="7"></path><path d="M49 73l-5-23 23 16q-10 0-18 7m82 0 5-23-23 16q10 0 18 7" fill="#ffb5ad" stroke="#34264e" stroke-width="4"></path><ellipse cx="91" cy="137" fill="#fff1df" rx="24" ry="17"></ellipse><ellipse cx="75" cy="111" fill="#34264e" rx="7" ry="11"></ellipse><ellipse cx="108" cy="111" fill="#34264e" rx="7" ry="11"></ellipse><circle cx="77" cy="107" fill="#fff" r="2.5"></circle><circle cx="110" cy="107" fill="#fff" r="2.5"></circle><path d="M85 130h12l-6 7Z" fill="#f07891" stroke="#34264e" stroke-width="2"></path><path d="M91 137q-8 10-17 4m17-4q8 10 17 4" fill="none" stroke="#34264e" stroke-linecap="round" stroke-width="3"></path><path d="M58 139l-29-4m29 13-29 5m92-14 29-4m-29 13 29 5" stroke="#34264e" stroke-linecap="round" stroke-width="3"></path></g></svg><span>¡EXPLORA!</span></div>
+<article class="card cartoon-card-2 story-card story-card-2"><div aria-hidden="true" class="card-illustration" style="--art-bg:#ff796c;--art-light:#ffe0d8"><svg role="presentation" viewBox="0 0 230 205" xmlns="http://www.w3.org/2000/svg"><circle cx="42" cy="35" fill="#ffe0d8" r="18"></circle><path d="M192 30l6 13 14 2-10 10 2 14-12-7-13 7 3-14-10-10 14-2Z" fill="#fff" stroke="#34264e" stroke-width="3"></path><path d="M15 176q25-13 47 0t45 0" fill="none" stroke="#34264e" stroke-linecap="round" stroke-width="4"></path><ellipse cx="151" cy="145" fill="#9da4b8" rx="32" ry="22" stroke="#34264e" stroke-width="5"></ellipse><circle cx="132" cy="124" fill="#f4b4c6" r="13" stroke="#34264e" stroke-width="4"></circle><circle cx="160" cy="124" fill="#f4b4c6" r="13" stroke="#34264e" stroke-width="4"></circle><circle cx="164" cy="143" fill="#34264e" r="3"></circle><path d="M180 145q22 0 25 19" fill="none" stroke="#34264e" stroke-linecap="round" stroke-width="4"></path><g class="card-mascot"><path d="M42 92L37 39q0-8 9-3l29 23q18-8 37 0l29-23q9-6 8 4l-6 53q12 18 7 42-9 35-60 35T30 134q-5-24 12-42Z" fill="#ffd166" stroke="#34264e" stroke-linejoin="round" stroke-width="7"></path><path d="M49 73l-5-23 23 16q-10 0-18 7m82 0 5-23-23 16q10 0 18 7" fill="#ffb5ad" stroke="#34264e" stroke-width="4"></path><ellipse cx="91" cy="137" fill="#fff1df" rx="24" ry="17"></ellipse><ellipse cx="75" cy="111" fill="#34264e" rx="7" ry="11"></ellipse><ellipse cx="108" cy="111" fill="#34264e" rx="7" ry="11"></ellipse><circle cx="77" cy="107" fill="#fff" r="2.5"></circle><circle cx="110" cy="107" fill="#fff" r="2.5"></circle><path d="M85 130h12l-6 7Z" fill="#f07891" stroke="#34264e" stroke-width="2"></path><path d="M91 137q-8 10-17 4m17-4q8 10 17 4" fill="none" stroke="#34264e" stroke-linecap="round" stroke-width="3"></path><path d="M58 139l-29-4m29 13-29 5m92-14 29-4m-29 13 29 5" stroke="#34264e" stroke-linecap="round" stroke-width="3"></path></g></svg><span>¡EXPLORA!</span></div>
 <div class="card-cat-badge">
 <!-- Gatito oscuro atento -->
-<svg aria-hidden="true" height="68" viewbox="0 0 100 100" width="68">
+<svg aria-hidden="true" height="68" viewBox="0 0 100 100" width="68">
 <use href="#cat-charcoal"></use>
 <circle cx="37" cy="49" fill="#ffb703" r="5.5"></circle>
 <circle cx="37" cy="49" fill="#252236" r="2.5"></circle>
@@ -452,7 +454,7 @@ footer{margin-top:40px;padding:28px 0;background:#2d1b4e;color:#fff8e9;border-to
 </div>
 <!-- Banner: Dos gatitos jugando dentro de una caja -->
 <div class="cat-banner">
-<svg aria-label="Dos gatitos jugando dentro de una caja" height="105" role="img" viewbox="0 0 140 105" width="140">
+<svg aria-label="Dos gatitos jugando dentro de una caja" height="105" role="img" viewBox="0 0 140 105" width="140">
 <polygon fill="#d99b43" points="16,46 124,46 114,96 26,96" stroke="#252236" stroke-width="2.8"></polygon>
 <g transform="translate(22, 4) scale(0.62)">
 <use href="#cat-cream"></use>
@@ -584,7 +586,7 @@ footer{margin-top:40px;padding:28px 0;background:#2d1b4e;color:#fff8e9;border-to
 <p>Como carnívoro estricto, tu gatito necesita proteínas animales de calidad y buena hidratación para crecer fuerte y sano</p>
 </div>
 <!-- Gatito gris relamiéndose -->
-<svg aria-label="Gatito gris relamiéndose después de comer" height="95" role="img" viewbox="0 0 100 100" width="105">
+<svg aria-label="Gatito gris relamiéndose después de comer" height="95" role="img" viewBox="0 0 100 100" width="105">
 <use href="#cat-grey"></use>
 <path d="M31 50Q37 45 43 50" fill="none" stroke="#252236" stroke-linecap="round" stroke-width="3"></path>
 <path d="M57 50Q63 45 69 50" fill="none" stroke="#252236" stroke-linecap="round" stroke-width="3"></path>
@@ -593,9 +595,9 @@ footer{margin-top:40px;padding:28px 0;background:#2d1b4e;color:#fff8e9;border-to
 </svg>
 </div>
 <div class="grid-3">
-<article class="card cartoon-card-3 story-card story-card-3"><div aria-hidden="true" class="card-illustration" style="--art-bg:#52c9bf;--art-light:#d7fff5"><svg role="presentation" viewbox="0 0 230 205" xmlns="http://www.w3.org/2000/svg"><circle cx="42" cy="35" fill="#d7fff5" r="18"></circle><path d="M192 30l6 13 14 2-10 10 2 14-12-7-13 7 3-14-10-10 14-2Z" fill="#fff" stroke="#34264e" stroke-width="3"></path><path d="M15 176q25-13 47 0t45 0" fill="none" stroke="#34264e" stroke-linecap="round" stroke-width="4"></path><path d="M123 134q35-39 76 0-41 39-76 0Z" fill="#ff9a54" stroke="#34264e" stroke-width="6"></path><path d="M123 134l-28-24v48Z" fill="#ffca50" stroke="#34264e" stroke-linejoin="round" stroke-width="6"></path><circle cx="174" cy="128" fill="#34264e" r="5"></circle><path d="M143 116q12 18 0 36" fill="none" stroke="#fff0bd" stroke-width="5"></path><g class="card-mascot"><path d="M42 92L37 39q0-8 9-3l29 23q18-8 37 0l29-23q9-6 8 4l-6 53q12 18 7 42-9 35-60 35T30 134q-5-24 12-42Z" fill="#f17e73" stroke="#34264e" stroke-linejoin="round" stroke-width="7"></path><path d="M49 73l-5-23 23 16q-10 0-18 7m82 0 5-23-23 16q10 0 18 7" fill="#ffb5ad" stroke="#34264e" stroke-width="4"></path><ellipse cx="91" cy="137" fill="#fff1df" rx="24" ry="17"></ellipse><ellipse cx="75" cy="111" fill="#34264e" rx="7" ry="11"></ellipse><ellipse cx="108" cy="111" fill="#34264e" rx="7" ry="11"></ellipse><circle cx="77" cy="107" fill="#fff" r="2.5"></circle><circle cx="110" cy="107" fill="#fff" r="2.5"></circle><path d="M85 130h12l-6 7Z" fill="#f07891" stroke="#34264e" stroke-width="2"></path><path d="M91 137q-8 10-17 4m17-4q8 10 17 4" fill="none" stroke="#34264e" stroke-linecap="round" stroke-width="3"></path><path d="M58 139l-29-4m29 13-29 5m92-14 29-4m-29 13 29 5" stroke="#34264e" stroke-linecap="round" stroke-width="3"></path></g></svg><span>¡ÑAM!</span></div>
+<article class="card cartoon-card-3 story-card story-card-3"><div aria-hidden="true" class="card-illustration" style="--art-bg:#52c9bf;--art-light:#d7fff5"><svg role="presentation" viewBox="0 0 230 205" xmlns="http://www.w3.org/2000/svg"><circle cx="42" cy="35" fill="#d7fff5" r="18"></circle><path d="M192 30l6 13 14 2-10 10 2 14-12-7-13 7 3-14-10-10 14-2Z" fill="#fff" stroke="#34264e" stroke-width="3"></path><path d="M15 176q25-13 47 0t45 0" fill="none" stroke="#34264e" stroke-linecap="round" stroke-width="4"></path><path d="M123 134q35-39 76 0-41 39-76 0Z" fill="#ff9a54" stroke="#34264e" stroke-width="6"></path><path d="M123 134l-28-24v48Z" fill="#ffca50" stroke="#34264e" stroke-linejoin="round" stroke-width="6"></path><circle cx="174" cy="128" fill="#34264e" r="5"></circle><path d="M143 116q12 18 0 36" fill="none" stroke="#fff0bd" stroke-width="5"></path><g class="card-mascot"><path d="M42 92L37 39q0-8 9-3l29 23q18-8 37 0l29-23q9-6 8 4l-6 53q12 18 7 42-9 35-60 35T30 134q-5-24 12-42Z" fill="#f17e73" stroke="#34264e" stroke-linejoin="round" stroke-width="7"></path><path d="M49 73l-5-23 23 16q-10 0-18 7m82 0 5-23-23 16q10 0 18 7" fill="#ffb5ad" stroke="#34264e" stroke-width="4"></path><ellipse cx="91" cy="137" fill="#fff1df" rx="24" ry="17"></ellipse><ellipse cx="75" cy="111" fill="#34264e" rx="7" ry="11"></ellipse><ellipse cx="108" cy="111" fill="#34264e" rx="7" ry="11"></ellipse><circle cx="77" cy="107" fill="#fff" r="2.5"></circle><circle cx="110" cy="107" fill="#fff" r="2.5"></circle><path d="M85 130h12l-6 7Z" fill="#f07891" stroke="#34264e" stroke-width="2"></path><path d="M91 137q-8 10-17 4m17-4q8 10 17 4" fill="none" stroke="#34264e" stroke-linecap="round" stroke-width="3"></path><path d="M58 139l-29-4m29 13-29 5m92-14 29-4m-29 13 29 5" stroke="#34264e" stroke-linecap="round" stroke-width="3"></path></g></svg><span>¡ÑAM!</span></div>
 <div class="card-cat-badge mint">
-<svg aria-hidden="true" height="68" viewbox="0 0 100 100" width="68">
+<svg aria-hidden="true" height="68" viewBox="0 0 100 100" width="68">
 <use href="#cat-orange"></use>
 <circle cx="37" cy="49" fill="#252236" r="5"></circle>
 <circle cx="63" cy="49" fill="#252236" r="5"></circle>
@@ -605,9 +607,9 @@ footer{margin-top:40px;padding:28px 0;background:#2d1b4e;color:#fff8e9;border-to
 <h3>Comida húmeda y seca</h3>
 <p>Combina alimento seco específico para gatitos con raciones húmedas diarias, que aportan agua extra y ayudan a mantener un sistema urinario saludable</p>
 </article>
-<article class="card cartoon-card-4 story-card story-card-4"><div aria-hidden="true" class="card-illustration" style="--art-bg:#ffd34f;--art-light:#fff2b0"><svg role="presentation" viewbox="0 0 230 205" xmlns="http://www.w3.org/2000/svg"><circle cx="42" cy="35" fill="#fff2b0" r="18"></circle><path d="M192 30l6 13 14 2-10 10 2 14-12-7-13 7 3-14-10-10 14-2Z" fill="#fff" stroke="#34264e" stroke-width="3"></path><path d="M15 176q25-13 47 0t45 0" fill="none" stroke="#34264e" stroke-linecap="round" stroke-width="4"></path><path d="M112 121h89l-11 45q-33 25-66 0Z" fill="#48c9bd" stroke="#34264e" stroke-linejoin="round" stroke-width="6"></path><ellipse cx="156" cy="121" fill="#e5fffa" rx="45" ry="12" stroke="#34264e" stroke-width="5"></ellipse><path d="M135 105q-9-16 0-25M157 104q-9-16 0-25M179 105q-9-16 0-25" fill="none" stroke="#fff" stroke-linecap="round" stroke-width="5"></path><g class="card-mascot"><path d="M42 92L37 39q0-8 9-3l29 23q18-8 37 0l29-23q9-6 8 4l-6 53q12 18 7 42-9 35-60 35T30 134q-5-24 12-42Z" fill="#9a82d7" stroke="#34264e" stroke-linejoin="round" stroke-width="7"></path><path d="M49 73l-5-23 23 16q-10 0-18 7m82 0 5-23-23 16q10 0 18 7" fill="#ffb5ad" stroke="#34264e" stroke-width="4"></path><ellipse cx="91" cy="137" fill="#fff1df" rx="24" ry="17"></ellipse><path d="M62 112q11-10 22 0M96 112q11-10 22 0" fill="none" stroke="#34264e" stroke-linecap="round" stroke-width="5"></path><path d="M85 130h12l-6 7Z" fill="#f07891" stroke="#34264e" stroke-width="2"></path><path d="M91 137q-8 10-17 4m17-4q8 10 17 4" fill="none" stroke="#34264e" stroke-linecap="round" stroke-width="3"></path><path d="M58 139l-29-4m29 13-29 5m92-14 29-4m-29 13 29 5" stroke="#34264e" stroke-linecap="round" stroke-width="3"></path></g></svg><span>¡AGUA!</span></div>
+<article class="card cartoon-card-4 story-card story-card-4"><div aria-hidden="true" class="card-illustration" style="--art-bg:#ffd34f;--art-light:#fff2b0"><svg role="presentation" viewBox="0 0 230 205" xmlns="http://www.w3.org/2000/svg"><circle cx="42" cy="35" fill="#fff2b0" r="18"></circle><path d="M192 30l6 13 14 2-10 10 2 14-12-7-13 7 3-14-10-10 14-2Z" fill="#fff" stroke="#34264e" stroke-width="3"></path><path d="M15 176q25-13 47 0t45 0" fill="none" stroke="#34264e" stroke-linecap="round" stroke-width="4"></path><path d="M112 121h89l-11 45q-33 25-66 0Z" fill="#48c9bd" stroke="#34264e" stroke-linejoin="round" stroke-width="6"></path><ellipse cx="156" cy="121" fill="#e5fffa" rx="45" ry="12" stroke="#34264e" stroke-width="5"></ellipse><path d="M135 105q-9-16 0-25M157 104q-9-16 0-25M179 105q-9-16 0-25" fill="none" stroke="#fff" stroke-linecap="round" stroke-width="5"></path><g class="card-mascot"><path d="M42 92L37 39q0-8 9-3l29 23q18-8 37 0l29-23q9-6 8 4l-6 53q12 18 7 42-9 35-60 35T30 134q-5-24 12-42Z" fill="#9a82d7" stroke="#34264e" stroke-linejoin="round" stroke-width="7"></path><path d="M49 73l-5-23 23 16q-10 0-18 7m82 0 5-23-23 16q10 0 18 7" fill="#ffb5ad" stroke="#34264e" stroke-width="4"></path><ellipse cx="91" cy="137" fill="#fff1df" rx="24" ry="17"></ellipse><path d="M62 112q11-10 22 0M96 112q11-10 22 0" fill="none" stroke="#34264e" stroke-linecap="round" stroke-width="5"></path><path d="M85 130h12l-6 7Z" fill="#f07891" stroke="#34264e" stroke-width="2"></path><path d="M91 137q-8 10-17 4m17-4q8 10 17 4" fill="none" stroke="#34264e" stroke-linecap="round" stroke-width="3"></path><path d="M58 139l-29-4m29 13-29 5m92-14 29-4m-29 13 29 5" stroke="#34264e" stroke-linecap="round" stroke-width="3"></path></g></svg><span>¡AGUA!</span></div>
 <div class="card-cat-badge mint">
-<svg aria-hidden="true" height="68" viewbox="0 0 100 100" width="68">
+<svg aria-hidden="true" height="68" viewBox="0 0 100 100" width="68">
 <use href="#cat-cream"></use>
 <circle cx="37" cy="49" fill="#252236" r="5"></circle>
 <circle cx="63" cy="49" fill="#252236" r="5"></circle>
@@ -617,9 +619,9 @@ footer{margin-top:40px;padding:28px 0;background:#2d1b4e;color:#fff8e9;border-to
 <h3>Agua siempre fresca</h3>
 <p>Coloca varios cuencos de cerámica o acero inoxidable lejos del arenero y del plato de comida. Muchos gatos beben más con una fuente de agua en movimiento</p>
 </article>
-<article class="card cartoon-card-0 story-card story-card-0"><div aria-hidden="true" class="card-illustration" style="--art-bg:#aa8be8;--art-light:#eee4ff"><svg role="presentation" viewbox="0 0 230 205" xmlns="http://www.w3.org/2000/svg"><circle cx="42" cy="35" fill="#eee4ff" r="18"></circle><path d="M192 30l6 13 14 2-10 10 2 14-12-7-13 7 3-14-10-10 14-2Z" fill="#fff" stroke="#34264e" stroke-width="3"></path><path d="M15 176q25-13 47 0t45 0" fill="none" stroke="#34264e" stroke-linecap="round" stroke-width="4"></path><path d="M113 126h87l-12 42q-31 20-62 0Z" fill="#ff8d70" stroke="#34264e" stroke-width="6"></path><ellipse cx="156" cy="126" fill="#fff1b2" rx="44" ry="12" stroke="#34264e" stroke-width="5"></ellipse><circle cx="139" cy="121" fill="#a16ad5" r="6"></circle><circle cx="157" cy="116" fill="#a16ad5" r="7"></circle><circle cx="176" cy="123" fill="#a16ad5" r="6"></circle><g class="card-mascot"><path d="M42 92L37 39q0-8 9-3l29 23q18-8 37 0l29-23q9-6 8 4l-6 53q12 18 7 42-9 35-60 35T30 134q-5-24 12-42Z" fill="#ff9b35" stroke="#34264e" stroke-linejoin="round" stroke-width="7"></path><path d="M49 73l-5-23 23 16q-10 0-18 7m82 0 5-23-23 16q10 0 18 7" fill="#ffb5ad" stroke="#34264e" stroke-width="4"></path><ellipse cx="91" cy="137" fill="#fff1df" rx="24" ry="17"></ellipse><ellipse cx="75" cy="111" fill="#34264e" rx="7" ry="11"></ellipse><ellipse cx="108" cy="111" fill="#34264e" rx="7" ry="11"></ellipse><circle cx="77" cy="107" fill="#fff" r="2.5"></circle><circle cx="110" cy="107" fill="#fff" r="2.5"></circle><path d="M85 130h12l-6 7Z" fill="#f07891" stroke="#34264e" stroke-width="2"></path><path d="M91 137q-8 10-17 4m17-4q8 10 17 4" fill="none" stroke="#34264e" stroke-linecap="round" stroke-width="3"></path><path d="M58 139l-29-4m29 13-29 5m92-14 29-4m-29 13 29 5" stroke="#34264e" stroke-linecap="round" stroke-width="3"></path></g></svg><span>¡ENERGÍA!</span></div>
+<article class="card cartoon-card-0 story-card story-card-0"><div aria-hidden="true" class="card-illustration" style="--art-bg:#aa8be8;--art-light:#eee4ff"><svg role="presentation" viewBox="0 0 230 205" xmlns="http://www.w3.org/2000/svg"><circle cx="42" cy="35" fill="#eee4ff" r="18"></circle><path d="M192 30l6 13 14 2-10 10 2 14-12-7-13 7 3-14-10-10 14-2Z" fill="#fff" stroke="#34264e" stroke-width="3"></path><path d="M15 176q25-13 47 0t45 0" fill="none" stroke="#34264e" stroke-linecap="round" stroke-width="4"></path><path d="M113 126h87l-12 42q-31 20-62 0Z" fill="#ff8d70" stroke="#34264e" stroke-width="6"></path><ellipse cx="156" cy="126" fill="#fff1b2" rx="44" ry="12" stroke="#34264e" stroke-width="5"></ellipse><circle cx="139" cy="121" fill="#a16ad5" r="6"></circle><circle cx="157" cy="116" fill="#a16ad5" r="7"></circle><circle cx="176" cy="123" fill="#a16ad5" r="6"></circle><g class="card-mascot"><path d="M42 92L37 39q0-8 9-3l29 23q18-8 37 0l29-23q9-6 8 4l-6 53q12 18 7 42-9 35-60 35T30 134q-5-24 12-42Z" fill="#ff9b35" stroke="#34264e" stroke-linejoin="round" stroke-width="7"></path><path d="M49 73l-5-23 23 16q-10 0-18 7m82 0 5-23-23 16q10 0 18 7" fill="#ffb5ad" stroke="#34264e" stroke-width="4"></path><ellipse cx="91" cy="137" fill="#fff1df" rx="24" ry="17"></ellipse><ellipse cx="75" cy="111" fill="#34264e" rx="7" ry="11"></ellipse><ellipse cx="108" cy="111" fill="#34264e" rx="7" ry="11"></ellipse><circle cx="77" cy="107" fill="#fff" r="2.5"></circle><circle cx="110" cy="107" fill="#fff" r="2.5"></circle><path d="M85 130h12l-6 7Z" fill="#f07891" stroke="#34264e" stroke-width="2"></path><path d="M91 137q-8 10-17 4m17-4q8 10 17 4" fill="none" stroke="#34264e" stroke-linecap="round" stroke-width="3"></path><path d="M58 139l-29-4m29 13-29 5m92-14 29-4m-29 13 29 5" stroke="#34264e" stroke-linecap="round" stroke-width="3"></path></g></svg><span>¡ENERGÍA!</span></div>
 <div class="card-cat-badge mint">
-<svg aria-hidden="true" height="68" viewbox="0 0 100 100" width="68">
+<svg aria-hidden="true" height="68" viewBox="0 0 100 100" width="68">
 <use href="#cat-grey"></use>
 <circle cx="37" cy="49" fill="#252236" r="5"></circle>
 <circle cx="63" cy="49" fill="#252236" r="5"></circle>
@@ -631,7 +633,7 @@ footer{margin-top:40px;padding:28px 0;background:#2d1b4e;color:#fff8e9;border-to
 </article>
 </div>
 <div class="cat-banner warning">
-<svg aria-label="Gatito oscuro junto a su cuenco de comida" height="100" role="img" viewbox="0 0 120 100" width="120">
+<svg aria-label="Gatito oscuro junto a su cuenco de comida" height="100" role="img" viewBox="0 0 120 100" width="120">
 <g transform="translate(8, 2) scale(0.72)">
 <use href="#cat-charcoal"></use>
 <circle cx="37" cy="49" fill="#ffb703" r="5"></circle>
@@ -656,7 +658,7 @@ footer{margin-top:40px;padding:28px 0;background:#2d1b4e;color:#fff8e9;border-to
 <p>Pequeñas rutinas constantes mantienen su pelaje brillante, su mente despierta y su salud protegida</p>
 </div>
 <!-- Gatito naranja sonriente -->
-<svg aria-label="Gatito naranja contento" height="95" role="img" viewbox="0 0 100 100" width="105">
+<svg aria-label="Gatito naranja contento" height="95" role="img" viewBox="0 0 100 100" width="105">
 <use href="#cat-orange"></use>
 <path d="M31 50Q37 45 43 50" fill="none" stroke="#252236" stroke-linecap="round" stroke-width="3"></path>
 <path d="M57 50Q63 45 69 50" fill="none" stroke="#252236" stroke-linecap="round" stroke-width="3"></path>
@@ -664,9 +666,9 @@ footer{margin-top:40px;padding:28px 0;background:#2d1b4e;color:#fff8e9;border-to
 </svg>
 </div>
 <div class="grid-2">
-<article class="card cartoon-card-1 story-card story-card-1"><div aria-hidden="true" class="card-illustration" style="--art-bg:#ff8b79;--art-light:#ffe0d9"><svg role="presentation" viewbox="0 0 230 205" xmlns="http://www.w3.org/2000/svg"><circle cx="42" cy="35" fill="#ffe0d9" r="18"></circle><path d="M192 30l6 13 14 2-10 10 2 14-12-7-13 7 3-14-10-10 14-2Z" fill="#fff" stroke="#34264e" stroke-width="3"></path><path d="M15 176q25-13 47 0t45 0" fill="none" stroke="#34264e" stroke-linecap="round" stroke-width="4"></path><path d="M110 112h92l-9 59h-74Z" fill="#b59ae8" stroke="#34264e" stroke-width="6"></path><path d="M117 117q36 18 77 0" fill="none" stroke="#fff" stroke-width="5"></path><circle cx="134" cy="140" fill="#fff" r="4"></circle><circle cx="158" cy="148" fill="#fff" r="4"></circle><circle cx="179" cy="137" fill="#fff" r="4"></circle><g class="card-mascot"><path d="M42 92L37 39q0-8 9-3l29 23q18-8 37 0l29-23q9-6 8 4l-6 53q12 18 7 42-9 35-60 35T30 134q-5-24 12-42Z" fill="#7bafd0" stroke="#34264e" stroke-linejoin="round" stroke-width="7"></path><path d="M49 73l-5-23 23 16q-10 0-18 7m82 0 5-23-23 16q10 0 18 7" fill="#ffb5ad" stroke="#34264e" stroke-width="4"></path><ellipse cx="91" cy="137" fill="#fff1df" rx="24" ry="17"></ellipse><ellipse cx="75" cy="111" fill="#34264e" rx="7" ry="11"></ellipse><ellipse cx="108" cy="111" fill="#34264e" rx="7" ry="11"></ellipse><circle cx="77" cy="107" fill="#fff" r="2.5"></circle><circle cx="110" cy="107" fill="#fff" r="2.5"></circle><path d="M85 130h12l-6 7Z" fill="#f07891" stroke="#34264e" stroke-width="2"></path><path d="M91 137q-8 10-17 4m17-4q8 10 17 4" fill="none" stroke="#34264e" stroke-linecap="round" stroke-width="3"></path><path d="M58 139l-29-4m29 13-29 5m92-14 29-4m-29 13 29 5" stroke="#34264e" stroke-linecap="round" stroke-width="3"></path></g></svg><span>¡LIMPIO!</span></div>
+<article class="card cartoon-card-1 story-card story-card-1"><div aria-hidden="true" class="card-illustration" style="--art-bg:#ff8b79;--art-light:#ffe0d9"><svg role="presentation" viewBox="0 0 230 205" xmlns="http://www.w3.org/2000/svg"><circle cx="42" cy="35" fill="#ffe0d9" r="18"></circle><path d="M192 30l6 13 14 2-10 10 2 14-12-7-13 7 3-14-10-10 14-2Z" fill="#fff" stroke="#34264e" stroke-width="3"></path><path d="M15 176q25-13 47 0t45 0" fill="none" stroke="#34264e" stroke-linecap="round" stroke-width="4"></path><path d="M110 112h92l-9 59h-74Z" fill="#b59ae8" stroke="#34264e" stroke-width="6"></path><path d="M117 117q36 18 77 0" fill="none" stroke="#fff" stroke-width="5"></path><circle cx="134" cy="140" fill="#fff" r="4"></circle><circle cx="158" cy="148" fill="#fff" r="4"></circle><circle cx="179" cy="137" fill="#fff" r="4"></circle><g class="card-mascot"><path d="M42 92L37 39q0-8 9-3l29 23q18-8 37 0l29-23q9-6 8 4l-6 53q12 18 7 42-9 35-60 35T30 134q-5-24 12-42Z" fill="#7bafd0" stroke="#34264e" stroke-linejoin="round" stroke-width="7"></path><path d="M49 73l-5-23 23 16q-10 0-18 7m82 0 5-23-23 16q10 0 18 7" fill="#ffb5ad" stroke="#34264e" stroke-width="4"></path><ellipse cx="91" cy="137" fill="#fff1df" rx="24" ry="17"></ellipse><ellipse cx="75" cy="111" fill="#34264e" rx="7" ry="11"></ellipse><ellipse cx="108" cy="111" fill="#34264e" rx="7" ry="11"></ellipse><circle cx="77" cy="107" fill="#fff" r="2.5"></circle><circle cx="110" cy="107" fill="#fff" r="2.5"></circle><path d="M85 130h12l-6 7Z" fill="#f07891" stroke="#34264e" stroke-width="2"></path><path d="M91 137q-8 10-17 4m17-4q8 10 17 4" fill="none" stroke="#34264e" stroke-linecap="round" stroke-width="3"></path><path d="M58 139l-29-4m29 13-29 5m92-14 29-4m-29 13 29 5" stroke="#34264e" stroke-linecap="round" stroke-width="3"></path></g></svg><span>¡LIMPIO!</span></div>
 <div class="card-cat-badge coral">
-<svg aria-hidden="true" height="68" viewbox="0 0 100 100" width="68">
+<svg aria-hidden="true" height="68" viewBox="0 0 100 100" width="68">
 <use href="#cat-cream"></use>
 <circle cx="37" cy="49" fill="#252236" r="5"></circle>
 <circle cx="63" cy="49" fill="#252236" r="5"></circle>
@@ -676,9 +678,9 @@ footer{margin-top:40px;padding:28px 0;background:#2d1b4e;color:#fff8e9;border-to
 <h3>El arenero impecable</h3>
 <p>Retira los residuos a diario y limpia la bandeja con regularidad. Usa una arena que le resulte cómoda, en un rincón tranquilo y alejado de su comida y agua</p>
 </article>
-<article class="card cartoon-card-2 story-card story-card-2"><div aria-hidden="true" class="card-illustration" style="--art-bg:#5dc8c2;--art-light:#d9fffa"><svg role="presentation" viewbox="0 0 230 205" xmlns="http://www.w3.org/2000/svg"><circle cx="42" cy="35" fill="#d9fffa" r="18"></circle><path d="M192 30l6 13 14 2-10 10 2 14-12-7-13 7 3-14-10-10 14-2Z" fill="#fff" stroke="#34264e" stroke-width="3"></path><path d="M15 176q25-13 47 0t45 0" fill="none" stroke="#34264e" stroke-linecap="round" stroke-width="4"></path><rect fill="#ff9b72" height="77" rx="15" stroke="#34264e" stroke-width="6" width="93" x="111" y="91"></rect><path d="M135 91v-13q0-15 22-15t22 15v13" fill="none" stroke="#34264e" stroke-width="7"></path><path d="M125 118h65M125 135h65M125 152h65" stroke="#fff2bd" stroke-linecap="round" stroke-width="5"></path><g class="card-mascot"><path d="M42 92L37 39q0-8 9-3l29 23q18-8 37 0l29-23q9-6 8 4l-6 53q12 18 7 42-9 35-60 35T30 134q-5-24 12-42Z" fill="#ffd166" stroke="#34264e" stroke-linejoin="round" stroke-width="7"></path><path d="M49 73l-5-23 23 16q-10 0-18 7m82 0 5-23-23 16q10 0 18 7" fill="#ffb5ad" stroke="#34264e" stroke-width="4"></path><ellipse cx="91" cy="137" fill="#fff1df" rx="24" ry="17"></ellipse><path d="M62 112q11-10 22 0M96 112q11-10 22 0" fill="none" stroke="#34264e" stroke-linecap="round" stroke-width="5"></path><path d="M85 130h12l-6 7Z" fill="#f07891" stroke="#34264e" stroke-width="2"></path><path d="M91 137q-8 10-17 4m17-4q8 10 17 4" fill="none" stroke="#34264e" stroke-linecap="round" stroke-width="3"></path><path d="M58 139l-29-4m29 13-29 5m92-14 29-4m-29 13 29 5" stroke="#34264e" stroke-linecap="round" stroke-width="3"></path></g></svg><span>¡VET!</span></div>
+<article class="card cartoon-card-2 story-card story-card-2"><div aria-hidden="true" class="card-illustration" style="--art-bg:#5dc8c2;--art-light:#d9fffa"><svg role="presentation" viewBox="0 0 230 205" xmlns="http://www.w3.org/2000/svg"><circle cx="42" cy="35" fill="#d9fffa" r="18"></circle><path d="M192 30l6 13 14 2-10 10 2 14-12-7-13 7 3-14-10-10 14-2Z" fill="#fff" stroke="#34264e" stroke-width="3"></path><path d="M15 176q25-13 47 0t45 0" fill="none" stroke="#34264e" stroke-linecap="round" stroke-width="4"></path><rect fill="#ff9b72" height="77" rx="15" stroke="#34264e" stroke-width="6" width="93" x="111" y="91"></rect><path d="M135 91v-13q0-15 22-15t22 15v13" fill="none" stroke="#34264e" stroke-width="7"></path><path d="M125 118h65M125 135h65M125 152h65" stroke="#fff2bd" stroke-linecap="round" stroke-width="5"></path><g class="card-mascot"><path d="M42 92L37 39q0-8 9-3l29 23q18-8 37 0l29-23q9-6 8 4l-6 53q12 18 7 42-9 35-60 35T30 134q-5-24 12-42Z" fill="#ffd166" stroke="#34264e" stroke-linejoin="round" stroke-width="7"></path><path d="M49 73l-5-23 23 16q-10 0-18 7m82 0 5-23-23 16q10 0 18 7" fill="#ffb5ad" stroke="#34264e" stroke-width="4"></path><ellipse cx="91" cy="137" fill="#fff1df" rx="24" ry="17"></ellipse><path d="M62 112q11-10 22 0M96 112q11-10 22 0" fill="none" stroke="#34264e" stroke-linecap="round" stroke-width="5"></path><path d="M85 130h12l-6 7Z" fill="#f07891" stroke="#34264e" stroke-width="2"></path><path d="M91 137q-8 10-17 4m17-4q8 10 17 4" fill="none" stroke="#34264e" stroke-linecap="round" stroke-width="3"></path><path d="M58 139l-29-4m29 13-29 5m92-14 29-4m-29 13 29 5" stroke="#34264e" stroke-linecap="round" stroke-width="3"></path></g></svg><span>¡VET!</span></div>
 <div class="card-cat-badge coral">
-<svg aria-hidden="true" height="68" viewbox="0 0 100 100" width="68">
+<svg aria-hidden="true" height="68" viewBox="0 0 100 100" width="68">
 <use href="#cat-grey"></use>
 <circle cx="37" cy="49" fill="#252236" r="5"></circle>
 <circle cx="63" cy="49" fill="#252236" r="5"></circle>
@@ -688,9 +690,9 @@ footer{margin-top:40px;padding:28px 0;background:#2d1b4e;color:#fff8e9;border-to
 <h3>Revisiones veterinarias</h3>
 <p>Acude al veterinario para iniciar su calendario de vacunas, desparasitación interna y externa, microchip y resolver dudas sobre la esterilización en su etapa adecuada</p>
 </article>
-<article class="card cartoon-card-3 story-card story-card-3"><div aria-hidden="true" class="card-illustration" style="--art-bg:#ffd34f;--art-light:#fff1ad"><svg role="presentation" viewbox="0 0 230 205" xmlns="http://www.w3.org/2000/svg"><circle cx="42" cy="35" fill="#fff1ad" r="18"></circle><path d="M192 30l6 13 14 2-10 10 2 14-12-7-13 7 3-14-10-10 14-2Z" fill="#fff" stroke="#34264e" stroke-width="3"></path><path d="M15 176q25-13 47 0t45 0" fill="none" stroke="#34264e" stroke-linecap="round" stroke-width="4"></path><path d="M124 111q31-30 61 0-30 31-61 0Z" fill="#ffce4d" stroke="#34264e" stroke-width="5"></path><path d="M185 111l25-19v38Z" fill="#ff8b79" stroke="#34264e" stroke-width="5"></path><circle cx="145" cy="106" fill="#34264e" r="4"></circle><path d="M111 153q-17 19-33 3" fill="none" stroke="#34264e" stroke-linecap="round" stroke-width="5"></path><g class="card-mascot"><path d="M42 92L37 39q0-8 9-3l29 23q18-8 37 0l29-23q9-6 8 4l-6 53q12 18 7 42-9 35-60 35T30 134q-5-24 12-42Z" fill="#f17e73" stroke="#34264e" stroke-linejoin="round" stroke-width="7"></path><path d="M49 73l-5-23 23 16q-10 0-18 7m82 0 5-23-23 16q10 0 18 7" fill="#ffb5ad" stroke="#34264e" stroke-width="4"></path><ellipse cx="91" cy="137" fill="#fff1df" rx="24" ry="17"></ellipse><ellipse cx="75" cy="111" fill="#34264e" rx="7" ry="11"></ellipse><ellipse cx="108" cy="111" fill="#34264e" rx="7" ry="11"></ellipse><circle cx="77" cy="107" fill="#fff" r="2.5"></circle><circle cx="110" cy="107" fill="#fff" r="2.5"></circle><path d="M85 130h12l-6 7Z" fill="#f07891" stroke="#34264e" stroke-width="2"></path><path d="M91 137q-8 10-17 4m17-4q8 10 17 4" fill="none" stroke="#34264e" stroke-linecap="round" stroke-width="3"></path><path d="M58 139l-29-4m29 13-29 5m92-14 29-4m-29 13 29 5" stroke="#34264e" stroke-linecap="round" stroke-width="3"></path></g></svg><span>¡A JUGAR!</span></div>
+<article class="card cartoon-card-3 story-card story-card-3"><div aria-hidden="true" class="card-illustration" style="--art-bg:#ffd34f;--art-light:#fff1ad"><svg role="presentation" viewBox="0 0 230 205" xmlns="http://www.w3.org/2000/svg"><circle cx="42" cy="35" fill="#fff1ad" r="18"></circle><path d="M192 30l6 13 14 2-10 10 2 14-12-7-13 7 3-14-10-10 14-2Z" fill="#fff" stroke="#34264e" stroke-width="3"></path><path d="M15 176q25-13 47 0t45 0" fill="none" stroke="#34264e" stroke-linecap="round" stroke-width="4"></path><path d="M124 111q31-30 61 0-30 31-61 0Z" fill="#ffce4d" stroke="#34264e" stroke-width="5"></path><path d="M185 111l25-19v38Z" fill="#ff8b79" stroke="#34264e" stroke-width="5"></path><circle cx="145" cy="106" fill="#34264e" r="4"></circle><path d="M111 153q-17 19-33 3" fill="none" stroke="#34264e" stroke-linecap="round" stroke-width="5"></path><g class="card-mascot"><path d="M42 92L37 39q0-8 9-3l29 23q18-8 37 0l29-23q9-6 8 4l-6 53q12 18 7 42-9 35-60 35T30 134q-5-24 12-42Z" fill="#f17e73" stroke="#34264e" stroke-linejoin="round" stroke-width="7"></path><path d="M49 73l-5-23 23 16q-10 0-18 7m82 0 5-23-23 16q10 0 18 7" fill="#ffb5ad" stroke="#34264e" stroke-width="4"></path><ellipse cx="91" cy="137" fill="#fff1df" rx="24" ry="17"></ellipse><ellipse cx="75" cy="111" fill="#34264e" rx="7" ry="11"></ellipse><ellipse cx="108" cy="111" fill="#34264e" rx="7" ry="11"></ellipse><circle cx="77" cy="107" fill="#fff" r="2.5"></circle><circle cx="110" cy="107" fill="#fff" r="2.5"></circle><path d="M85 130h12l-6 7Z" fill="#f07891" stroke="#34264e" stroke-width="2"></path><path d="M91 137q-8 10-17 4m17-4q8 10 17 4" fill="none" stroke="#34264e" stroke-linecap="round" stroke-width="3"></path><path d="M58 139l-29-4m29 13-29 5m92-14 29-4m-29 13 29 5" stroke="#34264e" stroke-linecap="round" stroke-width="3"></path></g></svg><span>¡A JUGAR!</span></div>
 <div class="card-cat-badge sun">
-<svg aria-hidden="true" height="68" viewbox="0 0 100 100" width="68">
+<svg aria-hidden="true" height="68" viewBox="0 0 100 100" width="68">
 <use href="#cat-orange"></use>
 <circle cx="37" cy="49" fill="#252236" r="5"></circle>
 <circle cx="63" cy="49" fill="#252236" r="5"></circle>
@@ -700,9 +702,9 @@ footer{margin-top:40px;padding:28px 0;background:#2d1b4e;color:#fff8e9;border-to
 <h3>Juego y rascadores</h3>
 <p>Juega con él un par de veces al día con cañas o pelotas para estimular su mente y liberar energía. Pon rascadores estables para cuidar sus uñas y articulaciones</p>
 </article>
-<article class="card cartoon-card-4 story-card story-card-4"><div aria-hidden="true" class="card-illustration" style="--art-bg:#b69ae9;--art-light:#eee5ff"><svg role="presentation" viewbox="0 0 230 205" xmlns="http://www.w3.org/2000/svg"><circle cx="42" cy="35" fill="#eee5ff" r="18"></circle><path d="M192 30l6 13 14 2-10 10 2 14-12-7-13 7 3-14-10-10 14-2Z" fill="#fff" stroke="#34264e" stroke-width="3"></path><path d="M15 176q25-13 47 0t45 0" fill="none" stroke="#34264e" stroke-linecap="round" stroke-width="4"></path><rect fill="#ff8b79" height="63" rx="12" stroke="#34264e" stroke-width="5" transform="rotate(28 145 143)" width="26" x="132" y="112"></rect><path d="M112 105l14-14m2 24 18-15m-4 28 20-13m-5 27 19-9" stroke="#34264e" stroke-linecap="round" stroke-width="5"></path><path d="M178 83q18-20 34 0" fill="none" stroke="#f2a5ca" stroke-linecap="round" stroke-width="6"></path><g class="card-mascot"><path d="M42 92L37 39q0-8 9-3l29 23q18-8 37 0l29-23q9-6 8 4l-6 53q12 18 7 42-9 35-60 35T30 134q-5-24 12-42Z" fill="#9a82d7" stroke="#34264e" stroke-linejoin="round" stroke-width="7"></path><path d="M49 73l-5-23 23 16q-10 0-18 7m82 0 5-23-23 16q10 0 18 7" fill="#ffb5ad" stroke="#34264e" stroke-width="4"></path><ellipse cx="91" cy="137" fill="#fff1df" rx="24" ry="17"></ellipse><ellipse cx="75" cy="111" fill="#34264e" rx="7" ry="11"></ellipse><ellipse cx="108" cy="111" fill="#34264e" rx="7" ry="11"></ellipse><circle cx="77" cy="107" fill="#fff" r="2.5"></circle><circle cx="110" cy="107" fill="#fff" r="2.5"></circle><path d="M85 130h12l-6 7Z" fill="#f07891" stroke="#34264e" stroke-width="2"></path><path d="M91 137q-8 10-17 4m17-4q8 10 17 4" fill="none" stroke="#34264e" stroke-linecap="round" stroke-width="3"></path><path d="M58 139l-29-4m29 13-29 5m92-14 29-4m-29 13 29 5" stroke="#34264e" stroke-linecap="round" stroke-width="3"></path></g></svg><span>¡MIMO!</span></div>
+<article class="card cartoon-card-4 story-card story-card-4"><div aria-hidden="true" class="card-illustration" style="--art-bg:#b69ae9;--art-light:#eee5ff"><svg role="presentation" viewBox="0 0 230 205" xmlns="http://www.w3.org/2000/svg"><circle cx="42" cy="35" fill="#eee5ff" r="18"></circle><path d="M192 30l6 13 14 2-10 10 2 14-12-7-13 7 3-14-10-10 14-2Z" fill="#fff" stroke="#34264e" stroke-width="3"></path><path d="M15 176q25-13 47 0t45 0" fill="none" stroke="#34264e" stroke-linecap="round" stroke-width="4"></path><rect fill="#ff8b79" height="63" rx="12" stroke="#34264e" stroke-width="5" transform="rotate(28 145 143)" width="26" x="132" y="112"></rect><path d="M112 105l14-14m2 24 18-15m-4 28 20-13m-5 27 19-9" stroke="#34264e" stroke-linecap="round" stroke-width="5"></path><path d="M178 83q18-20 34 0" fill="none" stroke="#f2a5ca" stroke-linecap="round" stroke-width="6"></path><g class="card-mascot"><path d="M42 92L37 39q0-8 9-3l29 23q18-8 37 0l29-23q9-6 8 4l-6 53q12 18 7 42-9 35-60 35T30 134q-5-24 12-42Z" fill="#9a82d7" stroke="#34264e" stroke-linejoin="round" stroke-width="7"></path><path d="M49 73l-5-23 23 16q-10 0-18 7m82 0 5-23-23 16q10 0 18 7" fill="#ffb5ad" stroke="#34264e" stroke-width="4"></path><ellipse cx="91" cy="137" fill="#fff1df" rx="24" ry="17"></ellipse><ellipse cx="75" cy="111" fill="#34264e" rx="7" ry="11"></ellipse><ellipse cx="108" cy="111" fill="#34264e" rx="7" ry="11"></ellipse><circle cx="77" cy="107" fill="#fff" r="2.5"></circle><circle cx="110" cy="107" fill="#fff" r="2.5"></circle><path d="M85 130h12l-6 7Z" fill="#f07891" stroke="#34264e" stroke-width="2"></path><path d="M91 137q-8 10-17 4m17-4q8 10 17 4" fill="none" stroke="#34264e" stroke-linecap="round" stroke-width="3"></path><path d="M58 139l-29-4m29 13-29 5m92-14 29-4m-29 13 29 5" stroke="#34264e" stroke-linecap="round" stroke-width="3"></path></g></svg><span>¡MIMO!</span></div>
 <div class="card-cat-badge sun">
-<svg aria-hidden="true" height="68" viewbox="0 0 100 100" width="68">
+<svg aria-hidden="true" height="68" viewBox="0 0 100 100" width="68">
 <use href="#cat-charcoal"></use>
 <circle cx="37" cy="49" fill="#ffb703" r="5.5"></circle>
 <circle cx="37" cy="49" fill="#252236" r="2.5"></circle>
@@ -717,7 +719,7 @@ footer{margin-top:40px;padding:28px 0;background:#2d1b4e;color:#fff8e9;border-to
 </div>
 <!-- Banner con gatito jugando con un ovillo dentro de una caja -->
 <div class="cat-banner">
-<svg aria-label="Gatito jugando con un ovillo dentro de una caja" height="105" role="img" viewbox="0 0 140 105" width="140">
+<svg aria-label="Gatito jugando con un ovillo dentro de una caja" height="105" role="img" viewBox="0 0 140 105" width="140">
 <polygon fill="#d99b43" points="18,48 122,48 112,96 28,96" stroke="#252236" stroke-width="2.8"></polygon>
 <g transform="translate(26, 4) scale(0.65)">
 <use href="#cat-grey"></use>
@@ -744,7 +746,7 @@ footer{margin-top:40px;padding:28px 0;background:#2d1b4e;color:#fff8e9;border-to
 <p>La amistad de un gato se construye despacio, con gestos sutiles y sinceros. Cuando confía en ti, te regala una compañía serena, alegre y llena de complicidad</p>
 <p>Te espera en casa, se acomoda cerca cuando lees o trabajas y convierte cualquier tarde en un momento especial</p>
 <!-- Dos gatitos de distinto color jugando dentro de una caja con un corazón -->
-<svg aria-label="Dos gatitos de diferentes colores dentro de una caja con un corazón" height="125" role="img" viewbox="0 0 240 125" width="240">
+<svg aria-label="Dos gatitos de diferentes colores dentro de una caja con un corazón" height="125" role="img" viewBox="0 0 240 125" width="240">
 <path d="M120 20C115 10 101 10 101 22C101 32 120 42 120 42C120 42 139 32 139 22C139 10 125 10 120 20Z" fill="#ff6b57" stroke="#252236" stroke-width="2.5"></path>
 <polygon fill="#d99b43" points="36,68 204,68 190,118 50,118" stroke="#252236" stroke-width="3"></polygon>
 <g transform="translate(46, 26) scale(0.72)">
@@ -791,7 +793,7 @@ footer{margin-top:40px;padding:28px 0;background:#2d1b4e;color:#fff8e9;border-to
 <p>Marca lo que ya tienes preparado en casa; tu progreso se guarda automáticamente en este navegador</p>
 </div>
 <!-- Gatito crema feliz -->
-<svg aria-label="Gatito crema feliz" height="95" role="img" viewbox="0 0 100 100" width="105">
+<svg aria-label="Gatito crema feliz" height="95" role="img" viewBox="0 0 100 100" width="105">
 <use href="#cat-cream"></use>
 <circle cx="37" cy="49" fill="#252236" r="5"></circle>
 <circle cx="38.5" cy="47.5" fill="#ffffff" r="1.8"></circle>
@@ -820,10 +822,11 @@ footer{margin-top:40px;padding:28px 0;background:#2d1b4e;color:#fff8e9;border-to
 </div>
 <div class="checklist-contact">
 <h3>¿Dudas?</h3>
-<p>Puedes escribirnos un correo electrónico.</p>
+<p>Puedes escribirnos un correo electrónico o seguirnos en nuestras redes sociales.</p>
 <div class="contact-actions">
 <a class="btn-contact" href="mailto:tupaginagatuna@outlook.com?subject=Contacto%20desde%20Tu%20p%C3%A1gina%20gatuna">✉️ Contacto</a>
-<a class="btn-bsky" href="https://bsky.app/profile/tupaginagatuna.es" rel="noopener" target="_blank">🦋 Síguenos en Bluesky</a>
+<a class="btn-bsky" href="https://bsky.app/profile/tupaginagatuna.es" rel="noopener noreferrer" target="_blank">🦋 Síguenos en Bluesky</a>
+<a class="btn-mastodon" href="https://mast.lat/@tupaginagatuna" rel="me noopener noreferrer" target="_blank">🐘 Síguenos en Mastodon</a>
 </div>
 <small>Si nos escribes, usaremos tu correo únicamente para responderte.</small>
 </div>
@@ -833,7 +836,7 @@ footer{margin-top:40px;padding:28px 0;background:#2d1b4e;color:#fff8e9;border-to
 <footer>
 <div class="container footer-inner">
 <!-- Gatito dormido dentro de una cajita -->
-<svg aria-label="Gatito dormido dentro de una cajita" height="74" role="img" viewbox="0 0 110 74" width="110">
+<svg aria-label="Gatito dormido dentro de una cajita" height="74" role="img" viewBox="0 0 110 74" width="110">
 <polygon fill="#d99b43" points="18,34 92,34 86,68 24,68" stroke="#252236" stroke-width="2.5"></polygon>
 <g transform="translate(30, 4) scale(0.55)">
 <use href="#cat-grey"></use>
@@ -844,7 +847,7 @@ footer{margin-top:40px;padding:28px 0;background:#2d1b4e;color:#fff8e9;border-to
 <polygon fill="#f7c873" points="15,42 95,42 88,68 22,68" stroke="#252236" stroke-width="2.5"></polygon>
 </svg>
 <div class="footer-about">
-<p>Tu página gatuna es una web de <a href="https://www.retrovulcano.es/" rel="noopener" target="_blank"><strong>Retrovulcano</strong></a> que respeta tu privacidad y no utiliza ni cookies ni rastreadores de terceros.</p>
+<p>Tu página gatuna es una web de <a href="https://www.retrovulcano.es/" rel="noopener noreferrer" target="_blank"><strong>Retrovulcano</strong></a> que respeta tu privacidad y no utiliza ni cookies ni rastreadores de terceros.</p>
 </div>
 </div>
 </footer>

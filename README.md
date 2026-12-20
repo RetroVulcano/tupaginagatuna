@@ -11,7 +11,7 @@ Web estática lista para GitHub Pages. Sin cookies, analítica ni rastreadores.
 
 ## Contenido
 - Secciones: llegada a casa, plantas peligrosas, alimentación, cuidados, tu mejor amigo y preparativos.
-- Contacto: tupaginagatuna@outlook.com · Bluesky: https://bsky.app/profile/tupaginagatuna.es
+- Contacto: tupaginagatuna@outlook.com · Bluesky: https://bsky.app/profile/tupaginagatuna.es · Mastodon: https://mast.lat/@tupaginagatuna
 - Aviso de privacidad y atribución a Retrovulcano.
 - Selector claro/oscuro (recuerda la elección) y checklist con guardado local.
 
