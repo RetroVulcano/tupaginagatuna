@@ -43,7 +43,7 @@
   --hero-bg:linear-gradient(135deg,#ffd23f 0%,#ffb84a 100%);--disc:#3fd2c2;--badge:#fff;
   --s-llegada:#a6eadc;--s-plantas:#c4ec8e;--s-alimentacion:#ffd96b;--s-cuidados:#ffb4c7;--s-amigo:#cdb9ff;--s-preparativos:#9bdcff;
   --nav-on-bg:#ffe9a6;--nav-on-fg:#35264f;--nav-on-shadow:transparent;--nav-hover:#ffe9a6;--nav-hover-fg:#35264f;
-  --theme-btn:var(--sun);
+  --tb-bg:#2d1b4e;--tb-fg:#fff2c9;--tb-line:#2d1b4e;--tb-shadow:#ffd23f;
   --banner:#fffdf7;--banner-warn:#ffc9bd;
   --panel:#fffaf0;--li-1:#ffe9a6;--li-2:#b9f1e6;--li-3:#ffd0dc;--li-4:#dcf5b6;
   --item:#fffdf7;--item-done:#d3f5cb;--track:#fff;--fill:linear-gradient(90deg,#27c3b3,#b6e86a);
@@ -59,7 +59,7 @@
   --hero-bg:#3a2d52;--disc:#2b6d6a;--badge:#fff3c4;
   --s-llegada:#214b4a;--s-plantas:#263f39;--s-alimentacion:#594524;--s-cuidados:#59323d;--s-amigo:#40315f;--s-preparativos:#234454;
   --nav-on-bg:#463a66;--nav-on-fg:#ffe27a;--nav-on-shadow:transparent;--nav-hover:#463a66;--nav-hover-fg:#ffe27a;
-  --theme-btn:#40d0c3;
+  --tb-bg:#ffe9a6;--tb-fg:#35264f;--tb-line:#35264f;--tb-shadow:#0f0a1a;
   --banner:#51406f;--banner-warn:#593c46;
   --panel:#302448;--li-1:#f7f1ff;--li-2:#f7f1ff;--li-3:#f7f1ff;--li-4:#f7f1ff;
   --item:#3d3455;--item-done:#285b56;--track:#171323;--fill:linear-gradient(90deg,#40d0c3,#b6e86a);
@@ -95,9 +95,9 @@ header{position:sticky;top:0;z-index:50;background:var(--header);border-bottom:3
 .nav-links a:hover,.nav-links a.active{transform:rotate(-2deg)}
 /* Opción seleccionada: mismo aspecto al pulsar el menú que al desplazarte */
 .nav-links a.active{background:var(--nav-on-bg);color:var(--nav-on-fg);border-color:#35264f;box-shadow:3px 4px 0 var(--nav-on-shadow)}
-.theme-btn{display:flex;align-items:center;gap:.4rem;background:#ffe9a6;color:#35264f;border:2px solid #35264f;border-radius:999px;box-shadow:3px 4px 0 #35264f;padding:.58rem .85rem;font:900 .8rem/1.7 "Plus Jakarta Sans",system-ui,sans-serif;cursor:pointer;transition:transform .15s,box-shadow .15s}
-.theme-btn:hover{transform:translate(-2px,-2px);box-shadow:5px 6px 0 #35264f}
-.theme-btn:active{transform:translate(2px,2px);box-shadow:1px 1px 0 #35264f}
+.theme-btn{display:flex;align-items:center;gap:.4rem;background:var(--tb-bg);color:var(--tb-fg);border:2px solid var(--tb-line);border-radius:999px;box-shadow:3px 4px 0 var(--tb-shadow);padding:.58rem .85rem;font:900 .8rem/1.7 "Plus Jakarta Sans",system-ui,sans-serif;white-space:nowrap;cursor:pointer;transition:transform .15s,box-shadow .15s,background-color .25s,color .25s}
+.theme-btn:hover{transform:translate(-2px,-2px);box-shadow:5px 6px 0 var(--tb-shadow)}
+.theme-btn:active{transform:translate(2px,2px);box-shadow:1px 1px 0 var(--tb-shadow)}
 .paw-marquee{display:flex;justify-content:space-evenly;align-items:center;height:34px;overflow:hidden;background:var(--sun);border-bottom:3px solid var(--line);color:var(--ink);font-size:17px;letter-spacing:1rem}
 [data-theme=dark] .paw-marquee{background:#3a2d52}
 
@@ -342,8 +342,8 @@ footer{margin-top:40px;padding:28px 0;background:#2d1b4e;color:#fff8e9;border-to
 <a href="#amigo">Tu mejor amigo</a>
 <a href="#preparativos">Preparativos</a>
 </nav>
-<button aria-label="Cambiar tema de color" class="theme-btn" id="themeToggle" type="button">
-<span id="themeIcon">🌙</span>
+<button class="theme-btn" id="themeToggle" type="button">
+<span aria-hidden="true" id="themeIcon">🌙</span>
 <span id="themeText">Modo oscuro</span>
 </button>
 </div>
